@@ -12,6 +12,7 @@ Este es el punto de entrada para cualquier persona o agente que vaya a trabajar 
 6. [`development.md`](development.md): comandos locales, Docker y validaciones.
 7. [`security.md`](security.md): controles obligatorios y revisión de amenazas.
 8. [`deployment.md`](deployment.md): GitHub Actions, Railway, Netlify y rollback.
+9. [`storage-r2.md`](storage-r2.md): almacenamiento privado de imágenes en Cloudflare R2.
 
 ## Índice
 
@@ -24,6 +25,7 @@ Este es el punto de entrada para cualquier persona o agente que vaya a trabajar 
 | Desarrollo | [`development.md`](development.md) | Al preparar el entorno local o CI |
 | Seguridad | [`security.md`](security.md) | En cualquier cambio que acepte datos o maneje cuentas |
 | Stripe | [`payments-stripe.md`](payments-stripe.md) | En checkout, pedidos, precios o webhooks |
+| Storage | [`storage-r2.md`](storage-r2.md) | En imágenes, media o el futuro panel de agencia |
 | Contenido | [`content-management.md`](content-management.md) | En el futuro panel de administración |
 | Despliegue | [`deployment.md`](deployment.md) | Al publicar en Railway o Netlify |
 | MCP y skills | [`mcp-and-skills.md`](mcp-and-skills.md) | Al trabajar con asistentes de desarrollo o proveedores |

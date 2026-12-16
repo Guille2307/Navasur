@@ -12,6 +12,24 @@ function parseOrigins(value: unknown, nodeEnv: string): string[] {
   return raw.split(',').map((origin) => origin.trim()).filter(Boolean);
 }
 
+function validateR2Endpoint(value: string): void {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || url.username || url.password || url.pathname !== '/' || url.search || url.hash) {
+      throw new Error('R2_ENDPOINT must be an HTTPS origin without credentials or a path.');
+    }
+  } catch (error) {
+    if (error instanceof Error && error.message.includes('R2_ENDPOINT must')) throw error;
+    throw new Error('R2_ENDPOINT must be a valid HTTPS URL.');
+  }
+}
+
+function validateR2Bucket(value: string): void {
+  if (!/^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/.test(value)) {
+    throw new Error('R2_BUCKET must be a valid lowercase bucket name.');
+  }
+}
+
 export function validateEnvironment(config: Environment): Environment {
   const nodeEnv = String(config.NODE_ENV ?? 'development');
   const port = Number(config.PORT ?? 3001);
@@ -21,6 +39,15 @@ export function validateEnvironment(config: Environment): Environment {
   const stripeSecretKey = String(config.STRIPE_SECRET_KEY ?? '');
   const stripeWebhookSecret = String(config.STRIPE_WEBHOOK_SECRET ?? '');
   const requireStripeConfig = parseBoolean(config.REQUIRE_STRIPE_CONFIG, false);
+  const r2Endpoint = String(config.R2_ENDPOINT ?? '');
+  const r2Bucket = String(config.R2_BUCKET ?? '');
+  const r2AccessKeyId = String(config.R2_ACCESS_KEY_ID ?? '');
+  const r2SecretAccessKey = String(config.R2_SECRET_ACCESS_KEY ?? '');
+  const r2Region = String(config.R2_REGION ?? 'auto');
+  const requireStorageConfig = parseBoolean(config.REQUIRE_STORAGE_CONFIG, false);
+  const storageAdminApiKey = String(config.STORAGE_ADMIN_API_KEY ?? '');
+  const r2Values = [r2Endpoint, r2Bucket, r2AccessKeyId, r2SecretAccessKey];
+  const configuredR2Values = r2Values.filter(Boolean).length;
 
   if (!Number.isInteger(port) || port < 1 || port > 65_535) throw new Error('PORT must be a valid TCP port.');
   if (nodeEnv === 'production' && origins.length === 0) throw new Error('CORS_ORIGINS must be configured in production.');
@@ -29,6 +56,11 @@ export function validateEnvironment(config: Environment): Environment {
   if (stripeSecretKey && !/^sk_(test|live)_/.test(stripeSecretKey)) throw new Error('STRIPE_SECRET_KEY does not look like a Stripe secret key.');
   if (stripeWebhookSecret && !/^whsec_/.test(stripeWebhookSecret)) throw new Error('STRIPE_WEBHOOK_SECRET does not look like a Stripe webhook secret.');
   if (nodeEnv === 'production' && requireStripeConfig && (!stripeSecretKey || !stripeWebhookSecret)) throw new Error('Stripe secrets are required when REQUIRE_STRIPE_CONFIG=true.');
+  if (configuredR2Values > 0 && configuredR2Values < r2Values.length) throw new Error('R2_ENDPOINT, R2_BUCKET, R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY must be configured together.');
+  if (r2Endpoint) validateR2Endpoint(r2Endpoint);
+  if (r2Bucket) validateR2Bucket(r2Bucket);
+  if (requireStorageConfig && configuredR2Values !== r2Values.length) throw new Error('R2 storage secrets are required when REQUIRE_STORAGE_CONFIG=true.');
+  if (storageAdminApiKey && storageAdminApiKey.length < 32) throw new Error('STORAGE_ADMIN_API_KEY must contain at least 32 characters.');
 
   if (publicWebUrl) {
     try {
@@ -52,5 +84,12 @@ export function validateEnvironment(config: Environment): Environment {
     STRIPE_SECRET_KEY: stripeSecretKey,
     STRIPE_WEBHOOK_SECRET: stripeWebhookSecret,
     REQUIRE_STRIPE_CONFIG: requireStripeConfig,
+    R2_ENDPOINT: r2Endpoint,
+    R2_BUCKET: r2Bucket,
+    R2_ACCESS_KEY_ID: r2AccessKeyId,
+    R2_SECRET_ACCESS_KEY: r2SecretAccessKey,
+    R2_REGION: r2Region,
+    REQUIRE_STORAGE_CONFIG: requireStorageConfig,
+    STORAGE_ADMIN_API_KEY: storageAdminApiKey,
   };
 }

@@ -32,6 +32,17 @@ Railway `api-development` tiene, entre otras, `NODE_ENV=development`, `PORT=3001
 
 Las referencias de base de datos de Railway deben permanecer como variables privadas del proveedor. Nunca se copian al frontend.
 
+## Storage por entorno
+
+Las imágenes se almacenan en buckets R2 privados e independientes:
+
+| Entorno | Bucket R2 | API de acceso |
+| --- | --- | --- |
+| Development | `navasur-development` | `api-development` en Railway |
+| Production | `navasur-production` | `api` en Railway |
+
+La API recibe `R2_ENDPOINT`, `R2_BUCKET`, `R2_ACCESS_KEY_ID` y `R2_SECRET_ACCESS_KEY` como variables privadas. Las claves tienen permisos limitados al bucket de su entorno. No se exponen al navegador ni se incorporan al bundle de Angular.
+
 ## Variables de producción requeridas
 
 Antes de vender:
@@ -48,4 +59,3 @@ REQUIRE_STRIPE_CONFIG=true
 ```
 
 Los valores reales se introducen en Railway, Netlify o GitHub Secrets según su uso. No se documentan aquí.
-

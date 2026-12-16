@@ -8,10 +8,11 @@ import { DatabaseService } from './database.service.js';
 import { ProductService } from './product.service.js';
 import { StripeWebhookController } from './stripe-webhook.controller.js';
 import { validateEnvironment } from './config/env.validation.js';
+import { StorageModule } from './storage/storage.module.js';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true, cache: true, validate: validateEnvironment })],
-  controllers: [AppController, CheckoutController, StripeWebhookController],
+    imports: [ConfigModule.forRoot({ isGlobal: true, cache: true, validate: validateEnvironment }), StorageModule],
+    controllers: [AppController, CheckoutController, StripeWebhookController],
   providers: [AppService, CheckoutService, DatabaseService, ProductService],
 })
 export class AppModule {}

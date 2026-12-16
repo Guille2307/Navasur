@@ -16,6 +16,8 @@ La seguridad es un requisito de diseño y de operación, no una revisión final.
 - Imagen Docker ejecutada con usuario no root.
 - Health check separado de los endpoints de negocio.
 - Separación de base de datos y configuración entre `development` y `production`.
+- Storage R2 privado por entorno, con permisos de objeto limitados y URLs firmadas de corta duración.
+- Subidas de media limitadas a JPEG, PNG, WebP y AVIF, con un máximo de 10 MB y claves bajo `media/`.
 
 ## Amenazas prioritarias
 
@@ -30,6 +32,8 @@ La seguridad es un requisito de diseño y de operación, no una revisión final.
 | Exposición de secretos | Secret managers de Railway/Netlify/GitHub; revisión antes de commit |
 | Acceso administrativo indebido | Roles, MFA, cookies HttpOnly y auditoría antes de activar el panel |
 | Mezcla de datos entre entornos | PostgreSQL y variables independientes |
+| Subida de contenido no autorizado | Guard de administración, URLs firmadas y validación de tipo/tamaño |
+| Lectura pública accidental de media | Buckets privados; la API firma las descargas explícitamente |
 
 ## Revisión para cada cambio
 
@@ -54,6 +58,6 @@ Antes de aprobar código que procese entrada externa, comprobar:
 - Política de autenticación y roles del panel definida.
 - Revisión legal de privacidad, cookies, términos y condiciones.
 - Revisión de backups, restauración y retención de datos.
+- Sustituir `STORAGE_ADMIN_API_KEY` por autenticación de agencia con roles, MFA, cookies HttpOnly y auditoría antes de activar el panel.
 
 Si se detecta un secreto en Git, no basta con borrarlo en un commit posterior: hay que revocarlo o rotarlo en el proveedor y registrar el incidente.
-
