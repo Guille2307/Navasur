@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { mediaUrl } from '../media-url';
 
 @Component({
   standalone: true,
@@ -36,13 +37,14 @@ import { RouterLink } from '@angular/router';
       </div>
     </section>
     <section class="split recipe-recommendation">
-      <img class="recommended" src="/assets/Recursos_web/limitada.webp" alt="Navasur Edición Limitada" loading="lazy" />
+      <img class="recommended" [src]="mediaUrl('Recursos_web/limitada.webp')" alt="Navasur Edición Limitada" loading="lazy" />
       <div><small>EL ACEITE RECOMENDADO</small><h2>Navasur Edición Limitada</h2><a class="button" routerLink="/producto/limitada">Descubre este aceite</a></div>
     </section>
     <section class="section center"><a routerLink="/recetas">← Volver a recetas y momentos</a></section>
   `,
 })
 export class RecipeDetailPage {
+  protected readonly mediaUrl = mediaUrl;
   protected readonly favorite = signal(false);
   protected readonly shareStatus = signal('');
   protected readonly ingredients = ['300 g de pasta', '200 g de tomates cherry', '150 g de mozzarella', '80 g de aceitunas', 'Albahaca fresca', '4 cucharadas de AOVE Navasur', 'Sal y pimienta'];

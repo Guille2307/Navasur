@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { PRODUCTS } from '../catalog.data';
+import { mediaUrl } from '../media-url';
 
 @Component({
   standalone: true,
@@ -20,7 +21,7 @@ import { PRODUCTS } from '../catalog.data';
         @for (product of catalogProducts; track product.slug) {
           <article class="product-card">
             <a [routerLink]="['/producto', product.slug]">
-              <img [src]="product.image" [alt]="product.name" loading="lazy" />
+              <img [src]="mediaUrl(product.image)" [alt]="product.name" loading="lazy" />
               <small>{{ product.eyebrow }}</small>
               <h3>{{ product.name }}</h3>
             </a>
@@ -36,4 +37,5 @@ import { PRODUCTS } from '../catalog.data';
 })
 export class CatalogPage {
   protected readonly catalogProducts = [PRODUCTS[1], PRODUCTS[0], PRODUCTS[2]];
+  protected readonly mediaUrl = mediaUrl;
 }

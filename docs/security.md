@@ -16,8 +16,10 @@ La seguridad es un requisito de diseño y de operación, no una revisión final.
 - Imagen Docker ejecutada con usuario no root.
 - Health check separado de los endpoints de negocio.
 - Separación de base de datos y configuración entre `development` y `production`.
-- Storage R2 privado por entorno, con permisos de objeto limitados y URLs firmadas de corta duración.
+- Storage R2 separado por entorno: buckets privados para originales/borradores y buckets públicos aislados para media aprobado.
+- URLs firmadas de corta duración para operaciones privadas; Angular no recibe credenciales R2 ni claves administrativas.
 - Subidas de media limitadas a JPEG, PNG, WebP y AVIF, con un máximo de 10 MB y claves bajo `media/`.
+- CORS de los buckets restringido a los orígenes de cada entorno; no se usa `*`.
 
 ## Amenazas prioritarias
 
@@ -33,7 +35,7 @@ La seguridad es un requisito de diseño y de operación, no una revisión final.
 | Acceso administrativo indebido | Roles, MFA, cookies HttpOnly y auditoría antes de activar el panel |
 | Mezcla de datos entre entornos | PostgreSQL y variables independientes |
 | Subida de contenido no autorizado | Guard de administración, URLs firmadas y validación de tipo/tamaño |
-| Lectura pública accidental de media | Buckets privados; la API firma las descargas explícitamente |
+| Lectura pública accidental de media | Los originales permanecen en buckets privados; el bucket público solo recibe versiones aprobadas |
 
 ## Revisión para cada cambio
 

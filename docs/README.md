@@ -12,7 +12,7 @@ Este es el punto de entrada para cualquier persona o agente que vaya a trabajar 
 6. [`development.md`](development.md): comandos locales, Docker y validaciones.
 7. [`security.md`](security.md): controles obligatorios y revisión de amenazas.
 8. [`deployment.md`](deployment.md): GitHub Actions, Railway, Netlify y rollback.
-9. [`storage-r2.md`](storage-r2.md): almacenamiento privado de imágenes en Cloudflare R2.
+9. [`storage-r2.md`](storage-r2.md): almacenamiento privado/público de media en Cloudflare R2.
 
 ## Índice
 

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { mediaUrl } from '../media-url';
 
 @Component({
   standalone: true,
@@ -12,7 +13,7 @@ import { RouterLink } from '@angular/router';
         <p>Hay pequeños placeres que hacen extraordinario cualquier día.</p>
         <a class="button" routerLink="/catalogo">Descubre nuestros aceites <span aria-hidden="true">→</span></a>
       </div>
-      <img src="/assets/Recursos_web/desayuno.webp" alt="Desayuno mediterráneo" />
+      <img [src]="mediaUrl('Recursos_web/desayuno.webp')" alt="Desayuno mediterráneo" />
     </section>
 
     <section id="aceites" class="section home-collection">
@@ -20,19 +21,19 @@ import { RouterLink } from '@angular/router';
       <p class="center">Tres formas de disfrutar. Una misma pasión.</p>
       <div class="cards">
         <article>
-          <img class="collection-card-image" src="/assets/drive/producto-edicion-limitada-white.png" alt="Botella Navasur Edición Limitada sobre fondo blanco" loading="lazy" />
+          <img class="collection-card-image" [src]="mediaUrl('drive/producto-edicion-limitada-white.png')" alt="Botella Navasur Edición Limitada sobre fondo blanco" loading="lazy" />
           <h3>Navasur Edición Limitada</h3>
           <p>Un pequeño lujo para cualquier día.</p>
           <a class="card-link" routerLink="/producto/limitada">Ver producto</a>
         </article>
         <article>
-          <img class="collection-card-image" src="/assets/drive/producto-acero-picual-white.png" alt="Botella aCero Picual sobre fondo blanco" loading="lazy" />
+          <img class="collection-card-image" [src]="mediaUrl('drive/producto-acero-picual-white.png')" alt="Botella aCero Picual sobre fondo blanco" loading="lazy" />
           <h3>aCero Picual</h3>
           <p>El carácter de lo extraordinario.</p>
           <a class="card-link" routerLink="/producto/acero">Ver producto</a>
         </article>
         <article>
-          <img class="collection-card-image" src="/assets/drive/garrafas-5l.png" alt="Tres garrafas Navasur de cinco litros para formatos familiares" loading="lazy" />
+          <img class="collection-card-image" [src]="mediaUrl('drive/garrafas-5l.png')" alt="Tres garrafas Navasur de cinco litros para formatos familiares" loading="lazy" />
           <h3>Formatos familiares</h3>
           <p>Que nunca falte lo bueno.</p>
           <a class="card-link" routerLink="/producto/familia">Ver producto</a>
@@ -41,7 +42,7 @@ import { RouterLink } from '@angular/router';
     </section>
 
     <section id="origen" class="split">
-      <img class="origin-photo" src="/assets/origen-fabrica.jpg" alt="Maquinaria histórica de la almazara Navasur en Úbeda" loading="lazy" />
+      <img class="origin-photo" [src]="mediaUrl('origen-fabrica.jpg')" alt="Maquinaria histórica de la almazara Navasur en Úbeda" loading="lazy" />
       <div>
         <h2>Todo empieza en nuestra tierra.</h2>
         <p>En Jaén, el aceite es mucho más que un ingrediente. Es una forma de entender la gastronomía, de compartir y de disfrutar de la vida.</p>
@@ -50,7 +51,7 @@ import { RouterLink } from '@angular/router';
     </section>
 
     <section id="nicoliva" class="split nico">
-      <img src="/assets/Recursos_web/nicoliva.webp" alt="Logotipo Nicoliva" loading="lazy" />
+      <img [src]="mediaUrl('Recursos_web/nicoliva.webp')" alt="Logotipo Nicoliva" loading="lazy" />
       <div>
         <small>EL UNIVERSO NICOLIVA</small>
         <h2>El catador más exigente.</h2>
@@ -64,17 +65,17 @@ import { RouterLink } from '@angular/router';
       <h2>La vida está para mojar pan.</h2>
       <div class="cards">
         <article>
-          <img src="/assets/drive/acero-momento-28.jpg" alt="aCero vertiendo aceite sobre pan" loading="lazy" />
+          <img [src]="mediaUrl('drive/acero-momento-28.jpg')" alt="aCero vertiendo aceite sobre pan" loading="lazy" />
           <h3>Momentos</h3>
           <p>Pequeños placeres cotidianos.</p>
         </article>
         <article>
-          <img src="/assets/drive/acero-recetas-32.jpg" alt="Pan con aceite de oliva aCero" loading="lazy" />
+          <img [src]="mediaUrl('drive/acero-recetas-32.jpg')" alt="Pan con aceite de oliva aCero" loading="lazy" />
           <h3>Recetas</h3>
           <p>Ideas sencillas para disfrutar.</p>
         </article>
         <article>
-          <img src="/assets/drive/bodegones-3-aceites-9.jpg" alt="Tres aceites Navasur" loading="lazy" />
+          <img [src]="mediaUrl('drive/bodegones-3-aceites-9.jpg')" alt="Tres aceites Navasur" loading="lazy" />
           <h3>Aceite y otras locuras</h3>
           <p>Combinaciones sorprendentes.</p>
         </article>
@@ -92,4 +93,6 @@ import { RouterLink } from '@angular/router';
     </section>
   `,
 })
-export class HomePage {}
+export class HomePage {
+  protected readonly mediaUrl = mediaUrl;
+}

@@ -2,12 +2,18 @@
 
 ## Decisión
 
-Navasur usa Cloudflare R2 como almacenamiento de objetos para media editorial y de producto. Hay un bucket por entorno:
+Navasur usa Cloudflare R2 como almacenamiento de objetos para media editorial y de producto. Cada entorno tiene dos buckets con responsabilidades separadas:
 
-- `navasur-development` para `development`.
-- `navasur-production` para `production`.
+| Entorno | Privado | Público de publicación | Estado público |
+| --- | --- | --- | --- |
+| `development` | `navasur-development` | `navasur-development-public` | URL `r2.dev` habilitada para pruebas |
+| `production` | `navasur-production` | `navasur-production-public` | Público desactivado hasta conectar dominio propio |
 
-Los buckets son privados. El frontend nunca recibe las credenciales S3 de R2. La API NestJS crea URLs firmadas de corta duración y el navegador sube el archivo directamente a R2.
+Los buckets privados conservan originales, borradores y contenido no publicado. Los buckets públicos solo deben contener objetos aprobados para la web. El frontend nunca recibe credenciales S3 de R2.
+
+La web utiliza un dominio base de media inyectado en runtime mediante `NAVASUR_PUBLIC_MEDIA_BASE_URL`. Mientras esa variable esté vacía, Angular mantiene el fallback a `apps/web/public/assets`, lo que permite migrar y validar las imágenes sin una ventana de indisponibilidad.
+
+Cloudflare recomienda `r2.dev` para tráfico no productivo y un dominio personalizado para producción, donde se pueden aplicar caché y controles adicionales. No se debe crear un CNAME propio apuntando a `r2.dev`.
 
 ## Contrato de la API
 
@@ -83,8 +89,10 @@ STORAGE_ADMIN_API_KEY=<mínimo 32 caracteres>
 1. El panel autentica al usuario de agencia en la API.
 2. La API autoriza la operación según rol y registra la acción.
 3. La API crea la URL firmada.
-4. El navegador sube directamente a R2.
+4. El navegador sube directamente al bucket privado mediante URL firmada.
 5. El panel guarda en PostgreSQL la referencia `key`, metadatos y estado editorial.
+6. Al publicar, la API copia o publica una versión aprobada en el bucket público del mismo entorno.
+7. El frontend usa la URL pública estable de la versión publicada.
 
 El header `x-storage-admin-key` es una barrera interna temporal para esta primera integración. No debe convertirse en el mecanismo final de autenticación del panel ni exponerse en un bundle público.
 
@@ -94,3 +102,13 @@ El header `x-storage-admin-key` es una barrera interna temporal para esta primer
 - No reutilizar tokens entre `development` y `production`.
 - Para rotar una clave, crear el nuevo token en Cloudflare, actualizar Railway y revocar el anterior después de verificar la API.
 - Si la integración falla, el rollback de código consiste en retirar `StorageModule` y las rutas; los objetos existentes no se borran automáticamente.
+
+## Configuración actual de Cloudflare
+
+- Account ID: `b147ff714c16e5bed7ef0f14a99da7a3`.
+- Endpoint S3: `https://b147ff714c16e5bed7ef0f14a99da7a3.r2.cloudflarestorage.com`.
+- Development public URL: `https://pub-df274f39365c41c08d199f8a9dbd2880.r2.dev`.
+- Development CORS: `https://navasur-development.netlify.app` y `http://localhost:4200`, métodos `GET` y `HEAD`.
+- Production CORS: `https://navasur.netlify.app`, métodos `GET` y `HEAD`; el acceso público sigue desactivado.
+
+Se han migrado los assets gráficos publicados de la web al bucket `navasur-development-public` (carpetas `drive/` y `Recursos_web/`, además de los assets generales). La variable de GitHub Actions `NAVASUR_PUBLIC_MEDIA_BASE_URL_DEVELOPMENT` apunta a la URL pública de development. Production no contiene esta migración y mantiene la variable vacía.

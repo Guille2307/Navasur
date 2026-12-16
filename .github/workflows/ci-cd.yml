@@ -81,6 +81,7 @@ jobs:
       - name: Build web for development
         env:
           NAVASUR_API_BASE_URL: https://api-development-development-a746c4e2.up.railway.app/api
+          NAVASUR_PUBLIC_MEDIA_BASE_URL: ${{ vars.NAVASUR_PUBLIC_MEDIA_BASE_URL_DEVELOPMENT }}
         run: npm run build:netlify --prefix apps/web
       - name: Deploy web to Netlify development
         run: npx --yes netlify-cli@27.5.2 deploy --dir apps/web/dist/navasur-web/browser --no-build --prod --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN"
@@ -112,6 +113,7 @@ jobs:
       - name: Build web for production
         env:
           NAVASUR_API_BASE_URL: https://api-production-e6d141e7.up.railway.app/api
+          NAVASUR_PUBLIC_MEDIA_BASE_URL: ${{ vars.NAVASUR_PUBLIC_MEDIA_BASE_URL_PRODUCTION }}
         run: npm run build:netlify --prefix apps/web
       - name: Deploy web to Netlify production
         run: npx --yes netlify-cli@27.5.2 deploy --dir apps/web/dist/navasur-web/browser --no-build --prod --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN"

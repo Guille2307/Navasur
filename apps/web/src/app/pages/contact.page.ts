@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { mediaUrl } from '../media-url';
 
 type ContactForm = 'particular' | 'profesional' | null;
 
@@ -9,7 +10,7 @@ type ContactForm = 'particular' | 'profesional' | null;
   template: `
     <section class="contact-hero">
       <div class="shell contact-hero-inner contact-hero-static">
-        <img src="/assets/Recursos_web/productos.webp" alt="Aceites Navasur" />
+        <img [src]="mediaUrl('Recursos_web/productos.webp')" alt="Aceites Navasur" />
         <div>
           <h1>Hablemos de buen aceite.</h1>
           <p>Nos encantará hablar contigo.</p>
@@ -57,6 +58,7 @@ type ContactForm = 'particular' | 'profesional' | null;
   `,
 })
 export class ContactPage {
+  protected readonly mediaUrl = mediaUrl;
   protected readonly activeForm = signal<ContactForm>(null);
   protected readonly status = signal('');
 

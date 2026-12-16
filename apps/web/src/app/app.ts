@@ -3,6 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
 import { CartStore } from './cart.store';
+import { mediaUrl } from './media-url';
 
 @Component({
   selector: 'app-root',
@@ -12,6 +13,7 @@ import { CartStore } from './cart.store';
 })
 export class App {
   protected readonly cart = inject(CartStore);
+  protected readonly mediaUrl = mediaUrl;
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   protected readonly menuOpen = signal(false);

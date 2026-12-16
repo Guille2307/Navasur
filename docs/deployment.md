@@ -35,6 +35,17 @@ NETLIFY_SITE_ID_PRODUCTION=643f3db8-6dec-4f16-8161-42e746e37759
 
 El token de Railway debe limitarse al proyecto Navasur. Los jobs fallan de forma esperada si `RAILWAY_TOKEN` no está configurado; no se debe solucionar copiando un token al repositorio.
 
+## Variables de media en Netlify
+
+`NAVASUR_PUBLIC_MEDIA_BASE_URL` es opcional y debe ser una URL HTTPS sin `/` final. Solo se configura después de que los objetos publicados existan en el bucket del mismo entorno.
+
+En GitHub Actions se lee desde las variables de repositorio `NAVASUR_PUBLIC_MEDIA_BASE_URL_DEVELOPMENT` y `NAVASUR_PUBLIC_MEDIA_BASE_URL_PRODUCTION`. Si no existen o están vacías, el build conserva los assets locales de Netlify.
+
+- Development: URL `r2.dev` de `navasur-development-public`, solo para pruebas.
+- Production: dominio personalizado de `navasur-production-public`, pendiente de conectar una zona DNS de Cloudflare.
+
+Development ya tiene configurada `NAVASUR_PUBLIC_MEDIA_BASE_URL_DEVELOPMENT` con la URL `r2.dev`. Production mantiene `NAVASUR_PUBLIC_MEDIA_BASE_URL_PRODUCTION` vacía. Si una variable está vacía, el frontend conserva los assets locales de Netlify; esto permite hacer rollback eliminando la variable sin cambiar el código.
+
 ## Despliegue manual de emergencia
 
 Solo con autorización explícita y dejando un registro de cambio. El flujo manual usa las CLI ya disponibles en CI:
@@ -62,4 +73,3 @@ No pegues tokens en el shell compartido ni en el registro de cambio.
 - Stripe: desactivar temporalmente el webhook o checkout solo si está contemplado en el runbook y se registra el incidente.
 
 Tras un rollback, documenta causa, versión recuperada, impacto, datos afectados y plan de corrección.
-

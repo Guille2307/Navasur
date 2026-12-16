@@ -13,6 +13,8 @@ flowchart LR
     User["Navegador"] --> Web["Angular / Netlify"]
     Web -->|"HTTPS + CORS"| API["NestJS API / Railway"]
     API --> DB["PostgreSQL / Railway"]
+    API --> PrivateR2["R2 privado / originales y borradores"]
+    Web --> PublicR2["R2 público / media publicado"]
     API -->|"Crear sesión"| Stripe["Stripe Checkout"]
     Stripe -->|"Webhook firmado"| API
     GitHub["GitHub"] --> Actions["GitHub Actions"]
@@ -41,6 +43,10 @@ PostgreSQL guarda el catálogo y el estado de negocio. Los pedidos deben conserv
 - Stripe: checkout y confirmación asíncrona de pagos.
 - GitHub Actions: verificación y despliegue condicionado a rama y secretos.
 
+### Media
+
+La distribución de imágenes sigue un modelo híbrido: el panel y la API trabajan con el bucket privado, mientras que la web consume únicamente objetos aprobados desde el bucket público del mismo entorno. Angular centraliza la construcción de URLs en `apps/web/src/app/media-url.ts`; si no se configura `NAVASUR_PUBLIC_MEDIA_BASE_URL`, usa los assets versionados de Netlify como fallback.
+
 ## Flujo de compra
 
 1. El navegador envía a la API los identificadores de producto, opciones, cantidades e idempotency key.
@@ -60,6 +66,8 @@ El retorno del navegador a la página de confirmación nunca sustituye al webhoo
 | `GET` | `/api/products` | Catálogo publicado disponible para la web |
 | `POST` | `/api/checkout/session` | Crear o recuperar una sesión de checkout |
 | `POST` | `/api/stripe/webhook` | Procesar eventos firmados de Stripe |
+| `POST` | `/api/storage/upload-url` | Crear una URL firmada de subida administrativa |
+| `POST` | `/api/storage/download-url` | Crear una URL firmada de lectura privada |
+| `DELETE` | `/api/storage/object` | Eliminar un objeto privado autorizado |
 
 Todo endpoint nuevo debe documentar autenticación, datos aceptados, errores, límites, efectos en base de datos y observabilidad.
-

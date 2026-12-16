@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { mediaUrl } from '../media-url';
 
 @Component({
   standalone: true,
@@ -12,7 +13,7 @@ import { RouterLink } from '@angular/router';
         <p>Hay gente a la que le gusta el aceite. Hay gente a la que le encanta el aceite. Y luego estoy yo.</p>
         <a class="button" href="#cine">Descubre mi universo</a>
       </div>
-      <img class="nico-logo" src="/assets/Recursos_web/nicoliva.webp" alt="Logotipo original Nicoliva" />
+      <img class="nico-logo" [src]="mediaUrl('Recursos_web/nicoliva.webp')" alt="Logotipo original Nicoliva" />
     </section>
     <section class="section shell" id="cine">
       <h2>Mucho cine. Mucho aceite.</h2>
@@ -34,4 +35,6 @@ import { RouterLink } from '@angular/router';
     </section>
   `,
 })
-export class NicolivaPage {}
+export class NicolivaPage {
+  protected readonly mediaUrl = mediaUrl;
+}

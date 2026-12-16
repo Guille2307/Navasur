@@ -3,7 +3,7 @@
 <header class="site-header">
   <div class="shell header-inner">
     <a class="brand" routerLink="/" aria-label="Navasur, volver al inicio">
-      <img src="/assets/Recursos_web/logo.png" alt="Navasur" width="166" height="46" />
+      <img [src]="mediaUrl('Recursos_web/logo.png')" alt="Navasur" width="166" height="46" />
     </a>
 
     <nav class="desktop-nav" aria-label="Navegación principal">
@@ -73,7 +73,7 @@
 }
 
 <footer class="site-footer">
-  <img class="logo" src="/assets/Recursos_web/logo.png" alt="Navasur" width="180" height="50" />
+  <img class="logo" [src]="mediaUrl('Recursos_web/logo.png')" alt="Navasur" width="180" height="50" />
   <span>Tu capricho cotidiano.</span>
   <a routerLink="/profesional">Soy profesional</a>
   <small>Prototipo de desarrollo · No realiza pedidos</small>

@@ -34,7 +34,7 @@ export const PRODUCTS: Product[] = [
     shortTitle: 'Edición Limitada',
     tagline: 'Un pequeño lujo para cualquier día.',
     description: 'Un aceite para disfrutar, compartir y convertir cualquier plato en un pequeño capricho.',
-    image: '/assets/Recursos_web/limitada.webp',
+    image: 'Recursos_web/limitada.webp',
     options: [
       { id: 'limitada-250', label: '12 botellas de 250 ml', price: 58, unitPrice: '19,33 €/L' },
       { id: 'limitada-500', label: '12 botellas de 500 ml', price: 69.4, unitPrice: '11,57 €/L' },
@@ -57,7 +57,7 @@ export const PRODUCTS: Product[] = [
     shortTitle: 'aCero',
     tagline: 'Lo extraordinario tiene su origen.',
     description: 'Aceite de oliva virgen extra Picual de cosecha temprana.',
-    image: '/assets/Recursos_web/acero.webp',
+    image: 'Recursos_web/acero.webp',
     options: [{ id: 'acero-500', label: '6 botellas de 500 ml', price: 98, unitPrice: '32,67 €/L' }],
     details: ['Picual de cosecha temprana', 'Sierra del Acero, Jaén', 'Extracción en frío'],
     specs: [
@@ -79,7 +79,7 @@ export const PRODUCTS: Product[] = [
     shortTitle: 'Formatos familiares',
     tagline: 'Que nunca falte lo bueno.',
     description: 'Que nunca falte lo bueno. El mismo aceite de oliva virgen extra en formatos pensados para disfrutarlo todos los días.',
-    image: '/assets/Recursos_web/familia.webp',
+    image: 'Recursos_web/familia.webp',
     options: [
       { id: 'familia-2l-3', label: '3 garrafas de 2 L', price: 45, unitPrice: '7,50 €/L' },
       { id: 'familia-2l-8', label: '8 garrafas de 2 L', price: 114, unitPrice: '7,13 €/L' },

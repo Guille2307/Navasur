@@ -1,5 +1,6 @@
 import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { mediaUrl } from '../media-url';
 
 type RecipeCategory = 'todos' | 'recetas' | 'momentos' | 'locuras';
 interface EditorialCard {
@@ -16,7 +17,7 @@ const EDITORIAL_CARDS: EditorialCard[] = [
   { title: 'Salmorejo', category: 'recetas' },
   { title: 'Hummus casero', category: 'recetas' },
   { title: 'Burrata con tomate', category: 'recetas' },
-  { title: 'El desayuno perfecto', category: 'momentos', image: '/assets/Recursos_web/desayuno.webp' },
+  { title: 'El desayuno perfecto', category: 'momentos', image: 'Recursos_web/desayuno.webp' },
   { title: 'El placer de mojar pan', category: 'momentos' },
   { title: 'Un aperitivo improvisado', category: 'momentos' },
   { title: 'Helado de vainilla y AOVE', category: 'locuras' },
@@ -45,7 +46,7 @@ const EDITORIAL_CARDS: EditorialCard[] = [
         @for (card of visibleCards(); track card.title) {
           <article [attr.data-category]="card.category">
             @if (card.image) {
-              <img [src]="card.image" [alt]="card.title" loading="lazy" />
+              <img [src]="mediaUrl(card.image)" [alt]="card.title" loading="lazy" />
             } @else {
               <div class="placeholder editorial-placeholder">Fotografía pendiente</div>
             }
@@ -62,6 +63,7 @@ const EDITORIAL_CARDS: EditorialCard[] = [
   `,
 })
 export class RecipesPage {
+  protected readonly mediaUrl = mediaUrl;
   protected readonly category = signal<RecipeCategory>('todos');
   protected readonly filterOptions: { value: RecipeCategory; label: string }[] = [
     { value: 'todos', label: 'Todos' },

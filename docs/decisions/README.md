@@ -9,6 +9,6 @@ Los ADR registran decisiones que sería costoso o peligroso reinterpretar desde 
 - [`ADR-0003-netlify-railway.md`](ADR-0003-netlify-railway.md): separación de hosting entre frontend y backend.
 - [`ADR-0004-security-and-payments.md`](ADR-0004-security-and-payments.md): API como autoridad para pagos y controles de seguridad.
 - [`ADR-0005-admin-content-management.md`](ADR-0005-admin-content-management.md): dirección del futuro panel editorial.
+- [`ADR-0006-r2-public-private-media.md`](ADR-0006-r2-public-private-media.md): separación de media privado y publicado en R2.
 
 Para una nueva decisión, copia la estructura de uno existente, usa el siguiente número y enlázalo desde el registro de cambio.
-

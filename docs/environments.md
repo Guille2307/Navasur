@@ -34,12 +34,12 @@ Las referencias de base de datos de Railway deben permanecer como variables priv
 
 ## Storage por entorno
 
-Las imágenes se almacenan en buckets R2 privados e independientes:
+Cada entorno tiene un bucket privado para originales y un bucket público para objetos ya publicados. La API de Railway solo utiliza el bucket privado para las operaciones administrativas actuales; el bucket público se activará en el frontend tras migrar y verificar los objetos.
 
-| Entorno | Bucket R2 | API de acceso |
-| --- | --- | --- |
-| Development | `navasur-development` | `api-development` en Railway |
-| Production | `navasur-production` | `api` en Railway |
+| Entorno | Bucket privado | Bucket público | Estado |
+| --- | --- | --- | --- |
+| Development | `navasur-development` | `navasur-development-public` | `r2.dev` habilitado para pruebas |
+| Production | `navasur-production` | `navasur-production-public` | Acceso público desactivado hasta tener dominio propio |
 
 La API recibe `R2_ENDPOINT`, `R2_BUCKET`, `R2_ACCESS_KEY_ID` y `R2_SECRET_ACCESS_KEY` como variables privadas. Las claves tienen permisos limitados al bucket de su entorno. No se exponen al navegador ni se incorporan al bundle de Angular.
 

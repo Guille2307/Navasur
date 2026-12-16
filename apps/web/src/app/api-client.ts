@@ -3,14 +3,9 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { CartItem } from './cart.store';
+import { runtimeConfig } from './runtime-config';
 
 interface CheckoutResponse { orderId: string; url: string; }
-interface RuntimeConfig { apiBaseUrl?: string; }
-
-declare global {
-  // Loaded from public/runtime-config.js before Angular bootstraps.
-  var __NAVASUR_CONFIG__: RuntimeConfig | undefined;
-}
 
 @Injectable({ providedIn: 'root' })
 export class ApiClient {
@@ -25,7 +20,7 @@ export class ApiClient {
 
   private baseUrl(): string {
     if (!isPlatformBrowser(this.platformId)) return '/api';
-    const configured = globalThis.__NAVASUR_CONFIG__?.apiBaseUrl?.trim()
+    const configured = runtimeConfig().apiBaseUrl?.trim()
       || document.querySelector<HTMLMetaElement>('meta[name="navasur-api-base-url"]')?.content?.trim();
     return (configured || '/api').replace(/\/$/, '');
   }

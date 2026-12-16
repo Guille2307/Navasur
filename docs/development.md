@@ -48,11 +48,12 @@ Docker es opcional. Si el daemon no está disponible, no conviertas ese fallo en
 ```bash
 npm run build:web
 npm run build:api
+npm run build:api:docker
 npm run test:web
 npm run test:api
 ```
 
-La CI ejecuta `npm ci` y compila ambas aplicaciones con Node 22 en cada pull request. El build local de API puede no ser reproducible si no hay dependencias instaladas; en ese caso el resultado remoto de `verify-api` debe quedar anotado en el registro de cambio.
+La CI ejecuta `npm ci` y compila ambas aplicaciones con Node 22 en cada pull request. `build:api` requiere que `apps/api/node_modules` exista; si el equipo no debe instalar dependencias localmente, usa `build:api:docker`, que ejecuta `npm ci` y el build dentro de la imagen definida por `apps/api/Dockerfile`.
 
 ## Reglas de higiene
 
@@ -60,4 +61,3 @@ La CI ejecuta `npm ci` y compila ambas aplicaciones con Node 22 en cada pull req
 - No uses datos reales de clientes para pruebas.
 - No pruebes webhooks de producción desde una máquina local sin autorización y sin un plan de rollback.
 - Deja en `docs/changes/` el comando ejecutado y su resultado, incluso cuando una validación no pueda ejecutarse.
-
