@@ -1,3 +1,7 @@
+# Navasur API
+
+API NestJS 12 del rediseño de Navasur. La guía general está en [`../../docs/README.md`](../../docs/README.md); para arquitectura, seguridad, pagos y despliegue consulta los documentos enlazados desde ese índice.
+
 <p align="center">
   <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
 </p>

@@ -1,0 +1,51 @@
+# Entornos y configuración
+
+Navasur opera con exactamente dos entornos: `development` y `production`. Un deploy preview de Netlify es una vista técnica, no un tercer entorno; nunca debe apuntar accidentalmente a la API de producción.
+
+## Mapa de entornos
+
+| Entorno | Rama | Frontend | API | Base de datos |
+| --- | --- | --- | --- | --- |
+| Development | `develop` | [navasur-development.netlify.app](https://navasur-development.netlify.app) | [api-development-development-a746c4e2.up.railway.app](https://api-development-development-a746c4e2.up.railway.app) | PostgreSQL Railway independiente |
+| Production | `main` | [navasur.netlify.app](https://navasur.netlify.app) | [api-production-e6d141e7.up.railway.app](https://api-production-e6d141e7.up.railway.app) | PostgreSQL Railway independiente |
+
+IDs operativos conocidos:
+
+- Proyecto Railway: `27fe9a8b-d762-4af6-b4a4-203ad33cf84a`.
+- Site ID Netlify development: `681cdee7-1611-4ef7-b90f-bd6fcba20378`.
+- Site ID Netlify production: `643f3db8-6dec-4f16-8161-42e746e37759`.
+
+Los IDs no son secretos. Los tokens, claves, URLs privadas de conexión y secretos de Stripe sí lo son.
+
+## Reglas de separación
+
+- No se comparten bases de datos entre entornos.
+- No se comparten claves privadas de Stripe.
+- No se copia una base de datos de producción a desarrollo sin anonimizar datos y registrar la autorización.
+- Las pruebas de pago en desarrollo usan Stripe test mode cuando se habiliten; producción usa live mode.
+- Los cambios se validan en `develop` antes de promoverlos a `main`.
+- El entorno de GitHub `production` debe requerir aprobación manual antes del job de producción.
+
+## Variables de desarrollo conocidas
+
+Railway `api-development` tiene, entre otras, `NODE_ENV=development`, `PORT=3001`, `DATABASE_SSL=true`, `REQUIRE_STRIPE_CONFIG=false`, `PUBLIC_WEB_URL=https://navasur-development.netlify.app` y CORS para Netlify de desarrollo y `http://localhost:4200`.
+
+Las referencias de base de datos de Railway deben permanecer como variables privadas del proveedor. Nunca se copian al frontend.
+
+## Variables de producción requeridas
+
+Antes de vender:
+
+```text
+NODE_ENV=production
+PUBLIC_WEB_URL=https://navasur.netlify.app
+CORS_ORIGINS=https://navasur.netlify.app
+DATABASE_URL=<referencia privada de PostgreSQL en Railway>
+DATABASE_SSL=true
+STRIPE_SECRET_KEY=sk_live_...
+STRIPE_WEBHOOK_SECRET=whsec_...
+REQUIRE_STRIPE_CONFIG=true
+```
+
+Los valores reales se introducen en Railway, Netlify o GitHub Secrets según su uso. No se documentan aquí.
+

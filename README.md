@@ -7,6 +7,10 @@ Rediseño de Navasur con dos aplicaciones independientes dentro del mismo reposi
 
 No se utiliza Nx, Turborepo ni otro gestor de monorepo. Los scripts raíz delegan en cada aplicación con `npm --prefix`.
 
+## Documentación
+
+La documentación mantenida del proyecto empieza en [`docs/README.md`](docs/README.md). Cualquier cambio material debe actualizar el documento técnico afectado y añadir un registro en [`docs/changes/`](docs/changes/). Las instrucciones de contribución están en [`CONTRIBUTING.md`](CONTRIBUTING.md) y las reglas para agentes/desarrolladores en [`AGENTS.md`](AGENTS.md).
+
 ## Desarrollo
 
 ```bash

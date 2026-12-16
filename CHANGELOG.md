@@ -1,0 +1,26 @@
+# Changelog
+
+Este archivo resume cambios relevantes para producto, infraestructura y operación. El detalle técnico y la evidencia de cada cambio vive en [`docs/changes/`](docs/changes/).
+
+## [Unreleased]
+
+- Sistema de documentación versionada para incorporación, arquitectura, seguridad, despliegues, operaciones y continuidad de agentes.
+- Configurado el Angular CLI MCP en modo seguro y añadido el skill oficial `angular-developer` al entorno de desarrollo.
+- Preparadas las conexiones MCP oficiales de Railway, Netlify y Stripe, pendientes de autorización de las cuentas.
+
+## [0.1.0] - 2026-12-16
+
+- Creada la base Angular 22 SSR/híbrida en `apps/web`.
+- Creada la API NestJS 12 en `apps/api`.
+- Separados los entornos `development` y `production` en Railway, con PostgreSQL independiente.
+- Preparados los sitios de frontend de desarrollo y producción en Netlify.
+- Añadido CI/CD de GitHub Actions para verificar ambas aplicaciones y desplegar según `develop` o `main`.
+- Añadido checkout de Stripe con resolución de precios en servidor, idempotencia y webhook firmado.
+- Añadidas medidas iniciales de seguridad: Helmet, CORS explícito, validación estricta, rate limit de checkout, consultas parametrizadas y contenedor no root.
+
+### Pendiente de esta versión
+
+- Configurar los secretos de GitHub Actions para activar los despliegues automáticos.
+- Configurar claves y webhook de Stripe antes de aceptar pagos reales.
+- Completar la validación final de contenido, catálogo, imágenes, legales y formularios.
+- Diseñar e implementar el panel de administración, autenticación, publicación, auditoría y almacenamiento de medios.

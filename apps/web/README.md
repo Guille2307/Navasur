@@ -1,4 +1,6 @@
-# NavasurWeb
+# Navasur Web
+
+Frontend Angular 22 SSR/híbrido del rediseño de Navasur. La guía de trabajo del repositorio está en [`../../docs/README.md`](../../docs/README.md); para desarrollo local consulta [`../../docs/development.md`](../../docs/development.md), y para despliegue [`../../docs/deployment.md`](../../docs/deployment.md).
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
 

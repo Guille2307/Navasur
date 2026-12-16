@@ -1,0 +1,14 @@
+# Architecture Decision Records
+
+Los ADR registran decisiones que sería costoso o peligroso reinterpretar desde el código. Un ADR debe explicar contexto, decisión, consecuencias y alternativas.
+
+## Índice
+
+- [`ADR-0001-two-environments.md`](ADR-0001-two-environments.md): solo development y production.
+- [`ADR-0002-application-layout.md`](ADR-0002-application-layout.md): dos aplicaciones en un repositorio sin gestor de monorepo.
+- [`ADR-0003-netlify-railway.md`](ADR-0003-netlify-railway.md): separación de hosting entre frontend y backend.
+- [`ADR-0004-security-and-payments.md`](ADR-0004-security-and-payments.md): API como autoridad para pagos y controles de seguridad.
+- [`ADR-0005-admin-content-management.md`](ADR-0005-admin-content-management.md): dirección del futuro panel editorial.
+
+Para una nueva decisión, copia la estructura de uno existente, usa el siguiente número y enlázalo desde el registro de cambio.
+
