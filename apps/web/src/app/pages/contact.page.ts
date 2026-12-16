@@ -1,17 +1,75 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+
+type ContactForm = 'particular' | 'profesional' | null;
 
 @Component({
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule],
   template: `
-    <section class="contact-hero"><div class="shell contact-hero-inner"><div><span class="eyebrow">Contacto</span><h1>Hablemos de buen aceite.</h1><p>¿Tienes alguna duda sobre nuestros aceites? ¿Quieres llevar Navasur a tu negocio?</p></div><img src="/assets/BODEGONES 3 ACEITES-aceite Navasur-9.jpg" alt="Aceite Navasur" /></div></section>
-    <section class="section shell contact-grid"><article class="contact-panel"><span class="eyebrow">Soy particular</span><h2>¿En qué podemos ayudarte?</h2><form (ngSubmit)="submit()"><label>Nombre y apellidos<input required /></label><label>Correo electrónico<input type="email" required /></label><label>Mensaje<textarea rows="4" required></textarea></label><label class="checkbox"><input type="checkbox" required /> He leído y acepto la política de privacidad.</label><button class="button" type="submit">Enviar mensaje <span aria-hidden="true">→</span></button></form></article><article class="contact-panel contact-panel-dark"><span class="eyebrow">Soy profesional</span><h2>Hagamos grandes cosas juntos.</h2><p>Distribución, tiendas especializadas y hostelería.</p><a class="button button-light" routerLink="/profesional">Solicitar información comercial <span aria-hidden="true">→</span></a></article></section>
-    @if (status) { <p class="shell form-status" role="status">{{ status }}</p> }
+    <section class="contact-hero">
+      <div class="shell contact-hero-inner contact-hero-static">
+        <img src="/assets/Recursos_web/productos.webp" alt="Aceites Navasur" />
+        <div>
+          <h1>Hablemos de buen aceite.</h1>
+          <p>Nos encantará hablar contigo.</p>
+          <button class="button" type="button" (click)="open('particular')">Soy particular</button>
+          <button class="button button-secondary" type="button" (click)="open('profesional')">Soy profesional</button>
+        </div>
+      </div>
+    </section>
+
+    @if (activeForm(); as form) {
+      <div class="dialog-backdrop" role="presentation" (click)="close()">
+        <section class="dialog-panel" role="dialog" aria-modal="true" [attr.aria-labelledby]="form + '-title'" (click)="$event.stopPropagation()">
+          <button class="dialog-close" type="button" aria-label="Cerrar" (click)="close()">×</button>
+          @if (form === 'particular') {
+            <h2 id="particular-title">¿En qué podemos ayudarte?</h2>
+            <form (ngSubmit)="submit()">
+              <label>Nombre y apellidos<input type="text" name="name" required /></label>
+              <label>Correo electrónico<input type="email" name="email" required /></label>
+              <label>Teléfono<input type="tel" name="phone" /></label>
+              <label>Mensaje<textarea name="message" required rows="4"></textarea></label>
+              <label class="checkbox"><input type="checkbox" required /> Acepto la política de privacidad (pendiente de integración).</label>
+              <label class="checkbox"><input type="checkbox" /> Deseo recibir comunicaciones comerciales.</label>
+              <button class="button" type="submit">Enviar mensaje de prueba</button>
+            </form>
+          } @else {
+            <h2 id="profesional-title">Hagamos grandes cosas juntos.</h2>
+            <form (ngSubmit)="submit()">
+              <label>Nombre y apellidos<input type="text" name="name" required /></label>
+              <label>Empresa<input type="text" name="company" required /></label>
+              <label>Actividad<select name="activity" required><option value="">Selecciona</option><option>Distribución</option><option>Hostelería</option><option>Tienda especializada</option><option>Otros</option></select></label>
+              <label>Zona geográfica<input type="text" name="zone" required /></label>
+              <label>Volumen estimado<input type="text" name="volume" /></label>
+              <label>Correo electrónico<input type="email" name="email" required /></label>
+              <label>Teléfono<input type="tel" name="phone" /></label>
+              <label>Mensaje<textarea name="message" required rows="4"></textarea></label>
+              <label class="checkbox"><input type="checkbox" required /> Acepto la política de privacidad (pendiente de integración).</label>
+              <label class="checkbox"><input type="checkbox" /> Deseo recibir comunicaciones comerciales.</label>
+              <button class="button" type="submit">Enviar mensaje de prueba</button>
+            </form>
+          }
+          @if (status()) { <p class="form-status" role="status">{{ status() }}</p> }
+        </section>
+      </div>
+    }
   `,
 })
 export class ContactPage {
-  protected status = '';
-  submit(): void { this.status = 'Gracias. El formulario está listo para conectarlo con el backend.'; }
+  protected readonly activeForm = signal<ContactForm>(null);
+  protected readonly status = signal('');
+
+  protected open(form: Exclude<ContactForm, null>): void {
+    this.status.set('');
+    this.activeForm.set(form);
+  }
+
+  protected close(): void {
+    this.activeForm.set(null);
+  }
+
+  protected submit(): void {
+    this.status.set('Mensaje preparado para la integración con el backend.');
+  }
 }

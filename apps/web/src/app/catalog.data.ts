@@ -29,11 +29,11 @@ export interface Product {
 export const PRODUCTS: Product[] = [
   {
     slug: 'limitada',
-    name: 'Edición Limitada',
+    name: 'Navasur Edición Limitada',
     eyebrow: 'Aceite de oliva virgen extra',
     shortTitle: 'Edición Limitada',
-    tagline: 'Haz especial cualquier día.',
-    description: 'Porque hay momentos que merecen algo especial. Un aceite de oliva virgen extra Picual, intenso, fresco y con carácter.',
+    tagline: 'Un pequeño lujo para cualquier día.',
+    description: 'Un aceite para disfrutar, compartir y convertir cualquier plato en un pequeño capricho.',
     image: '/assets/Recursos_web/limitada.webp',
     options: [
       { id: 'limitada-250', label: '12 botellas de 250 ml', price: 58, unitPrice: '19,33 €/L' },
@@ -53,10 +53,10 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'acero',
     name: 'aCero',
-    eyebrow: 'Aceite de oliva virgen extra Picual',
+    eyebrow: 'Cosecha temprana Picual',
     shortTitle: 'aCero',
     tagline: 'Lo extraordinario tiene su origen.',
-    description: 'Aceite de oliva virgen extra Picual de cosecha temprana, nacido en los olivares centenarios de altura de la Sierra del Acero, en Jaén.',
+    description: 'Aceite de oliva virgen extra Picual de cosecha temprana.',
     image: '/assets/Recursos_web/acero.webp',
     options: [{ id: 'acero-500', label: '6 botellas de 500 ml', price: 98, unitPrice: '32,67 €/L' }],
     details: ['Picual de cosecha temprana', 'Sierra del Acero, Jaén', 'Extracción en frío'],

@@ -1,81 +1,95 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { PRODUCTS } from '../catalog.data';
 
 @Component({
   standalone: true,
   imports: [RouterLink],
   template: `
     <section class="home-hero">
-      <div class="shell home-hero-copy">
-        <span class="eyebrow">Aceite de oliva virgen extra</span>
-        <h1>Tu capricho cotidiano.</h1>
+      <div class="home-hero-copy">
+        <small>ACEITE DE OLIVA VIRGEN EXTRA</small>
+        <h1>Tu capricho<br />cotidiano.</h1>
         <p>Hay pequeños placeres que hacen extraordinario cualquier día.</p>
         <a class="button" routerLink="/catalogo">Descubre nuestros aceites <span aria-hidden="true">→</span></a>
       </div>
+      <img src="/assets/Recursos_web/desayuno.webp" alt="Desayuno mediterráneo" />
     </section>
 
-    <section class="trust-strip" aria-label="Ventajas de Navasur">
-      <div class="shell trust-grid">
-        <div><span class="trust-icon" aria-hidden="true">◌</span><strong>Cosecha propia</strong></div>
-        <div><span class="trust-icon" aria-hidden="true">⌂</span><strong>Origen Jaén</strong></div>
-        <div><span class="trust-icon" aria-hidden="true">◯</span><strong>Calidad garantizada</strong></div>
-        <div><span class="trust-icon" aria-hidden="true">▱</span><strong>Envío gratuito en la Península</strong></div>
+    <section id="aceites" class="section home-collection">
+      <h2>Nuestros aceites</h2>
+      <p class="center">Tres formas de disfrutar. Una misma pasión.</p>
+      <div class="cards">
+        <article>
+          <img class="collection-card-image" src="/assets/drive/producto-edicion-limitada-white.png" alt="Botella Navasur Edición Limitada sobre fondo blanco" loading="lazy" />
+          <h3>Navasur Edición Limitada</h3>
+          <p>Un pequeño lujo para cualquier día.</p>
+          <a class="card-link" routerLink="/producto/limitada">Ver producto</a>
+        </article>
+        <article>
+          <img class="collection-card-image" src="/assets/drive/producto-acero-picual-white.png" alt="Botella aCero Picual sobre fondo blanco" loading="lazy" />
+          <h3>aCero Picual</h3>
+          <p>El carácter de lo extraordinario.</p>
+          <a class="card-link" routerLink="/producto/acero">Ver producto</a>
+        </article>
+        <article>
+          <img class="collection-card-image" src="/assets/drive/garrafas-5l.png" alt="Tres garrafas Navasur de cinco litros para formatos familiares" loading="lazy" />
+          <h3>Formatos familiares</h3>
+          <p>Que nunca falte lo bueno.</p>
+          <a class="card-link" routerLink="/producto/familia">Ver producto</a>
+        </article>
       </div>
     </section>
 
-    <section class="section shell">
-      <div class="section-heading"><h2>Tres formas de disfrutar. Una misma pasión.</h2></div>
-      <div class="product-grid">
-        @for (product of PRODUCTS; track product.slug) {
-          <a class="product-card" [routerLink]="['/producto', product.slug]">
-            <div class="product-card-image"><img [src]="product.image" [alt]="product.name" loading="lazy" /></div>
-            <span class="eyebrow">{{ product.eyebrow }}</span>
-            <h3>{{ product.name }}</h3>
-            <p>{{ product.tagline }}</p>
-            <span class="card-link">Descubrir <span aria-hidden="true">→</span></span>
-          </a>
-        }
-      </div>
-    </section>
-
-    <section class="origin-feature">
-      <div class="origin-feature-image"><img src="/assets/BODEGONES 3 ACEITES-aceite Navasur-9.jpg" alt="Aceite Navasur sobre pan en un paisaje mediterráneo" loading="lazy" /></div>
-      <div class="origin-feature-copy">
-        <span class="eyebrow">Nuestro origen</span>
+    <section id="origen" class="split">
+      <img class="origin-photo" src="/assets/origen-fabrica.jpg" alt="Maquinaria histórica de la almazara Navasur en Úbeda" loading="lazy" />
+      <div>
         <h2>Todo empieza en nuestra tierra.</h2>
         <p>En Jaén, el aceite es mucho más que un ingrediente. Es una forma de entender la gastronomía, de compartir y de disfrutar de la vida.</p>
-        <a class="button" routerLink="/origen">Conoce nuestro origen <span aria-hidden="true">→</span></a>
+        <a class="button" routerLink="/origen">Nuestro origen</a>
       </div>
     </section>
 
-    <section class="nicoliva-feature shell">
-      <img src="/assets/Recursos_web/nicoliva.webp" alt="Nicoliva" loading="lazy" />
+    <section id="nicoliva" class="split nico">
+      <img src="/assets/Recursos_web/nicoliva.webp" alt="Logotipo Nicoliva" loading="lazy" />
       <div>
-        <span class="eyebrow">El universo Nicoliva</span>
+        <small>EL UNIVERSO NICOLIVA</small>
         <h2>El catador más exigente.</h2>
-        <p>Hay gente a la que le gusta el aceite. Hay gente a la que le encanta el aceite. Y luego está Nicoliva.</p>
-        <a class="button button-secondary" routerLink="/nicoliva">Entra en su universo <span aria-hidden="true">→</span></a>
+        <p>Hay gente a la que le gusta el aceite. Y luego está Nicoliva.</p>
+        <p class="note">Vídeos y retratos pendientes de producción.</p>
+        <a class="button" routerLink="/nicoliva">Universo Nicoliva</a>
       </div>
     </section>
 
-    <section class="section shell">
-      <div class="section-heading"><h2>Pequeños caprichos. Grandes sabores.</h2></div>
-      <div class="moment-grid">
-        <a class="moment-card" routerLink="/recetas"><img src="/assets/Recursos_web/desayuno.webp" alt="Desayuno con aceite de oliva" loading="lazy" /><span>Momentos <b aria-hidden="true">→</b></span></a>
-        <a class="moment-card" routerLink="/recetas"><img src="/assets/BODEGONES 3 ACEITES-aceite Navasur-9.jpg" alt="Recetas mediterráneas con aceite" loading="lazy" /><span>Recetas <b aria-hidden="true">→</b></span></a>
-        <a class="moment-card" routerLink="/recetas"><img src="/assets/Recursos_web/productos.webp" alt="Productos Navasur" loading="lazy" /><span>Aceite y otras locuras <b aria-hidden="true">→</b></span></a>
+    <section id="momentos" class="section home-moments">
+      <h2>La vida está para mojar pan.</h2>
+      <div class="cards">
+        <article>
+          <img src="/assets/drive/acero-momento-28.jpg" alt="aCero vertiendo aceite sobre pan" loading="lazy" />
+          <h3>Momentos</h3>
+          <p>Pequeños placeres cotidianos.</p>
+        </article>
+        <article>
+          <img src="/assets/drive/acero-recetas-32.jpg" alt="Pan con aceite de oliva aCero" loading="lazy" />
+          <h3>Recetas</h3>
+          <p>Ideas sencillas para disfrutar.</p>
+        </article>
+        <article>
+          <img src="/assets/drive/bodegones-3-aceites-9.jpg" alt="Tres aceites Navasur" loading="lazy" />
+          <h3>Aceite y otras locuras</h3>
+          <p>Combinaciones sorprendentes.</p>
+        </article>
       </div>
     </section>
 
-    <section class="professional-banner">
-      <div class="shell professional-banner-inner">
-        <div><span class="eyebrow">Para profesionales</span><h2>Las cosas buenas están para compartirlas.</h2></div>
-        <a class="button button-light" routerLink="/profesional">Hablemos <span aria-hidden="true">→</span></a>
-      </div>
+    <div class="section center home-recipes-cta">
+      <a class="button" routerLink="/recetas">Descubre recetas y momentos</a>
+    </div>
+
+    <section class="section professional">
+      <h2>Las cosas buenas están para compartirlas.</h2>
+      <p>Distribución, tiendas especializadas y hostelería.</p>
+      <a class="button button-light" routerLink="/profesional">Contactar con Navasur <span aria-hidden="true">↗</span></a>
     </section>
   `,
 })
-export class HomePage {
-  protected readonly PRODUCTS = PRODUCTS;
-}
+export class HomePage {}

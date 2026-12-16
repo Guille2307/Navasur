@@ -5,9 +5,27 @@ import { RouterLink } from '@angular/router';
   standalone: true,
   imports: [RouterLink],
   template: `
-    <section class="editorial-hero"><div class="shell"><span class="eyebrow">Nuestro origen</span><h1>Todo empieza en nuestra tierra.</h1><p>Hay cosas que solo pueden nacer aquí.</p></div></section>
-    <section class="origin-story shell section"><div class="origin-story-image"><img src="/assets/hero_navasur.jpg" alt="Paisaje de olivos de Jaén" /></div><div><span class="eyebrow">El origen de todo</span><h2>Hay cosas que solo pueden nacer aquí.</h2><p>En Jaén, el aceite de oliva forma parte de nuestra manera de entender la vida. De nuestra gastronomía, de nuestras costumbres y de nuestra forma de compartir.</p><p>Navasur nace de esa tierra, de sus olivos y de una forma de hacer las cosas basada en el cuidado, el conocimiento y el respeto por el producto.</p><a class="button" routerLink="/catalogo">Conoce nuestros aceites <span aria-hidden="true">→</span></a></div></section>
-    <section class="origin-process"><div class="shell"><span class="eyebrow">Nuestra forma de hacer las cosas</span><h2>Del olivo a tu mesa, con respeto por cada paso.</h2><p>La historia, las instalaciones y los procesos de la almazara deben completarse con material corporativo validado antes de publicar.</p><a class="button button-light" routerLink="/catalogo">Descubre nuestros aceites <span aria-hidden="true">→</span></a></div></section>
+    <section class="intro">
+      <div class="shell">
+        <small>NUESTRO ORIGEN</small>
+        <h1>Todo empieza en nuestra tierra.</h1>
+        <p>Hay cosas que solo pueden nacer aquí.</p>
+      </div>
+    </section>
+    <section class="split origin-split">
+      <div class="placeholder editorial-placeholder">Fotografía panorámica de los olivares · pendiente</div>
+      <div>
+        <h2>El origen de todo.</h2>
+        <p>En Jaén, el aceite de oliva forma parte de nuestra manera de entender la vida. De nuestra gastronomía, de nuestras costumbres y de nuestra forma de compartir.</p>
+        <p>La tierra, el olivo, el clima y el tiempo. Cada uno aporta algo diferente al carácter de nuestros aceites.</p>
+      </div>
+    </section>
+    <section class="section origin-process-section">
+      <h2>Del olivo a tu mesa.</h2>
+      <div class="placeholder editorial-placeholder">Vídeo corporativo · pendiente de integración</div>
+      <p class="center">Detrás de cada botella hay una historia de trabajo, conocimiento y respeto por el producto.</p>
+      <div class="center"><a class="button" routerLink="/catalogo">Conoce nuestros aceites</a></div>
+    </section>
   `,
 })
 export class OriginPage {}

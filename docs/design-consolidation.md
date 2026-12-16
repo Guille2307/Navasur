@@ -8,8 +8,8 @@ Este documento consolida las referencias entregadas para el rediseño de Navasur
 
 | Fuente | Papel | Criterio de uso |
 | --- | --- | --- |
-| `NAVASUR_WEB_ENTREGA_COMPLETA/NAVASUR_WEB_PROJECT/07_DESARROLLO_WEB` | Prototipo HTML estático | Referencia de inventario de pantallas, flujo visual y comportamiento demo |
-| `NAVASUR_Web_Content_Master.docx` | Contenido editorial y comercial | Fuente principal para copy, arquitectura de contenidos y requisitos de cada pantalla |
+| `NAVASUR_WEB_ENTREGA_COMPLETA/NAVASUR_WEB_PROJECT/07_DESARROLLO_WEB` | Web entregada en HTML | Baseline principal para implementar estructura, composición, navegación y comportamiento visual en Angular |
+| `NAVASUR_Web_Content_Master.docx` | Contenido editorial y comercial | Fuente para completar y validar copy, arquitectura de contenidos y requisitos de negocio de cada pantalla |
 | `NAVASUR_WEB_ENTREGA_COMPLETA/NAVASUR_WEB_PROJECT/04_STYLE_GUIDE/NAVASUR_Web_Style_Guide.pdf` | Manual visual | Fuente principal para color, tipografía, grid, responsive, accesibilidad y estados |
 | `NAVASUR_WEB_ENTREGA_COMPLETA/NAVASUR_WEB_PROJECT/02_DISENO_DESKTOP/NAVASUR_Web_Design_Desktop.pdf` | Dirección de escritorio | Referencia de composición, módulos y dependencias de CMS |
 | `NAVASUR_WEB_ENTREGA_COMPLETA/NAVASUR_WEB_PROJECT/03_DISENO_MOBILE/NAVASUR_Web_Design_Mobile.pdf` | Dirección móvil | Referencia de navegación móvil, checkout, filtros y adaptación de componentes |
@@ -19,18 +19,18 @@ El DOCX no contiene imágenes embebidas; por eso las decisiones visuales se cont
 ## Jerarquía de decisión
 
 1. Seguridad, legalidad, accesibilidad y validación del negocio.
-2. Manual de estilos para tokens y comportamiento responsive.
-3. Content Master para textos, arquitectura editorial, catálogo y checkout.
-4. PDFs de desktop/mobile para composición y módulos.
-5. HTML de entrega como prototipo de interacción e inventario.
+2. HTML de `07_DESARROLLO_WEB` para estructura, composición, navegación y comportamiento visual.
+3. Manual de estilos para tokens, responsive, estados y accesibilidad.
+4. Content Master para textos, arquitectura editorial, catálogo y checkout.
+5. PDFs de desktop/mobile para contrastar módulos y resolver ambigüedades.
 
-El HTML contiene datos ficticios y una cesta local; no es una fuente válida para precios definitivos, pagos, autenticación, stock ni textos legales.
+El HTML es la referencia de implementación visual, pero contiene datos ficticios y una cesta local; no es autoridad para precios definitivos, pagos, autenticación, stock ni textos legales.
 
 ## Matriz de comparación
 
 | Área | Content Master / diseño | HTML entregado | Estado Angular consolidado |
 | --- | --- | --- | --- |
-| Pantallas | 16 pantallas: home, catálogo, 3 familias, origen, Nicoliva, recetas, receta, contacto, cesta, envío, pago, confirmación, cuenta y profesional | 16 HTML con prototipo estático | Las 16 rutas están cubiertas; se mantienen rutas separadas para checkout |
+| Pantallas | 16 pantallas: home, catálogo, 3 familias, origen, Nicoliva, recetas, receta, contacto, cesta, envío, pago, confirmación, cuenta y profesional | 16 HTML que forman el baseline de implementación | Las 16 rutas están cubiertas; se mantienen rutas separadas para checkout |
 | Home | “Tres formas de disfrutar. Una misma pasión.”, origen, Nicoliva, recetas y profesionales | Estructura correcta, copy abreviado | Heading y textos editoriales principales actualizados; recursos pendientes de aprobación |
 | Catálogo | Familias, cajas completas, formatos, precio por litro y total | Tarjetas y precios demo | Datos de opciones y precios de referencia centralizados en `catalog.data.ts`; validación comercial pendiente |
 | aCero | Cosecha temprana, Picual, Sierra del Acero, Jaén, extracción en frío y ficha técnica | Ficha breve | Copy, especificaciones y bloque editorial incorporados |

@@ -1,12 +1,80 @@
-import { Component } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+
+type RecipeCategory = 'todos' | 'recetas' | 'momentos' | 'locuras';
+interface EditorialCard {
+  title: string;
+  category: Exclude<RecipeCategory, 'todos'>;
+  image?: string;
+  route?: string;
+}
+
+const EDITORIAL_CARDS: EditorialCard[] = [
+  { title: 'Ensalada de pasta mediterránea', category: 'recetas', route: '/recetas/ensalada-pasta' },
+  { title: 'Ensalada de tomate', category: 'recetas' },
+  { title: 'Migas tradicionales', category: 'recetas' },
+  { title: 'Salmorejo', category: 'recetas' },
+  { title: 'Hummus casero', category: 'recetas' },
+  { title: 'Burrata con tomate', category: 'recetas' },
+  { title: 'El desayuno perfecto', category: 'momentos', image: '/assets/Recursos_web/desayuno.webp' },
+  { title: 'El placer de mojar pan', category: 'momentos' },
+  { title: 'Un aperitivo improvisado', category: 'momentos' },
+  { title: 'Helado de vainilla y AOVE', category: 'locuras' },
+  { title: 'Chocolate negro y AOVE', category: 'locuras' },
+  { title: 'AOVE y sal negra del Himalaya', category: 'locuras' },
+];
 
 @Component({
   standalone: true,
   imports: [RouterLink],
   template: `
-    <section class="recipes-hero"><div class="shell"><span class="eyebrow">Recetas y momentos</span><h1>La vida está para mojar pan.</h1><p>Pequeños placeres. Grandes momentos.</p></div></section>
-    <section class="section shell"><div class="filter-row" aria-label="Filtrar contenidos"><span class="pill">Todos</span><span class="pill">Recetas</span><span class="pill">Momentos</span><span class="pill">Aceite y otras locuras</span></div><div class="recipe-grid-cards"><a class="recipe-card" routerLink="/recetas/ensalada-pasta"><img src="/assets/Recursos_web/desayuno.webp" alt="Ensalada de pasta mediterránea" /><strong>Ensalada de pasta mediterránea</strong></a><a class="recipe-card" href="#"><img src="/assets/BODEGONES 3 ACEITES-aceite Navasur-9.jpg" alt="Tostada con tomate y AOVE" /><strong>Tostada con tomate y AOVE</strong></a><a class="recipe-card" href="#"><img src="/assets/Recursos_web/productos.webp" alt="Migas tradicionales" /><strong>Migas tradicionales</strong></a><a class="recipe-card" href="#"><img src="/assets/Recursos_web/acero.webp" alt="Bacalao con AOVE" /><strong>Bacalao con AOVE y pimientos</strong></a></div></section>
+    <section class="intro">
+      <div class="shell">
+        <small>RECETAS Y MOMENTOS</small>
+        <h1>La vida está para mojar pan.</h1>
+        <p>Pequeños placeres. Grandes momentos.</p>
+      </div>
+    </section>
+    <section class="section shell">
+      <div class="filters" aria-label="Filtrar contenidos">
+        @for (option of filterOptions; track option.value) {
+          <button class="filter" type="button" [attr.aria-pressed]="category() === option.value" [class.is-active]="category() === option.value" (click)="selectCategory(option.value)">{{ option.label }}</button>
+        }
+      </div>
+      <div class="cards editorial-cards">
+        @for (card of visibleCards(); track card.title) {
+          <article [attr.data-category]="card.category">
+            @if (card.image) {
+              <img [src]="card.image" [alt]="card.title" loading="lazy" />
+            } @else {
+              <div class="placeholder editorial-placeholder">Fotografía pendiente</div>
+            }
+            <h3>{{ card.title }}</h3>
+            @if (card.route) {
+              <a class="card-link" [routerLink]="card.route">Ver receta <span aria-hidden="true">→</span></a>
+            } @else {
+              <small>Contenido en preparación</small>
+            }
+          </article>
+        }
+      </div>
+    </section>
   `,
 })
-export class RecipesPage {}
+export class RecipesPage {
+  protected readonly category = signal<RecipeCategory>('todos');
+  protected readonly filterOptions: { value: RecipeCategory; label: string }[] = [
+    { value: 'todos', label: 'Todos' },
+    { value: 'recetas', label: 'Recetas' },
+    { value: 'momentos', label: 'Momentos' },
+    { value: 'locuras', label: 'Aceite y otras locuras' },
+  ];
+  protected readonly visibleCards = computed(() => {
+    const category = this.category();
+    return category === 'todos' ? EDITORIAL_CARDS : EDITORIAL_CARDS.filter((card) => card.category === category);
+  });
+
+  protected selectCategory(category: RecipeCategory): void {
+    this.category.set(category);
+  }
+}

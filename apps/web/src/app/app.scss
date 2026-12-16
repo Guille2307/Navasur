@@ -116,7 +116,7 @@
 }
 
 .account-link {
-  display: none;
+  display: inline-block;
 }
 
 .cart-link {
@@ -144,7 +144,13 @@
 }
 
 .site-footer {
-  margin-top: 6rem;
+  margin-top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.875rem 6%;
+  line-height: 1.6;
   color: var(--ink);
   border-top: 1px solid rgba(20, 43, 25, 0.18);
 }
@@ -201,10 +207,6 @@
 
   .desktop-nav {
     display: none;
-  }
-
-  .account-link {
-    display: inline-block;
   }
 
   .menu-toggle {
