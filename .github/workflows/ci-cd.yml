@@ -1,0 +1,120 @@
+name: Navasur CI/CD
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: navasur-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '22'
+  RAILWAY_PROJECT_ID: 27fe9a8b-d762-4af6-b4a4-203ad33cf84a
+
+jobs:
+  verify-web:
+    name: Verify Angular
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build Angular
+        run: npm run build
+
+  verify-api:
+    name: Verify NestJS API
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: apps/api/package-lock.json
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build NestJS
+        run: npm run build
+
+  deploy-development:
+    name: Deploy development
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    needs: [verify-web, verify-api]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install web dependencies
+        run: npm ci --prefix apps/web --no-audit --no-fund
+      - name: Deploy API to Railway development
+        run: npx --yes @railway/cli@5.52.1 up ./apps/api --path-as-root --ci --detach --service api-development --environment development --project "$RAILWAY_PROJECT_ID"
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+      - name: Build web for development
+        env:
+          NAVASUR_API_BASE_URL: https://api-development-development-a746c4e2.up.railway.app/api
+        run: npm run build:netlify --prefix apps/web
+      - name: Deploy web to Netlify development
+        run: npx --yes netlify-cli@27.5.2 deploy --dir apps/web/dist/navasur-web/browser --no-build --prod --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN"
+        env:
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID_DEVELOPMENT }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+
+  deploy-production:
+    name: Deploy production
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [verify-web, verify-api]
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install web dependencies
+        run: npm ci --prefix apps/web --no-audit --no-fund
+      - name: Deploy API to Railway production
+        run: npx --yes @railway/cli@5.52.1 up ./apps/api --path-as-root --ci --detach --service api --environment production --project "$RAILWAY_PROJECT_ID"
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+      - name: Build web for production
+        env:
+          NAVASUR_API_BASE_URL: https://api-production-e6d141e7.up.railway.app/api
+        run: npm run build:netlify --prefix apps/web
+      - name: Deploy web to Netlify production
+        run: npx --yes netlify-cli@27.5.2 deploy --dir apps/web/dist/navasur-web/browser --no-build --prod --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN"
+        env:
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID_PRODUCTION }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}

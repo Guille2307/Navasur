@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.angular/
+.env
+.env.*
+!.env.example
+coverage/
+tmp/*.pyc
+.railway/
+*.tsbuildinfo
+
+# Source references and local working files are kept outside the deployable repo.
+NAVASUR_WEB_ENTREGA_COMPLETA/
+NAVASUR_Web_Content_Master.docx
+tmp/

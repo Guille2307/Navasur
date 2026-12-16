@@ -1,0 +1,77 @@
+import { Routes } from '@angular/router';
+
+export const routes: Routes = [
+  {
+    path: '',
+    loadComponent: () => import('./pages/home.page').then((m) => m.HomePage),
+    title: 'Navasur | Tu capricho cotidiano',
+  },
+  {
+    path: 'catalogo',
+    loadComponent: () => import('./pages/catalog.page').then((m) => m.CatalogPage),
+    title: 'Nuestros aceites | Navasur',
+  },
+  {
+    path: 'producto/:slug',
+    loadComponent: () => import('./pages/product.page').then((m) => m.ProductPage),
+  },
+  { path: 'acero', redirectTo: 'producto/acero', pathMatch: 'full' },
+  { path: 'limitada', redirectTo: 'producto/limitada', pathMatch: 'full' },
+  { path: 'familia', redirectTo: 'producto/familia', pathMatch: 'full' },
+  {
+    path: 'origen',
+    loadComponent: () => import('./pages/origin.page').then((m) => m.OriginPage),
+    title: 'Nuestro origen | Navasur',
+  },
+  {
+    path: 'nicoliva',
+    loadComponent: () => import('./pages/nicoliva.page').then((m) => m.NicolivaPage),
+    title: 'Universo Nicoliva | Navasur',
+  },
+  {
+    path: 'recetas',
+    loadComponent: () => import('./pages/recipes.page').then((m) => m.RecipesPage),
+    title: 'Recetas y momentos | Navasur',
+  },
+  {
+    path: 'recetas/ensalada-pasta',
+    loadComponent: () => import('./pages/recipe-detail.page').then((m) => m.RecipeDetailPage),
+    title: 'Ensalada de pasta mediterránea | Navasur',
+  },
+  {
+    path: 'contacto',
+    loadComponent: () => import('./pages/contact.page').then((m) => m.ContactPage),
+    title: 'Contacto | Navasur',
+  },
+  {
+    path: 'profesional',
+    loadComponent: () => import('./pages/professional.page').then((m) => m.ProfessionalPage),
+    title: 'Soy profesional | Navasur',
+  },
+  {
+    path: 'cesta',
+    loadComponent: () => import('./pages/basket.page').then((m) => m.BasketPage),
+    title: 'Tu cesta | Navasur',
+  },
+  {
+    path: 'cuenta',
+    loadComponent: () => import('./pages/account.page').then((m) => m.AccountPage),
+    title: 'Mi cuenta | Navasur',
+  },
+  {
+    path: 'envio',
+    loadComponent: () => import('./pages/checkout.page').then((m) => m.CheckoutPage),
+    title: 'Datos y envío | Navasur',
+  },
+  {
+    path: 'pago',
+    loadComponent: () => import('./pages/checkout.page').then((m) => m.CheckoutPage),
+    title: 'Pago y resumen | Navasur',
+  },
+  {
+    path: 'confirmacion',
+    loadComponent: () => import('./pages/checkout.page').then((m) => m.CheckoutPage),
+    title: 'Confirmación | Navasur',
+  },
+  { path: '**', redirectTo: '' },
+];
