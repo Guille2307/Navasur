@@ -3,7 +3,7 @@
 - Fecha: 2026-12-16
 - Autor/agente: Codex
 - Rama: `develop`
-- Estado: En curso
+- Estado: Desplegado en development
 - PR/issue: `N/A`
 - Tipo: `feat` / `security` / `infra`
 
@@ -49,19 +49,20 @@ Permitir al futuro panel de agencia subir, descargar y eliminar imágenes median
 | Comprobación | Resultado | Evidencia |
 | --- | --- | --- |
 | Build web | `NO EJECUTADA` | Cambio limitado a la API |
-| Build API | `FALLIDA` | El `node_modules` local está incompleto y faltan dependencias existentes de la API; el lockfile sí se regeneró correctamente |
+| Build API | `OK` | GitHub Actions run `49867854635` completó correctamente el build limpio |
 | Tests | `NO EJECUTADA` | La API no tiene script de tests configurado |
-| Health/flujo funcional | `PENDIENTE` | Requiere desplegar el contrato en development |
+| Health/flujo funcional | `OK` parcial | `/api/health` devuelve `status=ok` y `database=up`; sin clave el endpoint storage devuelve `401` |
 
 ## Despliegue
 
 - Entorno previsto: `development`
-- Commit/deploy: pendiente de revisión y push.
-- Verificaciones posteriores: probar una subida con una credencial interna y comprobar que el bucket sigue privado.
+- Commit/deploy: commit `001a23c`; API desplegada en Railway development. Variables R2 y `STORAGE_ADMIN_API_KEY` aplicadas en Railway.
+- Verificaciones posteriores: health correcto y guard activo. Falta ejecutar una subida controlada y comprobar que el bucket sigue privado.
 - Rollback: revertir el cambio de código y conservar los objetos para revisión.
 
 ## Riesgos y siguientes pasos
 
 - El guard por API key no es la autenticación final del panel.
+- Las imágenes existentes siguen sirviéndose desde los assets estáticos de Netlify; todavía no se han migrado a R2.
 - Añadir autenticación, roles, MFA, auditoría y asociación de objetos con contenido antes de permitir uso editorial.
 - Activar `REQUIRE_STORAGE_CONFIG=true` en Railway cuando la integración quede desplegada y verificada.
