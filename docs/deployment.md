@@ -44,7 +44,7 @@ En GitHub Actions se lee desde las variables de repositorio `NAVASUR_PUBLIC_MEDI
 - Development: URL `r2.dev` de `navasur-development-public`, solo para pruebas.
 - Production: dominio personalizado de `navasur-production-public`, pendiente de conectar una zona DNS de Cloudflare.
 
-Development ya tiene configurada `NAVASUR_PUBLIC_MEDIA_BASE_URL_DEVELOPMENT` con la URL `r2.dev`. Production mantiene `NAVASUR_PUBLIC_MEDIA_BASE_URL_PRODUCTION` vacía. Si una variable está vacía, el frontend conserva los assets locales de Netlify; esto permite hacer rollback eliminando la variable sin cambiar el código.
+Development ya tiene configurada `NAVASUR_PUBLIC_MEDIA_BASE_URL_DEVELOPMENT` con la URL `r2.dev`. Production mantiene `NAVASUR_PUBLIC_MEDIA_BASE_URL_PRODUCTION` vacía. Si una variable está vacía, el frontend conserva los assets locales de Netlify; esto permite hacer rollback eliminando la variable sin cambiar el código. La misma configuración runtime cubre imágenes `<img>` y fondos CSS editoriales.
 
 ## Despliegue manual de emergencia
 

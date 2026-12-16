@@ -10,6 +10,8 @@
   --muted: #657067;
   --line: rgba(20, 43, 25, 0.16);
   --shadow: 0 18px 50px rgba(20, 43, 25, 0.09);
+  --navasur-media-bodegones-9: url('/assets/BODEGONES 3 ACEITES-aceite Navasur-9.jpg');
+  --navasur-media-hero: url('/assets/hero_navasur.jpg');
   color: var(--ink);
   background: var(--paper);
   font-family: 'Montserrat', Arial, sans-serif;
@@ -1160,7 +1162,7 @@ select {
   min-height: 360px;
   align-items: end;
   padding-block: 4rem;
-  background: linear-gradient(90deg, rgba(247, 245, 239, 0.95), rgba(247, 245, 239, 0.4)), url('/assets/BODEGONES 3 ACEITES-aceite Navasur-9.jpg') center / cover;
+  background: linear-gradient(90deg, rgba(247, 245, 239, 0.95), rgba(247, 245, 239, 0.4)), var(--navasur-media-bodegones-9) center / cover;
 }
 
 .editorial-hero h1,
@@ -1200,7 +1202,7 @@ select {
 .origin-process {
   padding-block: 6rem;
   color: var(--paper);
-  background: var(--ink) url('/assets/hero_navasur.jpg') center / cover;
+  background: var(--ink) var(--navasur-media-hero) center / cover;
 }
 
 .origin-process p {
@@ -1239,7 +1241,7 @@ select {
   padding: 1.5rem;
   place-items: end start;
   color: var(--paper);
-  background: linear-gradient(135deg, rgba(20, 43, 25, 0.15), rgba(20, 43, 25, 0.84)), url('/assets/BODEGONES 3 ACEITES-aceite Navasur-9.jpg') center / cover;
+  background: linear-gradient(135deg, rgba(20, 43, 25, 0.15), rgba(20, 43, 25, 0.84)), var(--navasur-media-bodegones-9) center / cover;
   border-radius: 0.9rem;
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 2rem;
@@ -1257,7 +1259,7 @@ select {
 .recipes-hero {
   min-height: 380px;
   padding-block: 5rem;
-  background: linear-gradient(90deg, rgba(247, 245, 239, 0.94), rgba(247, 245, 239, 0.25)), url('/assets/BODEGONES 3 ACEITES-aceite Navasur-9.jpg') center / cover;
+  background: linear-gradient(90deg, rgba(247, 245, 239, 0.94), rgba(247, 245, 239, 0.25)), var(--navasur-media-bodegones-9) center / cover;
 }
 
 .filter-row {

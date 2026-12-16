@@ -11,7 +11,7 @@ Navasur usa Cloudflare R2 como almacenamiento de objetos para media editorial y 
 
 Los buckets privados conservan originales, borradores y contenido no publicado. Los buckets públicos solo deben contener objetos aprobados para la web. El frontend nunca recibe credenciales S3 de R2.
 
-La web utiliza un dominio base de media inyectado en runtime mediante `NAVASUR_PUBLIC_MEDIA_BASE_URL`. Mientras esa variable esté vacía, Angular mantiene el fallback a `apps/web/public/assets`, lo que permite migrar y validar las imágenes sin una ventana de indisponibilidad.
+La web utiliza un dominio base de media inyectado en runtime mediante `NAVASUR_PUBLIC_MEDIA_BASE_URL`. La función `mediaUrl()` resuelve las imágenes `<img>` y el mismo runtime configura las variables CSS de los fondos editoriales. Mientras esa variable esté vacía, Angular mantiene el fallback a `apps/web/public/assets`, lo que permite migrar y validar las imágenes sin una ventana de indisponibilidad.
 
 Cloudflare recomienda `r2.dev` para tráfico no productivo y un dominio personalizado para producción, donde se pueden aplicar caché y controles adicionales. No se debe crear un CNAME propio apuntando a `r2.dev`.
 
@@ -111,4 +111,4 @@ El header `x-storage-admin-key` es una barrera interna temporal para esta primer
 - Development CORS: `https://navasur-development.netlify.app` y `http://localhost:4200`, métodos `GET` y `HEAD`.
 - Production CORS: `https://navasur.netlify.app`, métodos `GET` y `HEAD`; el acceso público sigue desactivado.
 
-Se han migrado los assets gráficos publicados de la web al bucket `navasur-development-public` (carpetas `drive/` y `Recursos_web/`, además de los assets generales). La variable de GitHub Actions `NAVASUR_PUBLIC_MEDIA_BASE_URL_DEVELOPMENT` apunta a la URL pública de development. Production no contiene esta migración y mantiene la variable vacía.
+Se han migrado los assets gráficos publicados de la web al bucket `navasur-development-public` (carpetas `drive/` y `Recursos_web/`, además de los assets generales). La variable de GitHub Actions `NAVASUR_PUBLIC_MEDIA_BASE_URL_DEVELOPMENT` apunta a la URL pública de development. Las imágenes `<img>` y los fondos CSS editoriales se resuelven desde esa URL en development. Production no contiene esta migración y mantiene la variable vacía.

@@ -5,10 +5,9 @@ const LOCAL_ASSET_PREFIX = '/assets/';
 /**
  * Returns the public URL for a media asset.
  *
- * Development keeps using Netlify-bundled assets until the corresponding
- * object has been published to R2. Setting publicMediaBaseUrl switches the
- * same relative paths to the published R2 media domain without changing page
- * components or content data.
+ * Setting publicMediaBaseUrl switches the same relative paths to the
+ * published R2 media domain without changing page components or content data.
+ * When it is empty, the local public/assets copy remains the safe fallback.
  */
 export function mediaUrl(assetPath: string): string {
   const normalizedPath = assetPath.trim().replace(/^\/?assets\//u, '').replace(/^\/+/, '');

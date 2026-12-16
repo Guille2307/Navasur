@@ -20,6 +20,7 @@ Preparar el almacenamiento de imágenes para el futuro panel de administración 
 - Añadido `NAVASUR_PUBLIC_MEDIA_BASE_URL` a la configuración runtime del frontend.
 - Conectadas las variables opcionales de GitHub Actions para activar la base pública por entorno sin tocar el código.
 - Centralizadas las URLs de imágenes Angular en `media-url.ts`, con fallback automático a `/assets/`.
+- Conectados los fondos CSS editoriales a variables runtime para que también resuelvan sus objetos desde R2, manteniendo el fallback local.
 - Migrados los assets gráficos publicados de `apps/web/public/assets` a `navasur-development-public`, conservando las rutas `drive/` y `Recursos_web/`.
 - Configurada la variable pública de GitHub Actions `NAVASUR_PUBLIC_MEDIA_BASE_URL_DEVELOPMENT` con la URL `r2.dev` de development.
 - Actualizada la documentación de arquitectura, entornos, despliegue, storage y decisiones.
@@ -51,8 +52,9 @@ Preparar el almacenamiento de imágenes para el futuro panel de administración 
 | Build Angular | OK | `npm run build:netlify` completó y generó `dist/navasur-web` |
 | Build API Docker | OK | `npm run build:api:docker` ejecutó `npm ci` y `nest build` dentro de `apps/api/Dockerfile` |
 | Objetos R2 development | OK | Cloudflare confirmó la subida; tres objetos representativos responden HTTP 200 |
+| Fondos CSS editoriales | OK | `runtime-config.js` configura las variables CSS de `BODEGONES...-9.jpg` y `hero_navasur.jpg` con la base pública de R2 |
 | Production sin activación | OK | No se han subido objetos ni configurado la variable de production |
 
 ## Siguiente paso seguro
 
-Desplegar `develop`, hacer una revisión visual completa en Netlify development y comprobar que las imágenes se sirven desde R2. Mantener production sin activación hasta conectar un dominio personalizado y aprobar la revisión.
+Desplegar `develop`, hacer una revisión visual completa en Netlify development y comprobar que las imágenes y fondos CSS se sirven desde R2. Mantener production sin activación hasta conectar un dominio personalizado y aprobar la revisión.
