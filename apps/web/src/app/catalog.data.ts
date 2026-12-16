@@ -5,6 +5,11 @@ export interface ProductOption {
   unitPrice: string;
 }
 
+export interface ProductSpec {
+  label: string;
+  value: string;
+}
+
 export interface Product {
   slug: string;
   name: string;
@@ -15,52 +20,81 @@ export interface Product {
   image: string;
   options: ProductOption[];
   details: string[];
+  specs: ProductSpec[];
+  story: string;
   idealFor: string;
+  shippingNote: string;
 }
 
 export const PRODUCTS: Product[] = [
   {
     slug: 'limitada',
-    name: 'Navasur Edición Limitada',
+    name: 'Edición Limitada',
     eyebrow: 'Aceite de oliva virgen extra',
     shortTitle: 'Edición Limitada',
-    tagline: 'El buen gusto de cada día.',
-    description: 'Un virgen extra de variedad Picual, intenso, fresco y equilibrado, que aporta carácter a tus platos.',
+    tagline: 'Haz especial cualquier día.',
+    description: 'Porque hay momentos que merecen algo especial. Un aceite de oliva virgen extra Picual, intenso, fresco y con carácter.',
     image: '/assets/Recursos_web/limitada.webp',
     options: [
       { id: 'limitada-250', label: '12 botellas de 250 ml', price: 58, unitPrice: '19,33 €/L' },
       { id: 'limitada-500', label: '12 botellas de 500 ml', price: 69.4, unitPrice: '11,57 €/L' },
     ],
-    details: ['Variedad Picual', 'Perfil frutado, con notas amargas y picantes', 'Envase de vidrio'],
+    details: ['Variedad Picual', 'Intenso, fresco y con carácter', 'Botella de vidrio'],
+    specs: [
+      { label: 'Variedad', value: 'Picual' },
+      { label: 'Perfil', value: 'Frutado, con notas amargas y picantes' },
+      { label: 'Envase', value: 'Botella de vidrio' },
+      { label: 'Formatos', value: '250 ml y 500 ml' },
+    ],
+    story: 'Un aceite pensado para esos momentos que convierten cualquier día en algo especial.',
     idealFor: 'En ensaladas, verduras, quesos, pescados o con ese trozo de pan que siempre acaba en el plato.',
+    shippingNote: 'Envío gratuito en la Península, pendiente de confirmación de zonas y tarifas.',
   },
   {
     slug: 'acero',
-    name: 'aCero Picual',
-    eyebrow: 'Aceite de oliva virgen extra',
-    shortTitle: 'aCero Picual',
-    tagline: 'El primer capricho de la cosecha.',
-    description: 'Un aceite de oliva virgen extra de cosecha temprana, nacido en los olivares centenarios de altura de la Sierra del Acero, en Jaén.',
+    name: 'aCero',
+    eyebrow: 'Aceite de oliva virgen extra Picual',
+    shortTitle: 'aCero',
+    tagline: 'Lo extraordinario tiene su origen.',
+    description: 'Aceite de oliva virgen extra Picual de cosecha temprana, nacido en los olivares centenarios de altura de la Sierra del Acero, en Jaén.',
     image: '/assets/Recursos_web/acero.webp',
     options: [{ id: 'acero-500', label: '6 botellas de 500 ml', price: 98, unitPrice: '32,67 €/L' }],
-    details: ['Variedad Picual', 'Origen Sierra del Acero, Jaén', 'Cosecha temprana y extracción en frío'],
+    details: ['Picual de cosecha temprana', 'Sierra del Acero, Jaén', 'Extracción en frío'],
+    specs: [
+      { label: 'Variedad', value: 'Picual' },
+      { label: 'Origen', value: 'Sierra del Acero, Jaén' },
+      { label: 'Recolección', value: 'Principios de octubre' },
+      { label: 'Extracción', value: 'En frío' },
+      { label: 'Perfil', value: 'Frutado intenso, con carácter' },
+      { label: 'Envase', value: 'Botella de 500 ml' },
+    ],
+    story: 'Todo empieza en nuestros olivares centenarios. Recolectamos temprano y extraemos en frío para conservar la intensidad y el carácter de la cosecha.',
     idealFor: 'Sobre una buena tostada, acompañando tus platos favoritos o, sencillamente, con un trozo de pan.',
+    shippingNote: 'Envío gratuito en la Península, pendiente de confirmación de zonas y tarifas.',
   },
   {
     slug: 'familia',
     name: 'Formatos familiares',
     eyebrow: 'Aceite de oliva virgen extra',
     shortTitle: 'Formatos familiares',
-    tagline: 'Todo el carácter del Picual.',
-    description: 'El mismo aceite de siempre en formatos pensados para disfrutarlo todos los días.',
+    tagline: 'Que nunca falte lo bueno.',
+    description: 'Que nunca falte lo bueno. El mismo aceite de oliva virgen extra en formatos pensados para disfrutarlo todos los días.',
     image: '/assets/Recursos_web/familia.webp',
     options: [
       { id: 'familia-2l-3', label: '3 garrafas de 2 L', price: 45, unitPrice: '7,50 €/L' },
       { id: 'familia-2l-8', label: '8 garrafas de 2 L', price: 114, unitPrice: '7,13 €/L' },
       { id: 'familia-5l-3', label: '3 garrafas de 5 L', price: 103, unitPrice: '6,87 €/L' },
     ],
-    details: ['Aceite de oliva virgen extra', 'Formatos para cocinar, aliñar y compartir', 'Venta por cajas completas'],
+    details: ['Aceite de oliva virgen extra', 'Formatos de 2 L y 5 L', 'Venta por cajas completas'],
+    specs: [
+      { label: 'Variedad', value: 'Picual' },
+      { label: 'Formatos', value: '2 L y 5 L' },
+      { label: 'Presentación', value: 'Cajas completas' },
+      { label: 'Uso', value: 'Cocinar, aliñar y compartir' },
+    ],
+    story: 'Formatos para que el buen aceite forme parte de todos los días: cocinar, aliñar, compartir y volver a empezar.',
     idealFor: 'En tus recetas de siempre, en las que estás a punto de descubrir y en todos esos pequeños momentos que hacen especial cada día.',
+    shippingNote: 'Los precios y posibles promociones por caja deben validarse antes de publicar.',
   },
 ];
 

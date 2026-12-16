@@ -7,16 +7,18 @@ Este es el punto de entrada para cualquier persona o agente que vaya a trabajar 
 1. [`CONTRIBUTING.md`](../CONTRIBUTING.md): cómo empezar, trabajar y abrir una PR.
 2. [`project-context.md`](project-context.md): objetivo, alcance, referencias y estado de producto.
 3. [`architecture.md`](architecture.md): aplicaciones, datos y flujos principales.
-4. [`environments.md`](environments.md): ramas, URLs, variables y separación de entornos.
-5. [`development.md`](development.md): comandos locales, Docker y validaciones.
-6. [`security.md`](security.md): controles obligatorios y revisión de amenazas.
-7. [`deployment.md`](deployment.md): GitHub Actions, Railway, Netlify y rollback.
+4. [`design-consolidation.md`](design-consolidation.md): comparación de fuentes y baseline visual/editorial.
+5. [`environments.md`](environments.md): ramas, URLs, variables y separación de entornos.
+6. [`development.md`](development.md): comandos locales, Docker y validaciones.
+7. [`security.md`](security.md): controles obligatorios y revisión de amenazas.
+8. [`deployment.md`](deployment.md): GitHub Actions, Railway, Netlify y rollback.
 
 ## Índice
 
 | Área | Documento | Cuándo leerlo |
 | --- | --- | --- |
 | Producto | [`project-context.md`](project-context.md) | Antes de cambiar contenido o rutas |
+| Diseño y contenido | [`design-consolidation.md`](design-consolidation.md) | Antes de cambiar una pantalla, copy o componente visual |
 | Arquitectura | [`architecture.md`](architecture.md) | Antes de cambiar límites entre web, API o base de datos |
 | Entornos | [`environments.md`](environments.md) | Antes de tocar configuración o despliegues |
 | Desarrollo | [`development.md`](development.md) | Al preparar el entorno local o CI |

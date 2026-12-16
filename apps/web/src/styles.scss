@@ -6,6 +6,7 @@
   --olive: #788638;
   --paper: #ffffff;
   --ivory: #f7f5ef;
+  --black: #171717;
   --muted: #657067;
   --line: rgba(20, 43, 25, 0.16);
   --shadow: 0 18px 50px rgba(20, 43, 25, 0.09);
@@ -171,6 +172,12 @@ p {
 .button.button-light {
   background: var(--paper);
   border-color: var(--paper);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
 }
 
 .muted {
@@ -671,6 +678,64 @@ select {
   background: var(--ivory);
 }
 
+.product-information {
+  background: var(--paper);
+}
+
+.product-information-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: start;
+  gap: clamp(2rem, 8vw, 8rem);
+}
+
+.product-information h2 {
+  max-width: 16ch;
+  font-size: clamp(2rem, 3.2vw, 3.2rem);
+}
+
+.product-specs {
+  padding: 1.5rem;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+
+.product-specs h3 {
+  margin-bottom: 1rem;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.product-specs dl {
+  margin: 0;
+}
+
+.product-spec-row {
+  display: grid;
+  grid-template-columns: minmax(7rem, 0.7fr) 1.3fr;
+  gap: 1rem;
+  padding-block: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.product-spec-row dt,
+.product-spec-row dd {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.product-spec-row dt {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.product-spec-row dd {
+  font-weight: 600;
+}
+
 .product-callout-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -960,6 +1025,19 @@ form label {
   font-weight: 600;
 }
 
+.recipe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.recipe-actions .button {
+  min-height: 44px;
+  padding-inline: 1rem;
+  font-size: 0.85rem;
+}
+
 .recipe-content ul,
 .recipe-content ol {
   display: grid;
@@ -1114,7 +1192,8 @@ form label {
 
   .recipe-detail-layout,
   .checkout-grid,
-  .account-grid {
+  .account-grid,
+  .product-information-grid {
     grid-template-columns: 1fr;
   }
 

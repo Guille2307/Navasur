@@ -25,7 +25,7 @@ import { PRODUCTS } from '../catalog.data';
     </section>
 
     <section class="section shell">
-      <div class="section-heading"><h2>Nuestros aceites</h2></div>
+      <div class="section-heading"><h2>Tres formas de disfrutar. Una misma pasión.</h2></div>
       <div class="product-grid">
         @for (product of PRODUCTS; track product.slug) {
           <a class="product-card" [routerLink]="['/producto', product.slug]">
@@ -54,7 +54,7 @@ import { PRODUCTS } from '../catalog.data';
       <div>
         <span class="eyebrow">El universo Nicoliva</span>
         <h2>El catador más exigente.</h2>
-        <p>Hay gente a la que le gusta el aceite. Y luego está Nicoliva.</p>
+        <p>Hay gente a la que le gusta el aceite. Hay gente a la que le encanta el aceite. Y luego está Nicoliva.</p>
         <a class="button button-secondary" routerLink="/nicoliva">Entra en su universo <span aria-hidden="true">→</span></a>
       </div>
     </section>
