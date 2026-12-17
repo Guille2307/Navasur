@@ -16,7 +16,7 @@ Ajustes pedidos por el cliente tras revisar las fichas `/recetas/:slug` (p. ej. 
 - Incluido:
   - Fichas de detalle (recetas, momentos, aceite y otras locuras): la cabecera (kicker, título y subtítulo) usa el mismo ancho (980 px) y margen izquierdo que la foto y el resto de la ficha.
   - Ingredientes como lista con viñetas, sin casillas de verificación.
-  - "El aceite recomendado" pasa de bloque a media pantalla a una tarjeta compacta dentro del contenedor (imagen de 240 px de alto en escritorio, 200 px en móvil).
+  - "El aceite recomendado" pasa de bloque a media pantalla a una tarjeta compacta dentro del contenedor (imagen de 240 px de alto en escritorio, 200 px en móvil, con `object-fit: contain` para que la botella se vea entera aunque las fotos tengan proporciones distintas).
   - Botón "Volver a recetas / momentos / aceite y otras locuras" sin flecha y con el estilo `.button` lima de toda la web.
   - Nuestros aceites, Nuestro origen, Nicoliva y Recetas: un ~30-35 % menos de espacio entre la cabecera de página y la primera sección (menos padding inferior en `.intro` y menos padding superior en la sección siguiente). En Contacto, que solo tiene cabecera, se reduce el padding vertical del bloque de texto.
 - No incluido: Inicio, fichas de producto, "También te puede gustar" (sin cambios).
