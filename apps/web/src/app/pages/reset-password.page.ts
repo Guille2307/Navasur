@@ -7,12 +7,14 @@ import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../api-client';
 import { AuthStore } from '../account/auth.store';
 import { readLinkToken } from '../account/link-token';
+import { passwordConfirmError } from '../account/password-confirm';
+import { PasswordFieldComponent } from '../account/password-field.component';
 import { UiTexts } from '../ui-texts';
 
 /** Destino del enlace de recuperación (/restablecer-contrasena#token=…). */
 @Component({
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, PasswordFieldComponent],
   template: `
     @let r = texts().recovery;
     @let t = texts().auth;
@@ -31,9 +33,10 @@ import { UiTexts } from '../ui-texts';
       } @else {
         <p>{{ r.resetIntro }}</p>
         <form class="panel checkout-form auth-form" novalidate (ngSubmit)="save()">
-          <label>{{ r.newPassword }}<input type="password" name="password" autocomplete="new-password" minlength="10" maxlength="128" aria-describedby="password-hint" [(ngModel)]="password" required /></label>
-          <label>{{ r.repeatPassword }}<input type="password" name="repeat" autocomplete="new-password" maxlength="128" [(ngModel)]="repeat" required /></label>
+          <app-password-field inputId="reset-password" [label]="r.newPassword" autocomplete="new-password" [minlength]="10" describedBy="password-hint" [(value)]="password" />
           <p id="password-hint" class="note">{{ t.passwordHint }}</p>
+          <app-password-field inputId="reset-password-repeat" name="repeat" [label]="r.repeatPassword" autocomplete="new-password"
+            [invalid]="confirmMismatch()" [(value)]="repeat" />
           <button class="button" type="submit" [disabled]="busy()">{{ busy() ? t.working : r.resetSubmit }}</button>
           @if (error()) { <p class="form-status form-error" role="alert">{{ error() }}</p> }
         </form>
@@ -53,6 +56,7 @@ export class ResetPasswordPage implements OnInit {
   protected readonly error = signal('');
   protected password = '';
   protected repeat = '';
+  protected readonly confirmMismatch = signal(false);
   private token: string | null = null;
 
   ngOnInit(): void {
@@ -63,9 +67,10 @@ export class ResetPasswordPage implements OnInit {
   }
 
   protected async save(): Promise<void> {
-    const r = this.texts().recovery;
     if (this.password.length < 10) return this.error.set(this.texts().auth.passwordTooShort);
-    if (this.password !== this.repeat) return this.error.set(r.passwordsDiffer);
+    const confirmError = passwordConfirmError(this.password, this.repeat, this.texts().auth);
+    this.confirmMismatch.set(!!confirmError);
+    if (confirmError) return this.error.set(confirmError);
     this.busy.set(true);
     this.error.set('');
     try {

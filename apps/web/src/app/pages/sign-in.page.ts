@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { safeReturnUrl } from '../account/account.models';
 import { AuthStore } from '../account/auth.store';
+import { passwordConfirmError } from '../account/password-confirm';
+import { PasswordFieldComponent } from '../account/password-field.component';
 import { ApiClient } from '../api-client';
 import { firstValueFrom } from 'rxjs';
 import { fillText, UiTexts } from '../ui-texts';
@@ -13,7 +15,7 @@ type Sent = 'registro' | 'recuperar' | null;
 
 @Component({
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, PasswordFieldComponent],
   template: `
     @let t = texts().auth;
     <section class="section narrow auth-page">
@@ -52,7 +54,7 @@ type Sent = 'registro' | 'recuperar' | null;
       @if (mode() === 'ingresar') {
         <form id="panel-ingresar" class="panel checkout-form auth-form" role="tabpanel" aria-labelledby="tab-ingresar" novalidate (ngSubmit)="signIn()">
           <label>{{ t.email }}<input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" [(ngModel)]="email" required /></label>
-          <label>{{ t.password }}<input type="password" name="password" autocomplete="current-password" maxlength="128" [(ngModel)]="password" required /></label>
+          <app-password-field inputId="signin-password" [label]="t.password" autocomplete="current-password" [(value)]="password" />
           <button class="button" type="submit" [disabled]="busy()">{{ busy() ? t.working : t.submitSignIn }}</button>
           <button class="auth-forgot" type="button" (click)="setMode('recuperar')">{{ t.forgotLink }}</button>
           @if (error()) { <p class="form-status form-error" role="alert">{{ error() }}</p> }
@@ -61,8 +63,10 @@ type Sent = 'registro' | 'recuperar' | null;
         <form id="panel-registro" class="panel checkout-form auth-form" role="tabpanel" aria-labelledby="tab-registro" novalidate (ngSubmit)="register()">
           <label>{{ t.name }}<input type="text" name="name" autocomplete="given-name" maxlength="80" [(ngModel)]="name" required /></label>
           <label>{{ t.email }}<input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" [(ngModel)]="email" required /></label>
-          <label>{{ t.password }}<input type="password" name="password" autocomplete="new-password" minlength="10" maxlength="128" aria-describedby="password-hint" [(ngModel)]="password" required /></label>
+          <app-password-field inputId="register-password" [label]="t.password" autocomplete="new-password" [minlength]="10" describedBy="password-hint" [(value)]="password" />
           <p id="password-hint" class="note">{{ t.passwordHint }}</p>
+          <app-password-field inputId="register-password-confirm" name="passwordConfirm" [label]="t.passwordConfirm" autocomplete="new-password"
+            [invalid]="confirmMismatch()" [(value)]="passwordConfirm" />
           <button class="button" type="submit" [disabled]="busy()">{{ busy() ? t.working : t.submitRegister }}</button>
           @if (error()) { <p class="form-status form-error" role="alert">{{ error() }}</p> }
         </form>
@@ -94,6 +98,9 @@ export class SignInPage implements OnInit {
   protected name = '';
   protected email = '';
   protected password = '';
+  /** Solo se comprueba en el navegador; a la API no se envía, la API sigue validando la contraseña. */
+  protected passwordConfirm = '';
+  protected readonly confirmMismatch = signal(false);
 
   async ngOnInit(): Promise<void> {
     if (await this.auth.ensureLoaded()) void this.router.navigateByUrl(this.returnUrl, { replaceUrl: true });
@@ -108,6 +115,8 @@ export class SignInPage implements OnInit {
     this.mode.set(mode);
     this.sent.set(null);
     this.error.set('');
+    this.passwordConfirm = '';
+    this.confirmMismatch.set(false);
   }
 
   protected handleTabKey(event: KeyboardEvent): void {
@@ -132,6 +141,9 @@ export class SignInPage implements OnInit {
     if (!this.name.trim()) return this.error.set(t.nameRequired);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return this.error.set(t.emailInvalid);
     if (this.password.length < 10) return this.error.set(t.passwordTooShort);
+    const confirmError = passwordConfirmError(this.password, this.passwordConfirm, t);
+    this.confirmMismatch.set(!!confirmError);
+    if (confirmError) return this.error.set(confirmError);
     await this.submit(() => this.auth.register(this.name.trim(), email, this.password), 'registro', email);
   }
 
@@ -147,7 +159,7 @@ export class SignInPage implements OnInit {
     this.error.set('');
     try {
       await action();
-      this.password = '';
+      this.password = this.passwordConfirm = '';
       if (sent) {
         this.sentTo.set(email);
         this.sent.set(sent);
