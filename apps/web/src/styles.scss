@@ -395,9 +395,13 @@ p {
 .cards article img {
   display: block;
   width: calc(100% + 3rem);
-  height: 220px;
+  /* The global img { max-width: 100% } would cap the bleed and leave a gap on the right. */
+  max-width: none;
+  height: auto;
+  aspect-ratio: 3 / 2;
   margin: -1.5rem -1.5rem 1.25rem;
   object-fit: cover;
+  object-position: center;
   border-radius: 1rem 1rem 0 0;
 }
 
@@ -823,28 +827,41 @@ p {
   font-weight: 600;
 }
 
-.filter:hover,
-.filter.is-active {
+/* Hover only on devices with a real pointer: on touch screens :hover sticks to the last
+   tapped button, which made two filters look selected at once. */
+@media (hover: hover) {
+  .filter:hover {
+    border-color: var(--lime);
+  }
+}
+
+.filter.is-active,
+.filter[aria-pressed='true'] {
   background: var(--lime);
   border-color: var(--lime);
 }
 
 .editorial-cards article {
   min-width: 0;
+  overflow: hidden;
 }
 
 .editorial-cards article > img {
   display: block;
   width: calc(100% + 3rem);
-  height: 220px;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 3 / 2;
   margin: -1.5rem -1.5rem 1.25rem;
   object-fit: cover;
+  object-position: center;
   border-radius: 1rem 1rem 0 0;
 }
 
 .editorial-cards article > .placeholder {
   width: calc(100% + 3rem);
-  min-height: 220px;
+  min-height: 0;
+  aspect-ratio: 3 / 2;
   margin: -1.5rem -1.5rem 1.25rem;
   border: 0;
   border-radius: 1rem 1rem 0 0;

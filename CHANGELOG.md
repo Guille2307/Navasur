@@ -17,6 +17,8 @@ Este archivo resume cambios relevantes para producto, infraestructura y operaci�
 - Las tarjetas de "La vida está para mojar pan." del inicio son clicables y llevan a Recetas con su categoría ya filtrada.
 - Al pulsar la cesta sin productos aparece un modal "Aún no tienes ningún producto seleccionado" con el botón "Seguir comprando", que lleva a Nuestros aceites.
 - La cesta Angular replica la fila del HTML de referencia con imagen, cajas editables, total, subtotal, eliminación y tramitación del pedido.
+- Las fotos de las tarjetas de Recetas y momentos ocupan todo el ancho de la tarjeta, con proporción fija 3:2, sin hueco a la derecha.
+- Los filtros de Recetas ya no parecen dos activos a la vez: el hover solo marca el borde y no se queda pegado en móvil.
 - Generadas y publicadas en R2 development las imágenes editoriales de las cards de `/recetas`, `/momentos` y `/locuras`, manteniendo fallback local para el frontend.
 
 ## [0.1.0] - 2026-12-16
