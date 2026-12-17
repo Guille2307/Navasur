@@ -4,6 +4,14 @@ Lista viva de lo que falta antes de promover `develop` a `main` y abrir la web e
 
 Estado: `Pendiente` salvo donde se indique. Última revisión: 2026-12-17.
 
+## 0. OBLIGATORIO: revertir el parche de verificación de email
+
+Parche temporal pedido por Guillermo el 2026-12-17 para probar Stripe mientras Resend no está configurado ([registro](changes/2026-12-17-email-verification-patch.md)). Con `EMAIL_VERIFICATION_REQUIRED=false` la API deja tramitar pedidos a cuentas con el email sin confirmar.
+
+- [ ] Railway `api-development`: borrar `EMAIL_VERIFICATION_REQUIRED` o ponerla a `true` en cuanto Resend funcione (sección 1), y comprobar en los logs que ya no aparece el aviso `EMAIL_VERIFICATION_REQUIRED=false` de `CheckoutService`.
+- [ ] Confirmar que el servicio de producción (`api`) **no** tiene la variable. La API se niega a arrancar con ella a `false` en production o con claves live, pero no hay que depender solo de eso.
+- [ ] Opcional: retirar el código del parche (`apps/api/src/auth/email-verification.ts` y sus usos) cuando ya no haga falta.
+
 ## 1. Correo transaccional (Resend) — bloqueado por acceso al dominio del cliente
 
 Sin esto no salen los correos de confirmación de cuenta ni de recuperación de contraseña (ADR-0008). En development los enlaces se leen en los logs de `api-development`; en production no se envía nada.

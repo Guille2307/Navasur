@@ -6,6 +6,10 @@
 - Estado de coordinación: `HANDOFF_READY`; cuentas de cliente, verificación de email y recuperación de contraseña publicadas en development (ADR-0007, ADR-0008); envío real con Resend pendiente del dominio del cliente
 - Producción: no tocar; cualquier promoción requiere decisión explícita. Antes, completar [`../production-readiness.md`](../production-readiness.md).
 
+## Pendiente obligatorio antes de producción
+
+- **Parche temporal de verificación de email (2026-12-17):** `EMAIL_VERIFICATION_REQUIRED=false` en Railway `api-development` permite comprar sin confirmar el email, para probar Stripe sin Resend. Revertirlo (borrar la variable o ponerla a `true`) en cuanto el correo funcione y antes de cualquier promoción a `main`. Ver [`../production-readiness.md`](../production-readiness.md) §0 y [`../changes/2026-12-17-email-verification-patch.md`](../changes/2026-12-17-email-verification-patch.md).
+
 ## Resumen
 
 Navasur es una plataforma con frontend Angular y API NestJS en el mismo repositorio, sin gestor de monorepo. El frontend se sirve con Netlify; la API y PostgreSQL se operan en Railway. El almacenamiento de media se ha preparado por entornos con Cloudflare R2, manteniendo las credenciales únicamente en los proveedores.
@@ -22,7 +26,7 @@ Navasur es una plataforma con frontend Angular y API NestJS en el mismo reposito
 | Cloudflare R2 | Implementado en API y media de desarrollo | `docs/storage-r2.md`; no añadir claves al repositorio. |
 | Stripe | Implementado en modo prueba (sin claves aún) | ADR-0009 y `payments-stripe.md`. Falta que Guillermo ponga `STRIPE_SECRET_KEY`/`STRIPE_WEBHOOK_SECRET` de prueba en `api-development`. Nunca claves live fuera de production. |
 | Cuentas de cliente | Implementado en development | Ingreso/registro, Mi cuenta, favoritos, direcciones, roles `user`/`superuser`; ADR-0007. Verificación de email y recuperación de contraseña; ADR-0008. |
-| Correo (Resend) | Preparado, sin configurar | Falta dominio del cliente, DNS y `RESEND_API_KEY`/`MAIL_FROM` en Railway; enlaces en logs de `api-development` mientras tanto. Ver `production-readiness.md`. |
+| Correo (Resend) | Preparado, sin configurar | Parche temporal `EMAIL_VERIFICATION_REQUIRED=false` para probar Stripe (revertir). Falta dominio del cliente, DNS y `RESEND_API_KEY`/`MAIL_FROM` en Railway; enlaces en logs de `api-development` mientras tanto. Ver `production-readiness.md`. |
 | Panel de administración | Pendiente (guard `superuser` preparado) | `docs/content-management.md`; no tratarlo como funcionalidad implementada. |
 | Catálogo y contenido final | Pendiente de consolidación | `docs/project-context.md` y `docs/design-consolidation.md`. |
 

@@ -15,13 +15,23 @@ export class AuthStore {
   readonly loaded = signal(false);
   readonly isSignedIn = computed(() => this.user() !== null);
   readonly isSuperuser = computed(() => this.user()?.role === 'superuser');
+  /**
+   * Si la API exige email confirmado para comprar (por defecto sí). Solo es false mientras dure el
+   * parche temporal EMAIL_VERIFICATION_REQUIRED=false de development; la API sigue decidiendo.
+   */
+  readonly emailVerificationRequired = signal(true);
+  /** Sin email confirmado y con la verificación exigida: no puede tramitar pedidos. */
+  readonly checkoutBlockedByEmail = computed(() => {
+    const user = this.user();
+    return !!user && !user.emailVerified && this.emailVerificationRequired();
+  });
 
   /** Consulta la sesión una vez (solo en el navegador; la cookie no viaja al render del servidor). */
   ensureLoaded(): Promise<AccountUser | null> {
     if (!this.isBrowser) return Promise.resolve(null);
     if (this.loaded()) return Promise.resolve(this.user());
     this.loading ??= firstValueFrom(this.api.me())
-      .then(({ user }) => user)
+      .then(({ user, emailVerificationRequired }) => { this.emailVerificationRequired.set(emailVerificationRequired !== false); return user; })
       .catch(() => null)
       .then((user) => { this.user.set(user); this.loaded.set(true); this.loading = null; return user; });
     return this.loading;

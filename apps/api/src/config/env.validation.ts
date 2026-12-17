@@ -51,6 +51,7 @@ export function validateEnvironment(config: Environment): Environment {
   const superuserPassword = String(config.SUPERUSER_PASSWORD ?? '');
   const resendApiKey = String(config.RESEND_API_KEY ?? '').trim();
   const mailFrom = String(config.MAIL_FROM ?? '').trim();
+  const emailVerificationRequired = parseBoolean(config.EMAIL_VERIFICATION_REQUIRED, true);
   const mailProvider = String(config.MAIL_PROVIDER ?? (resendApiKey ? 'resend' : 'log')).trim().toLowerCase();
   const r2Values = [r2Endpoint, r2Bucket, r2AccessKeyId, r2SecretAccessKey];
   const configuredR2Values = r2Values.filter(Boolean).length;
@@ -70,6 +71,10 @@ export function validateEnvironment(config: Environment): Environment {
   if (Boolean(superuserEmail) !== Boolean(superuserPassword)) throw new Error('SUPERUSER_EMAIL and SUPERUSER_PASSWORD must be configured together.');
   if (superuserEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(superuserEmail)) throw new Error('SUPERUSER_EMAIL must be a valid email.');
   if (superuserPassword && superuserPassword.length < 12) throw new Error('SUPERUSER_PASSWORD must contain at least 12 characters.');
+
+  // Parche temporal (auth/email-verification.ts): nunca en production ni con dinero real.
+  if (!emailVerificationRequired && nodeEnv === 'production') throw new Error('EMAIL_VERIFICATION_REQUIRED=false is not allowed in production.');
+  if (!emailVerificationRequired && /^(sk|rk)_live_/.test(stripeSecretKey)) throw new Error('EMAIL_VERIFICATION_REQUIRED=false is not allowed with live Stripe keys.');
 
   if (!['log', 'resend'].includes(mailProvider)) throw new Error('MAIL_PROVIDER must be "log" or "resend".');
   if (mailProvider === 'resend' && (!resendApiKey || !mailFrom)) throw new Error('RESEND_API_KEY and MAIL_FROM are required when MAIL_PROVIDER=resend.');
@@ -110,5 +115,6 @@ export function validateEnvironment(config: Environment): Environment {
     MAIL_PROVIDER: mailProvider,
     RESEND_API_KEY: resendApiKey,
     MAIL_FROM: mailFrom,
+    EMAIL_VERIFICATION_REQUIRED: emailVerificationRequired,
   };
 }

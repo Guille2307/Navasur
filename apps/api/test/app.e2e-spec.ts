@@ -49,7 +49,7 @@ describe.skipIf(!databaseUrl)('auth and account (e2e)', () => {
 
   it('reports no session for anonymous visitors', async () => {
     const response = await request(app.getHttpServer()).get('/api/auth/me').expect(200);
-    expect(response.body).toEqual({ user: null });
+    expect(response.body).toEqual({ user: null, emailVerificationRequired: true });
   });
 
   it('rejects writes without the web client header', async () => {

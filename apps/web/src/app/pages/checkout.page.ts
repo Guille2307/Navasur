@@ -137,10 +137,7 @@ export class CheckoutPage implements OnInit, OnDestroy {
   private pollTimer: ReturnType<typeof setTimeout> | null = null;
   private readonly priceFormatter = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   /** Sin correo confirmado no se puede tramitar el pedido (la API también lo impide). */
-  protected readonly unverifiedEmail = computed(() => {
-    const user = this.auth.user();
-    return user && !user.emailVerified ? user.email : null;
-  });
+  protected readonly unverifiedEmail = computed(() => (this.auth.checkoutBlockedByEmail() ? this.auth.user()!.email : null));
 
   async ngOnInit(): Promise<void> {
     if (!isPlatformBrowser(this.platformId)) return;
@@ -232,8 +229,10 @@ export class CheckoutPage implements OnInit, OnDestroy {
       next: ({ url }) => window.location.assign(url),
       error: (error: { status?: number }) => {
         this.loading.set(false);
-        if (error?.status === 403) this.auth.setUser(this.auth.user() && { ...this.auth.user()!, emailVerified: false });
-        else this.status.set(this.texts().payment.startFailed);
+        if (error?.status === 403) {
+          this.auth.emailVerificationRequired.set(true);
+          this.auth.setUser(this.auth.user() && { ...this.auth.user()!, emailVerified: false });
+        } else this.status.set(this.texts().payment.startFailed);
       },
     });
   }

@@ -52,8 +52,8 @@ export class ApiClient {
     return this.http.post<{ order: CheckoutOrder }>(`${this.baseUrl()}/checkout/orders/${encodeURIComponent(orderId)}/cancel`, {}, { headers: this.writeHeaders });
   }
 
-  me(): Observable<{ user: AccountUser | null }> {
-    return this.http.get<{ user: AccountUser | null }>(`${this.baseUrl()}/auth/me`);
+  me(): Observable<{ user: AccountUser | null; emailVerificationRequired?: boolean }> {
+    return this.http.get<{ user: AccountUser | null; emailVerificationRequired?: boolean }>(`${this.baseUrl()}/auth/me`);
   }
 
   login(email: string, password: string): Observable<{ user: AccountUser }> {

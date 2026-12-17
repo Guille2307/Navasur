@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import type { Request, Response } from 'express';
 import { AuthService, hashSessionToken } from './auth.service.js';
 import type { AuthenticatedUser } from './auth.constants.js';
+import { isEmailVerificationRequired } from './email-verification.js';
 import { ClientHeaderGuard, CurrentUser, SessionGuard } from './guards.js';
 import { EmailDto, LoginDto, RegisterDto, ResetPasswordDto, TokenDto } from './dto/auth.dto.js';
 import { clearSessionCookie, readSessionToken, setSessionCookie } from './session-cookie.js';
@@ -77,6 +78,7 @@ export class AuthController {
     const token = readSessionToken(request, this.config);
     const session = token ? await this.auth.findUserBySessionToken(token) : null;
     if (!session && token) clearSessionCookie(response, this.config);
-    return { user: session?.user ?? null };
+    // La web lo usa para no bloquear el checkout mientras dure el parche de EMAIL_VERIFICATION_REQUIRED.
+    return { user: session?.user ?? null, emailVerificationRequired: isEmailVerificationRequired(this.config) };
   }
 }

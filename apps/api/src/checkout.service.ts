@@ -7,6 +7,7 @@ import { DatabaseService } from './database.service.js';
 import { CheckoutLine, ProductService } from './product.service.js';
 import { AccountService } from './account/account.service.js';
 import { AuthenticatedUser } from './auth/auth.constants.js';
+import { EMAIL_VERIFICATION_DISABLED_WARNING, isEmailVerificationRequired } from './auth/email-verification.js';
 import { ALLOWED_FROM, OrderStatus, orderReference, statusForCheckoutEvent } from './payments/order-status.js';
 import { STRIPE_GATEWAY } from './payments/stripe-gateway.js';
 import type { StripeGateway } from './payments/stripe-gateway.js';
@@ -40,6 +41,7 @@ interface OrderRow {
 @Injectable()
 export class CheckoutService {
   private readonly logger = new Logger(CheckoutService.name);
+  private readonly emailVerificationRequired: boolean;
 
   constructor(
     private readonly config: ConfigService,
@@ -47,7 +49,10 @@ export class CheckoutService {
     private readonly products: ProductService,
     private readonly account: AccountService,
     @Inject(STRIPE_GATEWAY) private readonly stripe: StripeGateway,
-  ) {}
+  ) {
+    this.emailVerificationRequired = isEmailVerificationRequired(config);
+    if (!this.emailVerificationRequired) this.logger.warn(EMAIL_VERIFICATION_DISABLED_WARNING);
+  }
 
   /** Lo que la web puede mostrar del pago: si está activo y si es de prueba. Nunca claves. */
   paymentsInfo() {
@@ -67,7 +72,7 @@ export class CheckoutService {
 
   async createSession(dto: CreateCheckoutSessionDto, user: AuthenticatedUser, idempotencyKey?: string) {
     if (!this.database.isConfigured) throw new ServiceUnavailableException('El checkout no está disponible todavía.');
-    if (!user.emailVerified) throw new ForbiddenException(EMAIL_NOT_VERIFIED);
+    if (this.emailVerificationRequired && !user.emailVerified) throw new ForbiddenException(EMAIL_NOT_VERIFIED);
     if (this.stripe.mode === 'disabled') throw new ServiceUnavailableException('El pago no está configurado todavía.');
     const shippingAddress = await this.account.getDefaultAddress(user.id, 'shipping');
     if (!shippingAddress) throw new BadRequestException('Añade una dirección de envío antes de pagar.');
