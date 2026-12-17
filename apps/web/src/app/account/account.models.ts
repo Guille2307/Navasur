@@ -26,6 +26,7 @@ export function addressPayload(address: Address): Omit<Address, 'id' | 'kind' | 
 
 /** Solo rutas internas para volver tras ingresar (evita redirecciones abiertas). */
 export function safeReturnUrl(value: string | null | undefined, fallback = '/cuenta'): string {
-  if (!value || !value.startsWith('/') || value.startsWith('//') || value.startsWith('/\\') || value.startsWith('/ingresar')) return fallback;
-  return value;
+  if (!value || !value.startsWith('/') || value.startsWith('//') || value.startsWith('/\\')) return fallback;
+  if (/^\/(ingresar|verificar-email|restablecer-contrasena)/.test(value)) return fallback;
+  return value.split('#')[0];
 }

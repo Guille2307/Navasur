@@ -32,8 +32,9 @@ export class App {
   private readonly currentUrl = signal(this.router.url);
   /** Al ingresar desde una página pública se vuelve a ella (salvo desde la propia pantalla de acceso). */
   protected readonly signInParams = computed(() => {
-    const url = this.currentUrl();
-    return url === '/' || url.startsWith('/ingresar') ? {} : { volver: url };
+    // Sin fragmento: los enlaces de correo llevan ahí su token y no debe acabar en una URL.
+    const url = this.currentUrl().split('#')[0];
+    return url === '/' || /^\/(ingresar|verificar-email|restablecer-contrasena)/.test(url) ? {} : { volver: url };
   });
   protected readonly isCheckoutRoute = computed(() => /\/(envio|pago|confirmacion)(?:$|\?)/.test(this.currentUrl()));
   private readonly scrollThreshold = 520;

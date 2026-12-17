@@ -45,6 +45,7 @@ Que las cuentas confirmen su correo antes de comprar, que se pueda recuperar la 
 
 - Migración necesaria: Sí. 003 añade `users.email_verified_at` (las cuentas existentes quedan sin verificar) y `user_tokens`. 004 borra la cuenta `prueba.dev.<x>@example.com` con sesiones, direcciones, favoritos, enlaces y pedidos, solo si hay exactamente una coincidencia con rol `user`; deja el resultado en el log. En production no hay cuentas así: no hace nada.
 - Variables nuevas: `RESEND_API_KEY`, `MAIL_FROM`, `MAIL_PROVIDER` (opcional).
+- Corrección tras verificar en Netlify: el enlace «Ingresar» de la cabecera ya no copia la URL con `#token=…` en `?volver=`; `safeReturnUrl` descarta fragmentos y las rutas de enlaces de correo.
 - Rollback: revertir el commit; la columna y la tabla nuevas no molestan al código anterior. El borrado del usuario de prueba no se puede deshacer (autorizado).
 
 ## Validación

@@ -8,6 +8,8 @@ describe('safeReturnUrl', () => {
     expect(safeReturnUrl('//evil.example')).toBe('/cuenta');
     expect(safeReturnUrl('/\\evil.example')).toBe('/cuenta');
     expect(safeReturnUrl('/ingresar?volver=/cuenta')).toBe('/cuenta');
+    expect(safeReturnUrl('/restablecer-contrasena#token=abc')).toBe('/cuenta');
+    expect(safeReturnUrl('/recetas#token=abc')).toBe('/recetas');
     expect(safeReturnUrl(null)).toBe('/cuenta');
   });
 });
