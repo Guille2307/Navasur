@@ -753,6 +753,7 @@ p {
 
 .origin-process-section > h2,
 .origin-process-section > .placeholder,
+.origin-process-section > .origin-video,
 .origin-process-section > p,
 .origin-process-section > div {
   width: min(100%, 980px);
@@ -766,6 +767,15 @@ p {
 
 .origin-process-section > .placeholder {
   margin-bottom: 1.25rem;
+}
+
+.origin-video {
+  display: block;
+  height: auto;
+  max-height: 560px;
+  margin-bottom: 1.25rem;
+  background: var(--ink);
+  border-radius: 0.9rem;
 }
 
 .nicoliva-rules {

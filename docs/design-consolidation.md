@@ -36,7 +36,7 @@ El HTML es la referencia de implementación visual, pero contiene datos ficticio
 | aCero | Cosecha temprana, Picual, Sierra del Acero, Jaén, extracción en frío y ficha técnica | Ficha breve | Copy, especificaciones y bloque editorial incorporados |
 | Edición Limitada | Copy “Haz especial cualquier día”, Picual, 250/500 ml, notas de cata | Ficha breve | Copy, formatos y ficha técnica incorporados |
 | Formatos familiares | Copy “Que nunca falte lo bueno”, 2 L/5 L, cajas y precio por litro | Ficha breve | Copy, formatos y ficha técnica incorporados |
-| Origen | Historia, tierra, proceso y CTA “Descubre cómo lo hacemos” | Historia genérica y recurso provisional | Copy reforzado; almazara, proceso y material corporativo quedan pendientes de validación |
+| Origen | Historia, tierra, proceso y CTA “Descubre cómo lo hacemos” | Historia genérica y recurso provisional | Copy reforzado; el vídeo corporativo está conectado en development; almazara y restantes materiales corporativos quedan pendientes de validación |
 | Nicoliva | Vídeos/reels actualizables, logo original, retratos y “Nicoliva Rules” | Placeholders de cine | Placeholders marcados como pendientes para no presentar material provisional como definitivo |
 | Recetas | Tres categorías, filtros, banco editorial, detalle, favoritos, compartir, vídeo y relacionados | Cuatro tarjetas y un detalle | Detalle incluye favoritos/compartir como base; banco completo, filtros reales y CMS quedan pendientes |
 | Contacto | Dos accesos independientes: particular/profesional; consentimiento separado | Modales de demo | Se conserva separación; envío real, antispam, CRM y consentimiento deben conectarse al API |
@@ -58,7 +58,7 @@ El HTML es la referencia de implementación visual, pero contiene datos ficticio
 ## Pendientes que no se deben cerrar con texto inventado
 
 - Confirmar precios, promociones, stock, impuestos, portes, zonas de entrega y denominación comercial definitiva.
-- Sustituir placeholders por fotografías originales, logo/retrato/vídeos de Nicoliva y material real de almazara.
+- Sustituir los placeholders restantes por fotografías originales, logo/retrato/vídeos de Nicoliva y material real de almazara.
 - Validar jurídicamente las páginas legales añadidas (`/privacidad` y `/terminos`), completar el consentimiento de marketing y la política de cookies efectiva, y revisar los estados de error.
 - Conectar filtros, favoritos, vídeos y contenidos a un CMS/panel de administración.
 - Completar dirección de envío/facturación, invitado, cálculo de portes, Stripe y estados de pago desde API/webhooks.

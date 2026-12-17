@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { mediaUrl } from '../media-url';
 
 @Component({
   standalone: true,
@@ -22,10 +23,21 @@ import { RouterLink } from '@angular/router';
     </section>
     <section class="section origin-process-section">
       <h2>Del olivo a tu mesa.</h2>
-      <div class="placeholder editorial-placeholder">Vídeo corporativo · pendiente de integración</div>
+      <video
+        class="origin-video"
+        [src]="mediaUrl('navasur-v1.mp4')"
+        controls
+        preload="metadata"
+        playsinline
+        aria-label="Vídeo corporativo de Navasur: del olivo a tu mesa."
+      >
+        Tu navegador no admite la reproducción de vídeo.
+      </video>
       <p class="center">Detrás de cada botella hay una historia de trabajo, conocimiento y respeto por el producto.</p>
       <div class="center"><a class="button" routerLink="/catalogo">Conoce nuestros aceites</a></div>
     </section>
   `,
 })
-export class OriginPage {}
+export class OriginPage {
+  protected readonly mediaUrl = mediaUrl;
+}

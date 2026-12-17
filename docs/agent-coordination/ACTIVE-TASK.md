@@ -1,12 +1,13 @@
 # Tarea activa de coordinación
 
-- Estado: `AVAILABLE`
-- Agente: ninguno
-- Fecha de reclamación: `N/A`
-- Rama: `N/A`
-- Objetivo: `N/A`
-- Archivos previstos: `N/A`
-- Validaciones previstas: `N/A`
+- Estado: `HANDOFF_READY`
+- Agente: `ChatGPT/Codex`
+- Fecha de reclamación: `2026-12-17 13:52 UTC`
+- Rama: `codex/origin-video`
+- Objetivo: Integrar el vídeo corporativo de R2 en la sección “Del olivo a tu mesa” de Nuestro origen, con controles nativos, sin autoplay y preparado para el entorno de desarrollo.
+- Fuera de alcance: panel de administración, cambios de API de subida y producción.
+- Archivos previstos: `apps/web/src/app/pages/origin.page.ts`, `apps/web/src/styles.scss`, documentación de almacenamiento, coordinación y registro de cambio.
+- Validaciones previstas: `npm run build:web`, `npm run test:web`, `git diff --check` y comprobación del objeto público en R2 development.
 
 ## Cómo reclamar
 

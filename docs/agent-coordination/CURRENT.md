@@ -1,9 +1,9 @@
 # Estado actual de Navasur
 
 - Última actualización: 2026-12-17
-- Último commit publicado: `70d3f1f` (`develop`, alineada con `origin/develop`)
+- Último commit publicado: `be9c179` (`develop`, alineada con `origin/develop`)
 - Entorno de trabajo: `development`
-- Estado de coordinación: `HANDOFF_READY`; development desplegado y verificado
+- Estado de coordinación: `HANDOFF_READY`; vídeo corporativo validado en rama aislada `codex/origin-video`
 - Producción: no tocar; cualquier promoción requiere decisión explícita.
 
 ## Resumen
@@ -14,7 +14,7 @@ Navasur es una plataforma con frontend Angular y API NestJS en el mismo reposito
 
 | Área | Estado | Evidencia o siguiente referencia |
 | --- | --- | --- |
-| Frontend Angular | Implementado | `apps/web`; Angular 22; rutas y estilos existentes. |
+| Frontend Angular | Implementado/en curso | `apps/web`; Angular 22; vídeo corporativo de origen integrado y validado técnicamente en `codex/origin-video`, pendiente de revisión visual e integración/despliegue. |
 | API NestJS | Implementado/preparado | `apps/api`; revisar sus instrucciones cercanas antes de tocarla. |
 | Netlify development | Preparado/operativo | `docs/environments.md` y `docs/deployment.md`. |
 | Railway development | Preparado/operativo | `docs/environments.md` y `docs/deployment.md`. |
@@ -26,17 +26,16 @@ Navasur es una plataforma con frontend Angular y API NestJS en el mismo reposito
 
 ## Trabajo local pendiente de integrar
 
-El worktree contiene un único ajuste local no publicado en `apps/web/src/styles.scss`. No ejecutar `git reset`, `git checkout --` ni borrar ese cambio para “limpiarlo”; revisar su intención antes de confirmarlo:
+La rama `codex/origin-video` sustituye el placeholder de `Nuestro origen` por el vídeo corporativo `navasur-v1.mp4` servido desde R2 development. Los cambios están documentados en `docs/changes/2026-12-17-origin-corporate-video.md` y todavía no se han publicado en Netlify.
 
-- `.scroll-top`: el borde del botón está localmente en `0` y no forma parte del commit `70d3f1f`.
-
-El resto de los cambios legales, footer, favicon, botón global y documentación están incluidos en `8c3e499` y `70d3f1f`.
+La rama `develop` contiene los cambios previamente publicados de catálogo, footer, favicon, botón global y documentación. No ejecutar `git reset`, `git checkout --` ni borrar trabajo paralelo para “limpiarlo”.
 
 ## Últimas validaciones conocidas
 
 - `npm run build:web`: OK.
-- `npm run test:web`: OK; 3 tests pasaron en la última ejecución.
+- `npm run test:web`: OK; 4 tests pasaron en la última ejecución.
 - `git diff --check`: OK.
+- R2 public development: `HEAD` HTTP 200, `video/mp4`, 160910224 bytes y rangos HTTP habilitados.
 - `http://localhost:4200/`, `/privacidad` y `/terminos`: HTTP 200 en la última comprobación.
 - CI/CD #12: Verify Angular, Verify NestJS API y Deploy development OK; production omitido.
 - URLs development: web, `/api/health` y `/api/products` respondieron HTTP 200 tras el despliegue.
@@ -44,7 +43,7 @@ El resto de los cambios legales, footer, favicon, botón global y documentación
 
 ## Siguiente paso seguro
 
-1. Revisar el diff del borde de `.scroll-top` sin descartar cambios.
-2. Ejecutar nuevamente las validaciones del frontend si se modifica algo.
-3. Crear un commit descriptivo en `develop` cuando el usuario autorice ese ajuste.
+1. Revisiones técnicas de la rama completadas: build, tests, diff y respuesta pública de R2.
+2. Revisar `/origen` en Netlify development y confirmar controles nativos sin autoplay.
+3. Integrar la rama en `develop` y desplegar solo cuando el usuario lo solicite.
 4. No promover a `main` ni tocar producción en esta fase.
