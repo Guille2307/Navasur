@@ -8,6 +8,7 @@ Este archivo resume cambios relevantes para producto, infraestructura y operaci�
 - Configurado el Angular CLI MCP en modo seguro y añadido el skill oficial `angular-developer` al entorno de desarrollo.
 - Preparadas las conexiones MCP oficiales de Railway, Netlify y Stripe, pendientes de autorización de las cuentas.
 - Quitado el borde negro del botón flotante de volver arriba.
+- Quitados los iconos de los botones, salvo la cesta y el botón de volver arriba.
 
 ## [0.1.0] - 2026-12-16
 

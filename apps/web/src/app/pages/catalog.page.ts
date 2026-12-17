@@ -27,7 +27,7 @@ import { mediaUrl } from '../media-url';
             </a>
             <p>{{ product.tagline }}</p>
             <p>Desde <strong>{{ product.options[0].price | number:'1.2-2' }} €</strong> / caja</p>
-            <a class="button" [routerLink]="['/producto', product.slug]">Ver producto <span aria-hidden="true">→</span></a>
+            <a class="button" [routerLink]="['/producto', product.slug]">Ver producto</a>
           </article>
         }
       </div>

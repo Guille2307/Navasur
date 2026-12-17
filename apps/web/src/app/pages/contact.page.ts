@@ -23,7 +23,7 @@ type ContactForm = 'particular' | 'profesional' | null;
     @if (activeForm(); as form) {
       <div class="dialog-backdrop" role="presentation" (click)="close()">
         <section class="dialog-panel" role="dialog" aria-modal="true" [attr.aria-labelledby]="form + '-title'" (click)="$event.stopPropagation()">
-          <button class="dialog-close" type="button" aria-label="Cerrar" (click)="close()">×</button>
+          <button class="dialog-close" type="button" (click)="close()">Cerrar</button>
           @if (form === 'particular') {
             <h2 id="particular-title">¿En qué podemos ayudarte?</h2>
             <form (ngSubmit)="submit()">

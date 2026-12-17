@@ -1438,13 +1438,14 @@ select {
   position: absolute;
   top: 1rem;
   right: 1rem;
-  width: 40px;
-  height: 40px;
+  min-height: 40px;
+  padding: 0 1rem;
   color: var(--ink);
   background: transparent;
   border: 1px solid var(--line);
-  border-radius: 50%;
-  font-size: 1.5rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
 .contact-grid {
@@ -2007,14 +2008,6 @@ form label {
     border-radius: 0.5rem !important;
     font-size: 0.7rem !important;
     font-weight: 600 !important;
-  }
-
-  body .site-header .menu-toggle .icon {
-    display: none !important;
-  }
-
-  body .site-header .menu-toggle::after {
-    content: 'Menú ☰';
   }
 
   body .mobile-bottom-nav {

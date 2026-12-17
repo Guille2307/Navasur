@@ -19,8 +19,8 @@ import { getProduct } from '../catalog.data';
             <article class="basket-item"><div><strong>{{ product.name }}</strong><span>{{ option.label }} · {{ option.price | number:'1.2-2' }} €</span></div><span>× {{ item.quantity }}</span><button type="button" (click)="remove(item.productSlug, item.optionId)">Quitar</button></article>
           }
         </div>
-        <div class="basket-actions"><a class="button button-secondary" routerLink="/catalogo">Seguir comprando <span aria-hidden="true">→</span></a><a class="button" routerLink="/envio">Continuar <span aria-hidden="true">→</span></a></div>
-      } @else { <h2>Todavía no tienes ningún capricho en tu cesta.</h2><p>Descubre nuestros aceites y elige tu favorito.</p><a class="button" routerLink="/catalogo">Ver nuestros aceites <span aria-hidden="true">→</span></a> }
+        <div class="basket-actions"><a class="button button-secondary" routerLink="/catalogo">Seguir comprando</a><a class="button" routerLink="/envio">Continuar</a></div>
+      } @else { <h2>Todavía no tienes ningún capricho en tu cesta.</h2><p>Descubre nuestros aceites y elige tu favorito.</p><a class="button" routerLink="/catalogo">Ver nuestros aceites</a> }
     </section>
   `,
 })

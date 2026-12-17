@@ -11,7 +11,7 @@ import { mediaUrl } from '../media-url';
         <small>ACEITE DE OLIVA VIRGEN EXTRA</small>
         <h1>Tu capricho<br />cotidiano.</h1>
         <p>Hay pequeños placeres que hacen extraordinario cualquier día.</p>
-        <a class="button" routerLink="/catalogo">Descubre nuestros aceites <span aria-hidden="true">→</span></a>
+        <a class="button" routerLink="/catalogo">Descubre nuestros aceites</a>
       </div>
       <img [src]="mediaUrl('Recursos_web/desayuno.webp')" alt="Desayuno mediterráneo" />
     </section>

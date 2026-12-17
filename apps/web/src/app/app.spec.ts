@@ -52,4 +52,22 @@ describe('App', () => {
 
     Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 });
   });
+
+  it('should keep icons only on the cart and back-to-top buttons', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    const menuToggle = compiled.querySelector('.menu-toggle');
+    expect(menuToggle?.querySelector('svg')).toBeNull();
+    expect(menuToggle?.textContent?.trim()).toBe('Menú');
+    expect(compiled.querySelector('.cart-link svg')).not.toBeNull();
+
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 600 });
+    window.dispatchEvent(new Event('scroll'));
+    fixture.detectChanges();
+    expect(compiled.querySelector('.scroll-top svg')).not.toBeNull();
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 });
+  });
 });

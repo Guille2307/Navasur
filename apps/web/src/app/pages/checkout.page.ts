@@ -50,7 +50,7 @@ import { CartStore } from '../cart.store';
           <h3>Forma de pago</h3>
           <label class="checkbox"><input type="radio" name="method" value="stripe" [(ngModel)]="paymentMethod" required /> Pago seguro con Stripe</label>
           <label class="checkbox"><input type="checkbox" name="terms" [(ngModel)]="termsAccepted" required /> Acepto las condiciones de compra y la política de privacidad.</label>
-          <button class="button" type="submit" [disabled]="cart.count() === 0 || !termsAccepted || loading">{{ loading ? 'Preparando pago…' : 'Continuar a Stripe' }} <span aria-hidden="true">→</span></button>
+          <button class="button" type="submit" [disabled]="cart.count() === 0 || !termsAccepted || loading">{{ loading ? 'Preparando pago…' : 'Continuar a Stripe' }}</button>
           @if (status) { <p class="form-status" role="status">{{ status }}</p> }
         </form>
       </section>
