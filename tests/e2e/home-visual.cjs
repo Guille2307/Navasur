@@ -124,6 +124,16 @@ async function verifyOriginRoute(browser, url) {
       await originImage.evaluate((image) => image.complete && image.naturalWidth > 0),
       'Origen: la imagen panorámica no se ha cargado',
     );
+    const imageGeometry = await originImage.evaluate((image) => ({
+      objectFit: getComputedStyle(image).objectFit,
+      naturalRatio: image.naturalWidth / image.naturalHeight,
+      renderedRatio: image.clientWidth / image.clientHeight,
+    }));
+    assert.notEqual(imageGeometry.objectFit, 'cover', 'Origen: la panorámica vuelve a recortarse');
+    assert.ok(
+      Math.abs(imageGeometry.naturalRatio - imageGeometry.renderedRatio) < 0.05,
+      'Origen: la panorámica no conserva su proporción natural',
+    );
   } finally {
     await page.close();
   }
