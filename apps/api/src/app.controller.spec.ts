@@ -1,22 +1,11 @@
-import { Test, TestingModule } from '@nestjs/testing';
+import { describe, expect, it, vi } from 'vitest';
 import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
+import type { AppService } from './app.service.js';
 
 describe('AppController', () => {
-  let appController: AppController;
-
-  beforeEach(async () => {
-    const app: TestingModule = await Test.createTestingModule({
-      controllers: [AppController],
-      providers: [AppService],
-    }).compile();
-
-    appController = app.get<AppController>(AppController);
-  });
-
-  describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
-    });
+  it('returns the health status from the service', async () => {
+    const service = { getHealth: vi.fn().mockResolvedValue({ status: 'ok', service: 'navasur-api', database: 'up' }) };
+    const controller = new AppController(service as unknown as AppService);
+    await expect(controller.getHealth()).resolves.toEqual({ status: 'ok', service: 'navasur-api', database: 'up' });
   });
 });

@@ -41,6 +41,20 @@ jobs:
   verify-api:
     name: Verify NestJS API
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: navasur
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: navasur_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U navasur"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     defaults:
       run:
         working-directory: apps/api
@@ -57,6 +71,12 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Build NestJS
         run: npm run build
+      - name: Unit tests
+        run: npm test
+      - name: E2E tests (PostgreSQL desechable de CI)
+        run: npm run test:e2e
+        env:
+          TEST_DATABASE_URL: postgres://navasur:ci-only@localhost:5432/navasur_test
 
   deploy-development:
     name: Deploy development

@@ -5,21 +5,28 @@ import Stripe from 'stripe';
 import { CreateCheckoutSessionDto } from './dto/create-checkout-session.dto.js';
 import { DatabaseService } from './database.service.js';
 import { ProductService } from './product.service.js';
+import { AccountService } from './account/account.service.js';
+import { AuthenticatedUser } from './auth/auth.constants.js';
 
 @Injectable()
 export class CheckoutService {
   private readonly logger = new Logger(CheckoutService.name);
   private stripeClient: Stripe | null = null;
 
-  constructor(private readonly config: ConfigService, private readonly database: DatabaseService, private readonly products: ProductService) {}
+  constructor(private readonly config: ConfigService, private readonly database: DatabaseService, private readonly products: ProductService, private readonly account: AccountService) {}
 
-  async createSession(dto: CreateCheckoutSessionDto, idempotencyKey?: string) {
-    const stripe = this.getStripe();
+  async createSession(dto: CreateCheckoutSessionDto, user: AuthenticatedUser, idempotencyKey?: string) {
     if (!this.database.isConfigured) throw new ServiceUnavailableException('El checkout no está disponible todavía.');
+    const shippingAddress = await this.account.getDefaultAddress(user.id, 'shipping');
+    if (!shippingAddress) throw new BadRequestException('Añade una dirección de envío antes de pagar.');
+    const billingAddress = (await this.account.getDefaultAddress(user.id, 'billing')) ?? shippingAddress;
+    const customerEmail = user.email;
+    const stripe = this.getStripe();
 
     const key = idempotencyKey?.trim() || `navasur-${randomUUID()}`;
     if (!/^[A-Za-z0-9._-]{8,255}$/.test(key)) throw new BadRequestException('Idempotency-Key no válido.');
-    const existing = await this.database.query<{ stripe_session_id: string | null; order_id: string }>('SELECT id AS order_id, stripe_session_id FROM orders WHERE idempotency_key = $1', [key]);
+    const existing = await this.database.query<{ stripe_session_id: string | null; order_id: string; user_id: string | null }>('SELECT id AS order_id, stripe_session_id, user_id FROM orders WHERE idempotency_key = $1', [key]);
+    if (existing.rows[0] && existing.rows[0].user_id !== user.id) throw new BadRequestException('Idempotency-Key no válido.');
     if (existing.rows[0]?.stripe_session_id) return { orderId: existing.rows[0].order_id, url: await this.getExistingSessionUrl(stripe, existing.rows[0].stripe_session_id) };
 
     const lines = await this.products.resolveCheckoutLines(dto.items);
@@ -27,15 +34,16 @@ export class CheckoutService {
     const orderId = existing.rows[0]?.order_id ?? randomUUID();
     if (existing.rows[0]) {
       await this.database.query(
-        `UPDATE orders SET status = 'pending', customer_email = $1, amount_total_cents = $2, line_items = $3::jsonb, updated_at = NOW()
-         WHERE id = $4`,
-        [dto.customerEmail ?? null, total, JSON.stringify(lines), orderId],
+        `UPDATE orders SET status = 'pending', customer_email = $1, amount_total_cents = $2, line_items = $3::jsonb,
+           shipping_address = $4::jsonb, billing_address = $5::jsonb, updated_at = NOW()
+         WHERE id = $6`,
+        [customerEmail, total, JSON.stringify(lines), JSON.stringify(shippingAddress), JSON.stringify(billingAddress), orderId],
       );
     } else {
       await this.database.query(
-        `INSERT INTO orders (id, idempotency_key, status, customer_email, amount_total_cents, line_items)
-         VALUES ($1, $2, 'pending', $3, $4, $5::jsonb)`,
-        [orderId, key, dto.customerEmail ?? null, total, JSON.stringify(lines)],
+        `INSERT INTO orders (id, idempotency_key, status, customer_email, amount_total_cents, line_items, user_id, shipping_address, billing_address)
+         VALUES ($1, $2, 'pending', $3, $4, $5::jsonb, $6, $7::jsonb, $8::jsonb)`,
+        [orderId, key, customerEmail, total, JSON.stringify(lines), user.id, JSON.stringify(shippingAddress), JSON.stringify(billingAddress)],
       );
     }
 
@@ -47,7 +55,7 @@ export class CheckoutService {
             quantity: line.quantity,
             price_data: { currency: line.currency, unit_amount: line.amountCents, product_data: { name: `${line.productName} · ${line.optionLabel}` } },
           })),
-          customer_email: dto.customerEmail,
+          customer_email: customerEmail,
           billing_address_collection: 'auto',
           shipping_address_collection: { allowed_countries: ['ES'] },
           shipping_options: [{ shipping_rate_data: {

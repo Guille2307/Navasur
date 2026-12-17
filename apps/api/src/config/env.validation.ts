@@ -46,6 +46,8 @@ export function validateEnvironment(config: Environment): Environment {
   const r2Region = String(config.R2_REGION ?? 'auto');
   const requireStorageConfig = parseBoolean(config.REQUIRE_STORAGE_CONFIG, false);
   const storageAdminApiKey = String(config.STORAGE_ADMIN_API_KEY ?? '');
+  const superuserEmail = String(config.SUPERUSER_EMAIL ?? '').trim();
+  const superuserPassword = String(config.SUPERUSER_PASSWORD ?? '');
   const r2Values = [r2Endpoint, r2Bucket, r2AccessKeyId, r2SecretAccessKey];
   const configuredR2Values = r2Values.filter(Boolean).length;
 
@@ -61,6 +63,10 @@ export function validateEnvironment(config: Environment): Environment {
   if (r2Bucket) validateR2Bucket(r2Bucket);
   if (requireStorageConfig && configuredR2Values !== r2Values.length) throw new Error('R2 storage secrets are required when REQUIRE_STORAGE_CONFIG=true.');
   if (storageAdminApiKey && storageAdminApiKey.length < 32) throw new Error('STORAGE_ADMIN_API_KEY must contain at least 32 characters.');
+
+  if (Boolean(superuserEmail) !== Boolean(superuserPassword)) throw new Error('SUPERUSER_EMAIL and SUPERUSER_PASSWORD must be configured together.');
+  if (superuserEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(superuserEmail)) throw new Error('SUPERUSER_EMAIL must be a valid email.');
+  if (superuserPassword && superuserPassword.length < 12) throw new Error('SUPERUSER_PASSWORD must contain at least 12 characters.');
 
   if (publicWebUrl) {
     try {
@@ -91,5 +97,7 @@ export function validateEnvironment(config: Environment): Environment {
     R2_REGION: r2Region,
     REQUIRE_STORAGE_CONFIG: requireStorageConfig,
     STORAGE_ADMIN_API_KEY: storageAdminApiKey,
+    SUPERUSER_EMAIL: superuserEmail,
+    SUPERUSER_PASSWORD: superuserPassword,
   };
 }

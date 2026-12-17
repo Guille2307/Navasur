@@ -2,6 +2,7 @@ import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/commo
 import { ConfigService } from '@nestjs/config';
 import { Pool, QueryResult, QueryResultRow } from 'pg';
 import { SEED_PRODUCTS } from './catalog.seed.js';
+import { MIGRATIONS, type Migration } from './database/migrations.js';
 
 @Injectable()
 export class DatabaseService implements OnModuleInit, OnModuleDestroy {
@@ -31,6 +32,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     });
     this.pool.on('error', (error) => this.logger.error('Unexpected PostgreSQL pool error', error.message));
     await this.ensureSchema();
+    await this.runMigrations(MIGRATIONS);
   }
 
   async onModuleDestroy(): Promise<void> { await this.pool?.end(); }
@@ -47,6 +49,42 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
       this.logger.error('Database health check failed', error instanceof Error ? error.message : 'unknown error');
       return 'down';
     }
+  }
+
+  /** Ejecuta una función dentro de una transacción con un cliente dedicado. */
+  async transaction<T>(work: (query: <R extends QueryResultRow = QueryResultRow>(text: string, values?: unknown[]) => Promise<QueryResult<R>>) => Promise<T>): Promise<T> {
+    if (!this.pool) throw new Error('Database is not configured.');
+    const client = await this.pool.connect();
+    try {
+      await client.query('BEGIN');
+      const result = await work((text, values = []) => client.query(text, values));
+      await client.query('COMMIT');
+      return result;
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
+  async runMigrations(migrations: Migration[]): Promise<string[]> {
+    await this.query('CREATE TABLE IF NOT EXISTS schema_migrations (id TEXT PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW())');
+    return this.transaction(async (query) => {
+      // Evita que dos réplicas apliquen migraciones a la vez.
+      await query('SELECT pg_advisory_xact_lock(7461220151)');
+      const { rows } = await query<{ id: string }>('SELECT id FROM schema_migrations');
+      const applied = new Set(rows.map((row) => row.id));
+      const newlyApplied: string[] = [];
+      for (const migration of migrations) {
+        if (applied.has(migration.id)) continue;
+        await query(migration.sql);
+        await query('INSERT INTO schema_migrations (id) VALUES ($1)', [migration.id]);
+        newlyApplied.push(migration.id);
+        this.logger.log(`Migration applied: ${migration.id}`);
+      }
+      return newlyApplied;
+    });
   }
 
   private async ensureSchema(): Promise<void> {
