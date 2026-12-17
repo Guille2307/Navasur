@@ -89,7 +89,7 @@ import { mediaUrl } from '../media-url';
     <section class="section professional">
       <h2>Las cosas buenas están para compartirlas.</h2>
       <p>Distribución, tiendas especializadas y hostelería.</p>
-      <a class="button button-light" routerLink="/profesional">Contactar con Navasur <span aria-hidden="true">↗</span></a>
+      <a class="button button-light" routerLink="/profesional">Contactar con Navasur</a>
     </section>
   `,
 })

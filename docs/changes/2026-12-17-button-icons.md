@@ -15,6 +15,7 @@ El cliente pide que ningún botón de la web lleve icono, excepto el botón de l
 
 - Incluido:
   - Flecha `→` eliminada de los botones `.button`: Descubre nuestros aceites (inicio), Ver producto (catálogo), Añadir al carrito (ficha), Seguir comprando, Continuar y Ver nuestros aceites (cesta), Continuar a Stripe (pago), Solicitar información comercial (profesional) y Descubrir aceites (cuenta).
+  - Flecha `↗` eliminada del botón Contactar con Navasur (inicio).
   - Botón de menú móvil: el icono de hamburguesa (SVG) y el `☰` del texto `Menú ☰` se sustituyen por el texto `Menú` en todos los tamaños.
   - Botón de cerrar el diálogo de contacto: `×` pasa a texto `Cerrar`.
 - Se mantienen con icono: `.cart-link` (cesta) y `.scroll-top` (volver arriba).
