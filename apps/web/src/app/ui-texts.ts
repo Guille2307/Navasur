@@ -6,7 +6,7 @@ import { Injectable, signal } from '@angular/core';
  * bastará con llamar a UiTexts.override() con lo que devuelva el back.
  */
 export const DEFAULT_ACCOUNT_TEXTS = {
-  header: { signIn: 'Ingresar', account: 'Mi cuenta', accountShort: 'Cuenta' },
+  header: { signIn: 'Ingresar', account: 'Mi cuenta', accountShort: 'Cuenta', greeting: 'Hola, {name}' },
   auth: {
     eyebrow: 'Tu cuenta Navasur',
     title: 'Tus caprichos, siempre a mano.',

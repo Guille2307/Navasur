@@ -119,6 +119,34 @@
   display: inline-block;
 }
 
+/* Con sesión: «Hola, Nombre» encima de «Mi cuenta», sin cambiar la altura de la cabecera */
+.account-link-signed {
+  display: inline-grid;
+  justify-items: end;
+  padding-block: 0.35rem;
+  line-height: 1.2;
+}
+
+.account-greeting {
+  max-width: 13rem;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mobile-menu-greeting {
+  margin: 0.6rem 0 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .cart-link {
   display: inline-flex;
   align-items: center;

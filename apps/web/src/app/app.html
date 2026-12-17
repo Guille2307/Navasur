@@ -17,7 +17,10 @@
 
     <div class="header-actions">
       @if (auth.isSignedIn()) {
-        <a class="header-link account-link" routerLink="/cuenta">{{ texts().header.account }}</a>
+        <a class="header-link account-link account-link-signed" routerLink="/cuenta" [attr.title]="headerGreeting() || null">
+          @if (headerGreeting()) { <span class="account-greeting">{{ headerGreeting() }}</span> }
+          <span class="account-label">{{ texts().header.account }}</span>
+        </a>
       } @else {
         <a class="header-link account-link" routerLink="/ingresar" [queryParams]="signInParams()">{{ texts().header.signIn }}</a>
       }
@@ -48,6 +51,7 @@
       <a routerLink="/recetas" routerLinkActive="is-active" (click)="closeMenu()">Recetas</a>
       <a routerLink="/contacto" routerLinkActive="is-active" (click)="closeMenu()">Contacto</a>
       @if (auth.isSignedIn()) {
+        @if (headerGreeting()) { <p class="mobile-menu-greeting">{{ headerGreeting() }}</p> }
         <a routerLink="/cuenta" routerLinkActive="is-active" (click)="closeMenu()">{{ texts().header.account }}</a>
       } @else {
         <a routerLink="/ingresar" routerLinkActive="is-active" [queryParams]="signInParams()" (click)="closeMenu()">{{ texts().header.signIn }}</a>

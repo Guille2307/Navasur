@@ -4,6 +4,7 @@ Este archivo resume cambios relevantes para producto, infraestructura y operaci�
 
 ## [Unreleased]
 
+- Con sesión iniciada, la cabecera saluda con «Hola, <nombre>» encima de «Mi cuenta» (también en el menú móvil).
 - `ng serve` en local usa la API de development en Railway, así registro e ingreso funcionan en localhost sin levantar la API (`npm start` sigue usando la API local).
 - Contraseñas con «ojito»: en Registrarme, Ingresar y Crea una contraseña nueva un botón dentro del campo muestra u oculta lo escrito. Al registrarte hay que repetir la contraseña en «Confirmar contraseña»; si no coinciden aparece «Las contraseñas no coinciden» y no se envía el formulario. La API no cambia.
 - Pago con Stripe en modo prueba (development): la página «Pago y resumen» muestra líneas y total calculados por la API y un aviso de modo prueba; «Pagar con Stripe» lleva a la página segura de Stripe; al volver, `/confirmacion` muestra el estado real del pedido (confirmado por el webhook firmado de Stripe) y vacía la cesta, y si se cancela, `/pago-cancelado` lo marca como cancelado tras confirmarlo con Stripe. «Mis pedidos» muestra los pedidos reales con su estado (pendiente, en proceso, pagado, fallido, cancelado). La API no arranca con claves live fuera de producción. Pendiente que el responsable ponga las claves de prueba en Railway (ADR-0009).

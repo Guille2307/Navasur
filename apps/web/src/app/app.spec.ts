@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
+import { AuthStore } from './account/auth.store';
 import { CartStore } from './cart.store';
 import { App } from './app';
 
@@ -117,5 +118,27 @@ describe('App', () => {
     expect(compiled.querySelector('.empty-cart-dialog')).toBeNull();
     expect(navigateSpy).toHaveBeenCalledWith('/cesta');
     navigateSpy.mockRestore();
+  });
+
+  it('should greet the signed-in user above «Mi cuenta» and not greet anonymous visitors', async () => {
+    const fixture = TestBed.createComponent(App);
+    const auth = TestBed.inject(AuthStore);
+    vi.spyOn(auth, 'ensureLoaded').mockResolvedValue(null);
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.account-greeting')).toBeNull();
+    expect(compiled.querySelector('.account-link')?.textContent?.trim()).toBe('Ingresar');
+
+    auth.setUser({ id: 'u1', email: 'g@example.com', name: 'Guillermo Piñate', phone: '', role: 'user', emailVerified: true });
+    fixture.detectChanges();
+    const link = compiled.querySelector('.account-link') as HTMLAnchorElement;
+    expect(link.querySelector('.account-greeting')?.textContent?.trim()).toBe('Hola, Guillermo');
+    expect(link.querySelector('.account-label')?.textContent?.trim()).toBe('Mi cuenta');
+    expect(link.getAttribute('href')).toBe('/cuenta');
+
+    (compiled.querySelector('.menu-toggle') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('.mobile-menu-greeting')?.textContent?.trim()).toBe('Hola, Guillermo');
   });
 });

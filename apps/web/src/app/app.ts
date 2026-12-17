@@ -5,7 +5,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter, map, startWith } from 'rxjs';
 import { AuthStore } from './account/auth.store';
 import { CartStore } from './cart.store';
-import { UiTexts } from './ui-texts';
+import { fillText, UiTexts } from './ui-texts';
 import { mediaUrl } from './media-url';
 
 @Component({
@@ -37,6 +37,11 @@ export class App {
     return url === '/' || /^\/(ingresar|verificar-email|restablecer-contrasena)/.test(url) ? {} : { volver: url };
   });
   protected readonly isCheckoutRoute = computed(() => /\/(envio|pago|confirmacion)(?:$|\?)/.test(this.currentUrl()));
+  /** «Hola, Nombre» en la cabecera con sesión iniciada (solo el primer nombre). */
+  protected readonly headerGreeting = computed(() => {
+    const firstName = this.auth.user()?.name.trim().split(/\s+/)[0] ?? '';
+    return firstName ? fillText(this.texts().header.greeting, { name: firstName }) : '';
+  });
   private readonly scrollThreshold = 520;
 
   constructor() {
