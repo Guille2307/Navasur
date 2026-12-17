@@ -26,7 +26,7 @@ Poder probar el pago con Stripe en development mientras Resend no está configur
 
 - Migración: No.
 - Variable nueva: `EMAIL_VERIFICATION_REQUIRED` (`true` por defecto). Para activar el parche: `EMAIL_VERIFICATION_REQUIRED=false` en Railway `api-development`.
-- Rollback: borrar la variable o ponerla a `true` (sin redeploy de código). Pendiente obligatorio en `docs/production-readiness.md` §0 y `docs/agent-coordination/CURRENT.md`.
+- Rollback: borrar la variable o ponerla a `true` (sin redeploy de código). Pendiente obligatorio en `docs/production-readiness.md` §5 y `docs/agent-coordination/CURRENT.md`.
 
 ## Validación
 

@@ -4,7 +4,8 @@ Este archivo resume cambios relevantes para producto, infraestructura y operaci�
 
 ## [Unreleased]
 
-- Parche temporal para probar Stripe sin correo: con `EMAIL_VERIFICATION_REQUIRED=false` en la API de development se puede tramitar un pedido sin haber confirmado el email (el aviso y «Reenviar correo» siguen en Mi cuenta). Por defecto se sigue exigiendo; la API no arranca con el parche en production ni con claves live. **Revertir antes de producción** (`docs/production-readiness.md` §0).
+- `docs/production-readiness.md` reorganizado como checklist ordenado para el pase a producción, con responsable y forma de verificar cada paso: contenido y negocio, legal y RGPD, dominio, Resend, retirada del parche de verificación de email, Stripe real, R2, variables, migraciones, superusuario, datos de prueba, pruebas finales y plan de vuelta atrás.
+- Parche temporal para probar Stripe sin correo: con `EMAIL_VERIFICATION_REQUIRED=false` en la API de development se puede tramitar un pedido sin haber confirmado el email (el aviso y «Reenviar correo» siguen en Mi cuenta). Por defecto se sigue exigiendo; la API no arranca con el parche en production ni con claves live. **Revertir antes de producción** (`docs/production-readiness.md` §5).
 - Con sesión iniciada, la cabecera saluda con «Hola, <nombre>» encima de «Mi cuenta» (también en el menú móvil).
 - `ng serve` en local usa la API de development en Railway, así registro e ingreso funcionan en localhost sin levantar la API (`npm start` sigue usando la API local).
 - Contraseñas con «ojito»: en Registrarme, Ingresar y Crea una contraseña nueva un botón dentro del campo muestra u oculta lo escrito. Al registrarte hay que repetir la contraseña en «Confirmar contraseña»; si no coinciden aparece «Las contraseñas no coinciden» y no se envía el formulario. La API no cambia.

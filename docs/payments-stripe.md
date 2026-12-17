@@ -3,8 +3,8 @@
 ## Estado
 
 - **Implementado (2026-12-17)**: camino de compra completo con Stripe Checkout alojado en **modo prueba** para development (ADR-0009): resumen con precios de la API, sesión de pago, páginas de éxito y cancelación, webhook firmado e idempotente, estados del pedido y «Mis pedidos» con los pedidos reales.
-- **Pendiente del responsable**: crear la cuenta/sandbox de Stripe y poner las claves de prueba en Railway `api-development` (pasos abajo). Mientras tanto, la página de pago dice que el pago no está activo.
-- **Pendiente para production**: ver `production-readiness.md`, sección 5. No se activan pagos reales sin esa lista.
+- **Probado en development (2026-12-17)**: Guillermo creó el sandbox «Pruebas», puso las claves de prueba y el webhook en `api-development` y confirmó que el registro y el pago funcionan.
+- **Pendiente para production**: ver `production-readiness.md`, sección 6. No se activan pagos reales sin esa lista.
 
 ## Reglas de negocio
 
@@ -103,4 +103,4 @@ Con la API (`STRIPE_SECRET_KEY=sk_test_…`) y la web en marcha, hacer una compr
 
 ## Checklist antes de activar live
 
-Ver `production-readiness.md`, sección 5.
+Ver `production-readiness.md`, sección 6.
