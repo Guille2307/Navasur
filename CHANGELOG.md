@@ -4,6 +4,7 @@ Este archivo resume cambios relevantes para producto, infraestructura y operaci�
 
 ## [Unreleased]
 
+- Nicoliva, «Mucho cine. Mucho aceite.»: los títulos de las tarjetas (Casablanca, Titanic, El silencio de los olivos) bajan un poco y ya no quedan pegados al recuadro del vídeo.
 - `docs/production-readiness.md` reorganizado como checklist ordenado para el pase a producción, con responsable y forma de verificar cada paso: contenido y negocio, legal y RGPD, dominio, Resend, retirada del parche de verificación de email, Stripe real, R2, variables, migraciones, superusuario, datos de prueba, pruebas finales y plan de vuelta atrás.
 - Parche temporal para probar Stripe sin correo: con `EMAIL_VERIFICATION_REQUIRED=false` en la API de development se puede tramitar un pedido sin haber confirmado el email (el aviso y «Reenviar correo» siguen en Mi cuenta). Por defecto se sigue exigiendo; la API no arranca con el parche en production ni con claves live. **Revertir antes de producción** (`docs/production-readiness.md` §5).
 - Con sesión iniciada, la cabecera saluda con «Hola, <nombre>» encima de «Mi cuenta» (también en el menú móvil).

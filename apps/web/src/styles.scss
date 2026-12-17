@@ -776,6 +776,18 @@ p {
   min-height: 300px;
 }
 
+/* Nicoliva «Mucho cine. Mucho aceite.»: aire entre el recuadro del vídeo y el título. */
+.nicoliva-film-cards article h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+@media (max-width: 767px) {
+  .nicoliva-film-cards article h3 {
+    margin-top: 1.25rem;
+  }
+}
+
 .origin-split .placeholder,
 .nicoliva-rules .placeholder {
   min-height: 390px;

@@ -17,7 +17,7 @@ import { mediaUrl } from '../media-url';
     </section>
     <section class="section shell" id="cine">
       <h2>Mucho cine. Mucho aceite.</h2>
-      <div class="cards">
+      <div class="cards nicoliva-film-cards">
         <article><div class="placeholder editorial-placeholder">Vídeo pendiente</div><h3>Casablanca</h3></article>
         <article><div class="placeholder editorial-placeholder">Vídeo pendiente</div><h3>Titanic</h3></article>
         <article><div class="placeholder editorial-placeholder">Vídeo pendiente</div><h3>El silencio de los olivos</h3></article>
