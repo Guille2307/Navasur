@@ -37,7 +37,7 @@ export const PRODUCTS: Product[] = [
     tagline: 'Un pequeño lujo para cualquier día.',
     description: 'Un aceite para disfrutar, compartir y convertir cualquier plato en un pequeño capricho.',
     image: 'Recursos_web/limitada.webp',
-    cardImage: 'drive/card-limitada.webp',
+    cardImage: 'drive/card-limitada-white.webp',
     options: [
       { id: 'limitada-250', label: '12 botellas de 250 ml', price: 58, unitPrice: '19,33 €/L' },
       { id: 'limitada-500', label: '12 botellas de 500 ml', price: 69.4, unitPrice: '11,57 €/L' },
@@ -61,7 +61,7 @@ export const PRODUCTS: Product[] = [
     tagline: 'Lo extraordinario tiene su origen.',
     description: 'Aceite de oliva virgen extra Picual de cosecha temprana.',
     image: 'Recursos_web/acero.webp',
-    cardImage: 'drive/card-acero.webp',
+    cardImage: 'drive/card-acero-white.webp',
     options: [{ id: 'acero-500', label: '6 botellas de 500 ml', price: 98, unitPrice: '32,67 €/L' }],
     details: ['Picual de cosecha temprana', 'Sierra del Acero, Jaén', 'Extracción en frío'],
     specs: [

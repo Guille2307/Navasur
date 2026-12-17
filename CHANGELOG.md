@@ -10,6 +10,7 @@ Este archivo resume cambios relevantes para producto, infraestructura y operaci�
 - Quitado el borde negro del botón flotante de volver arriba.
 - Quitados los iconos de los botones, salvo la cesta y el botón de volver arriba.
 - Fotos horizontales del Drive del cliente en las tarjetas de "Nuestros aceites", que ahora rellenan toda la tarjeta.
+- Las tarjetas de aCero y Edición Limitada del catálogo usan las mismas fotos de producto en fondo blanco que el inicio.
 
 ## [0.1.0] - 2026-12-16
 
