@@ -4,6 +4,7 @@ Este archivo resume cambios relevantes para producto, infraestructura y operaci�
 
 ## [Unreleased]
 
+- Lista de pendientes para activar producción en `docs/production-readiness.md` (correo con Resend, migraciones, superusuario, imágenes y vídeo en R2 de producción, Stripe, contenido por validar).
 - Verificación de email y recuperación de contraseña: al registrarte recibes un enlace para confirmar tu correo (sin confirmarlo puedes entrar en Mi cuenta, con aviso y botón «Reenviar correo», pero no tramitar pedidos); «¿Olvidaste tu contraseña?» en Ingresar envía un enlace de 30 minutos para crear una nueva y cierra todas las sesiones. El registro ya no revela si un email tiene cuenta. Correos con Resend; mientras no esté configurado, en desarrollo los enlaces salen en los logs (ADR-0008).
 - Cuentas de cliente: "Ingresar" en la cabecera abre una pantalla con pestañas Ingresar y Registrarme; con sesión el botón pasa a "Mi cuenta", con saludo, pedidos, recetas favoritas, datos personales y direcciones de facturación y envío. Tramitar pedido exige cuenta y conserva la cesta. Roles `user` y `superuser` preparados para el futuro panel (ADR-0007).
 - Fichas de receta, momento y aceite: título alineado con la foto, ingredientes con viñetas en lugar de casillas, "El aceite recomendado" más compacto y botón de volver en lima sin flecha.

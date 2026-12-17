@@ -1,10 +1,10 @@
 # Estado actual de Navasur
 
 - Última actualización: 2026-12-17
-- Último commit publicado: `89b88aa` (`develop`, alineada con `origin/develop`)
+- Último commit publicado: `1733275` (`develop`, alineada con `origin/develop`)
 - Entorno de trabajo: `development`
-- Estado de coordinación: `HANDOFF_READY`; cuentas de cliente (ingreso, registro, Mi cuenta, roles) publicadas en development (ADR-0007, `docs/changes/2026-12-17-customer-accounts.md`)
-- Producción: no tocar; cualquier promoción requiere decisión explícita.
+- Estado de coordinación: `HANDOFF_READY`; cuentas de cliente, verificación de email y recuperación de contraseña publicadas en development (ADR-0007, ADR-0008); envío real con Resend pendiente del dominio del cliente
+- Producción: no tocar; cualquier promoción requiere decisión explícita. Antes, completar [`../production-readiness.md`](../production-readiness.md).
 
 ## Resumen
 
@@ -21,7 +21,8 @@ Navasur es una plataforma con frontend Angular y API NestJS en el mismo reposito
 | PostgreSQL | Preparado por entorno | No compartir bases de datos entre entornos. |
 | Cloudflare R2 | Implementado en API y media de desarrollo | `docs/storage-r2.md`; no añadir claves al repositorio. |
 | Stripe | Preparado | No activar pagos reales sin configuración y validación específica. |
-| Cuentas de cliente | Implementado en development | Ingreso/registro, Mi cuenta, favoritos, direcciones, roles `user`/`superuser`; ADR-0007. |
+| Cuentas de cliente | Implementado en development | Ingreso/registro, Mi cuenta, favoritos, direcciones, roles `user`/`superuser`; ADR-0007. Verificación de email y recuperación de contraseña; ADR-0008. |
+| Correo (Resend) | Preparado, sin configurar | Falta dominio del cliente, DNS y `RESEND_API_KEY`/`MAIL_FROM` en Railway; enlaces en logs de `api-development` mientras tanto. Ver `production-readiness.md`. |
 | Panel de administración | Pendiente (guard `superuser` preparado) | `docs/content-management.md`; no tratarlo como funcionalidad implementada. |
 | Catálogo y contenido final | Pendiente de consolidación | `docs/project-context.md` y `docs/design-consolidation.md`. |
 
@@ -44,6 +45,8 @@ La rama `develop` contiene los cambios previamente publicados de catálogo, foot
 - Build y tests de API: no ejecutados en esta sesión; las dependencias locales de API pueden no estar instaladas. Usar Docker o CI según `docs/development.md`.
 
 ## Siguiente paso seguro
+
+- Pendientes de producción centralizados en [`../production-readiness.md`](../production-readiness.md).
 
 1. Revisiones técnicas y verificación pública completadas: build, tests, diff, respuesta pública de R2 y reproducción en Netlify development.
 2. No promover a `main` ni tocar producción en esta fase.

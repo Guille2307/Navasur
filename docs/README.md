@@ -14,6 +14,7 @@ Este es el punto de entrada para cualquier persona o agente que vaya a trabajar 
 8. [`deployment.md`](deployment.md): GitHub Actions, Railway, Netlify y rollback.
 9. [`storage-r2.md`](storage-r2.md): almacenamiento privado/público de media en Cloudflare R2.
 10. [`agent-coordination/README.md`](agent-coordination/README.md): protocolo de continuidad y coordinación entre agentes.
+11. [`production-readiness.md`](production-readiness.md): todo lo que falta antes de activar producción (correo, superusuario, media, Stripe, contenido).
 
 ## Índice
 
@@ -29,6 +30,7 @@ Este es el punto de entrada para cualquier persona o agente que vaya a trabajar 
 | Storage | [`storage-r2.md`](storage-r2.md) | En imágenes, media o el futuro panel de agencia |
 | Contenido | [`content-management.md`](content-management.md) | En el futuro panel de administración |
 | Despliegue | [`deployment.md`](deployment.md) | Al publicar en Railway o Netlify |
+| Pendientes de producción | [`production-readiness.md`](production-readiness.md) | Antes de promover a `main` o al cerrar un pendiente |
 | MCP y skills | [`mcp-and-skills.md`](mcp-and-skills.md) | Al trabajar con asistentes de desarrollo o proveedores |
 | Operaciones | [`operations/README.md`](operations/README.md) | Para comprobar salud o responder a incidencias |
 | Decisiones | [`decisions/README.md`](decisions/README.md) | Al cambiar una decisión técnica existente |
@@ -53,6 +55,7 @@ La documentación cambia con el código, no después de él. Aplica esta matriz:
 
 - **Implementado:** web Angular, API NestJS, PostgreSQL en Railway, frontend en Netlify, checkout base de Stripe y controles de seguridad iniciales.
 - **Preparado:** CI/CD y sitios de producción, pendientes de secretos y activación controlada.
-- **Pendiente:** catálogo final, contenido definitivo, validación jurídica de los legales, pagos reales, autenticación, panel de administración, publicación y auditoría editorial.
+- **Implementado en development:** cuentas de cliente, verificación de email y recuperación de contraseña (correo con Resend pendiente de dominio).
+- **Pendiente:** catálogo final, contenido definitivo, validación jurídica de los legales, pagos reales, envío de correo real, panel de administración, publicación y auditoría editorial. Lista completa en [`production-readiness.md`](production-readiness.md).
 
 Si una página contradice al código, primero registra la discrepancia en el cambio que estás trabajando y actualiza la documentación como parte de la misma modificación.

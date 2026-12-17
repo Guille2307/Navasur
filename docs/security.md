@@ -64,6 +64,8 @@ Antes de aprobar código que procese entrada externa, comprobar:
 
 ## Producción bloqueada hasta completar
 
+Lista operativa con todos los pendientes (no solo de seguridad): [`production-readiness.md`](production-readiness.md).
+
 - `REQUIRE_STRIPE_CONFIG=true` y claves live configuradas en Railway.
 - Webhook de Stripe live configurado y probado con firma.
 - Secretos de GitHub Actions configurados con permisos mínimos.
