@@ -14,6 +14,7 @@ Este archivo resume cambios relevantes para producto, infraestructura y operaci�
 - Más margen entre las tarjetas del catálogo y la nota de venta por cajas completas.
 - La nota bajo las tarjetas del catálogo queda solo como "Venta por cajas completas.", sin la frase de precios orientativos.
 - La foto de la sección "Ideal para" de las fichas de producto se ve completa, sin recortes, en escritorio y móvil.
+- Las tarjetas de "La vida está para mojar pan." del inicio son clicables y llevan a Recetas con su categoría ya filtrada.
 
 ## [0.1.0] - 2026-12-16
 

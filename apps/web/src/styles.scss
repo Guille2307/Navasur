@@ -473,6 +473,25 @@ p {
   background: var(--paper);
 }
 
+.home-moments .cards a.moment-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-moments .cards a.moment-card-link:focus-visible {
+  outline: none;
+}
+
+.home-moments .cards article:has(.moment-card-link:focus-visible) {
+  outline: 3px solid var(--lime);
+  outline-offset: 3px;
+}
+
+.home-moments .cards a.moment-card-link:hover h3 {
+  text-decoration: underline;
+}
+
 .home-moments .cards article:first-child img,
 .home-moments .cards article:last-child img {
   object-fit: cover;

@@ -1,5 +1,5 @@
-import { Component, computed, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, computed, inject, signal } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { mediaUrl } from '../media-url';
 
 type RecipeCategory = 'todos' | 'recetas' | 'momentos' | 'locuras';
@@ -24,6 +24,12 @@ const EDITORIAL_CARDS: EditorialCard[] = [
   { title: 'Chocolate negro y AOVE', category: 'locuras' },
   { title: 'AOVE y sal negra del Himalaya', category: 'locuras' },
 ];
+
+const RECIPE_CATEGORIES: RecipeCategory[] = ['todos', 'recetas', 'momentos', 'locuras'];
+
+function initialCategory(value: string | null): RecipeCategory {
+  return RECIPE_CATEGORIES.includes(value as RecipeCategory) ? (value as RecipeCategory) : 'todos';
+}
 
 @Component({
   standalone: true,
@@ -64,7 +70,7 @@ const EDITORIAL_CARDS: EditorialCard[] = [
 })
 export class RecipesPage {
   protected readonly mediaUrl = mediaUrl;
-  protected readonly category = signal<RecipeCategory>('todos');
+  protected readonly category = signal<RecipeCategory>(initialCategory(inject(ActivatedRoute).snapshot.queryParamMap.get('categoria')));
   protected readonly filterOptions: { value: RecipeCategory; label: string }[] = [
     { value: 'todos', label: 'Todos' },
     { value: 'recetas', label: 'Recetas' },

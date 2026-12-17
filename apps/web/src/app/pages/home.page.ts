@@ -65,19 +65,25 @@ import { mediaUrl } from '../media-url';
       <h2>La vida está para mojar pan.</h2>
       <div class="cards">
         <article>
-          <img [src]="mediaUrl('drive/acero-momento-28.jpg')" alt="aCero vertiendo aceite sobre pan" loading="lazy" />
-          <h3>Momentos</h3>
-          <p>Pequeños placeres cotidianos.</p>
+          <a class="moment-card-link" routerLink="/recetas" [queryParams]="{ categoria: 'momentos' }">
+            <img [src]="mediaUrl('drive/acero-momento-28.jpg')" alt="aCero vertiendo aceite sobre pan" loading="lazy" />
+            <h3>Momentos</h3>
+            <p>Pequeños placeres cotidianos.</p>
+          </a>
         </article>
         <article>
-          <img [src]="mediaUrl('drive/acero-recetas-32.jpg')" alt="Pan con aceite de oliva aCero" loading="lazy" />
-          <h3>Recetas</h3>
-          <p>Ideas sencillas para disfrutar.</p>
+          <a class="moment-card-link" routerLink="/recetas" [queryParams]="{ categoria: 'recetas' }">
+            <img [src]="mediaUrl('drive/acero-recetas-32.jpg')" alt="Pan con aceite de oliva aCero" loading="lazy" />
+            <h3>Recetas</h3>
+            <p>Ideas sencillas para disfrutar.</p>
+          </a>
         </article>
         <article>
-          <img [src]="mediaUrl('drive/bodegones-3-aceites-9.jpg')" alt="Tres aceites Navasur" loading="lazy" />
-          <h3>Aceite y otras locuras</h3>
-          <p>Combinaciones sorprendentes.</p>
+          <a class="moment-card-link" routerLink="/recetas" [queryParams]="{ categoria: 'locuras' }">
+            <img [src]="mediaUrl('drive/bodegones-3-aceites-9.jpg')" alt="Tres aceites Navasur" loading="lazy" />
+            <h3>Aceite y otras locuras</h3>
+            <p>Combinaciones sorprendentes.</p>
+          </a>
         </article>
       </div>
     </section>
