@@ -47,9 +47,15 @@ PostgreSQL guarda el catálogo y el estado de negocio. Los pedidos deben conserv
 
 La distribución de imágenes sigue un modelo híbrido: el panel y la API trabajan con el bucket privado, mientras que la web consume únicamente objetos aprobados desde el bucket público del mismo entorno. Angular centraliza la construcción de URLs en `apps/web/src/app/media-url.ts`; si no se configura `NAVASUR_PUBLIC_MEDIA_BASE_URL`, usa los assets versionados de Netlify como fallback.
 
+## Cuentas y sesión
+
+Ver ADR-0007. Angular llama a `/api` en su mismo origen y Netlify lo reenvía a Railway, de modo que la cookie de sesión es de primera parte. Las escrituras llevan `X-Navasur-Client: web`. La cesta vive en `localStorage` y no necesita cuenta; al tramitar el pedido se pide ingresar o registrarse y se vuelve a `/envio` con la cesta intacta. Los textos de acceso y cuenta están centralizados en `apps/web/src/app/ui-texts.ts` para que en el futuro puedan llegar desde la API.
+
+Tablas: `users`, `user_sessions`, `user_addresses` (varias por tipo, una predeterminada por tipo), `user_favorite_recipes` y, en `orders`, `user_id` más instantáneas `shipping_address` y `billing_address`.
+
 ## Flujo de compra
 
-1. El navegador envía a la API los identificadores de producto, opciones, cantidades e idempotency key.
+1. El navegador, con sesión iniciada, envía a la API los identificadores de producto, opciones, cantidades e idempotency key.
 2. La API valida el payload y consulta productos/precios en PostgreSQL.
 3. La API crea o recupera el pedido pendiente y genera la sesión de Stripe con importes server-side.
 4. Stripe redirige al comprador al checkout.
@@ -64,7 +70,18 @@ El retorno del navegador a la página de confirmación nunca sustituye al webhoo
 | --- | --- | --- |
 | `GET` | `/api/health` | Salud del proceso y conexión de base de datos |
 | `GET` | `/api/products` | Catálogo publicado disponible para la web |
-| `POST` | `/api/checkout/session` | Crear o recuperar una sesión de checkout |
+| `GET` | `/api/auth/me` | Usuario de la sesión actual o `null` |
+| `POST` | `/api/auth/register` | Crear cuenta (`user`) e iniciar sesión |
+| `POST` | `/api/auth/login` | Ingresar con email y contraseña |
+| `POST` | `/api/auth/logout` | Cerrar sesión y revocarla en base de datos |
+| `GET`/`PATCH` | `/api/account/profile` | Datos personales (nombre y teléfono; el email es fijo). Requiere sesión |
+| `GET` | `/api/account/addresses` | Direcciones del usuario. Requiere sesión |
+| `PUT` | `/api/account/addresses/:kind` | Guardar la dirección predeterminada `billing` o `shipping`. Requiere sesión |
+| `GET` | `/api/account/favorites/recipes` | Recetas favoritas. Requiere sesión |
+| `PUT`/`DELETE` | `/api/account/favorites/recipes/:slug` | Añadir o quitar una receta favorita. Requiere sesión |
+| `GET` | `/api/account/orders` | Pedidos del usuario. Requiere sesión |
+| `GET` | `/api/admin/status` | Comprobación del área de administración. Solo `superuser` |
+| `POST` | `/api/checkout/session` | Crear o recuperar una sesión de checkout. Requiere sesión y dirección de envío |
 | `POST` | `/api/stripe/webhook` | Procesar eventos firmados de Stripe |
 | `POST` | `/api/storage/upload-url` | Crear una URL firmada de subida administrativa |
 | `POST` | `/api/storage/download-url` | Crear una URL firmada de lectura privada |

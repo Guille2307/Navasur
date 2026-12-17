@@ -20,6 +20,11 @@ La seguridad es un requisito de diseño y de operación, no una revisión final.
 - URLs firmadas de corta duración para operaciones privadas; Angular no recibe credenciales R2 ni claves administrativas.
 - Subidas de media limitadas a JPEG, PNG, WebP y AVIF, con un máximo de 10 MB y claves bajo `media/`.
 - CORS de los buckets restringido a los orígenes de cada entorno; no se usa `*`.
+- Cuentas de cliente (ADR-0007): contraseñas con `scrypt` y sal única, nunca en claro ni en logs; sesión opaca en cookie `__Host-navasur_session` `HttpOnly`/`Secure`/`SameSite=Lax`, guardada como SHA-256 y revocada al cerrar sesión.
+- Escrituras de cuenta, acceso y checkout exigen `X-Navasur-Client: web` (CSRF) además de `SameSite=Lax`.
+- Ingreso sin enumeración: mismo mensaje y mismo coste de hash exista o no el email. Bloqueo de 15 minutos tras 5 fallos por email y rate limit de 30 peticiones/15 min por IP en `/api/auth/login` y `/api/auth/register`.
+- Roles `user` y `superuser` comprobados en la API (`SessionGuard` + `RolesGuard`); el cliente no puede fijar el rol. El primer superusuario sale de variables de Railway.
+- Redirección tras ingresar limitada a rutas internas (`safeReturnUrl`).
 
 ## Amenazas prioritarias
 
@@ -33,6 +38,9 @@ La seguridad es un requisito de diseño y de operación, no una revisión final.
 | XSS editorial | El futuro CMS debe almacenar contenido estructurado y sanitizar en servidor |
 | Exposición de secretos | Secret managers de Railway/Netlify/GitHub; revisión antes de commit |
 | Acceso administrativo indebido | Roles, MFA, cookies HttpOnly y auditoría antes de activar el panel |
+| Fuerza bruta de contraseñas | Bloqueo por email, rate limit por IP y scrypt |
+| Enumeración de cuentas | Mismo error y tiempo en el ingreso; el registro aún revela si existe (pendiente verificación por email) |
+| Robo de sesión | Cookie HttpOnly/Secure, token aleatorio de 256 bits, solo el hash en base de datos |
 | Mezcla de datos entre entornos | PostgreSQL y variables independientes |
 | Subida de contenido no autorizado | Guard de administración, URLs firmadas y validación de tipo/tamaño |
 | Lectura pública accidental de media | Los originales permanecen en buckets privados; el bucket público solo recibe versiones aprobadas |
@@ -60,6 +68,9 @@ Antes de aprobar código que procese entrada externa, comprobar:
 - Política de autenticación y roles del panel definida.
 - Revisión legal de privacidad, cookies, términos y condiciones.
 - Revisión de backups, restauración y retención de datos.
+- Verificación de email y recuperación de contraseña (requiere proveedor de correo).
+- MFA para `superuser` antes de activar el panel de administración.
+- Mover el bloqueo de intentos de memoria a PostgreSQL o Redis si la API tiene más de una réplica.
 - Sustituir `STORAGE_ADMIN_API_KEY` por autenticación de agencia con roles, MFA, cookies HttpOnly y auditoría antes de activar el panel.
 
 Si se detecta un secreto en Git, no basta con borrarlo en un commit posterior: hay que revocarlo o rotarlo en el proveedor y registrar el incidente.

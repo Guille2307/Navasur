@@ -3,7 +3,7 @@
 - Última actualización: 2026-12-17
 - Último commit publicado: `89b88aa` (`develop`, alineada con `origin/develop`)
 - Entorno de trabajo: `development`
-- Estado de coordinación: `HANDOFF_READY`; vídeo corporativo integrado y verificado en Netlify development
+- Estado de coordinación: `HANDOFF_READY`; cuentas de cliente (ingreso, registro, Mi cuenta, roles) publicadas en development (ADR-0007, `docs/changes/2026-12-17-customer-accounts.md`)
 - Producción: no tocar; cualquier promoción requiere decisión explícita.
 
 ## Resumen
@@ -21,7 +21,8 @@ Navasur es una plataforma con frontend Angular y API NestJS en el mismo reposito
 | PostgreSQL | Preparado por entorno | No compartir bases de datos entre entornos. |
 | Cloudflare R2 | Implementado en API y media de desarrollo | `docs/storage-r2.md`; no añadir claves al repositorio. |
 | Stripe | Preparado | No activar pagos reales sin configuración y validación específica. |
-| Panel de administración | Pendiente | `docs/content-management.md`; no tratarlo como funcionalidad implementada. |
+| Cuentas de cliente | Implementado en development | Ingreso/registro, Mi cuenta, favoritos, direcciones, roles `user`/`superuser`; ADR-0007. |
+| Panel de administración | Pendiente (guard `superuser` preparado) | `docs/content-management.md`; no tratarlo como funcionalidad implementada. |
 | Catálogo y contenido final | Pendiente de consolidación | `docs/project-context.md` y `docs/design-consolidation.md`. |
 
 ## Trabajo local pendiente de integrar

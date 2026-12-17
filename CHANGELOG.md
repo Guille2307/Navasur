@@ -4,6 +4,7 @@ Este archivo resume cambios relevantes para producto, infraestructura y operaci�
 
 ## [Unreleased]
 
+- Cuentas de cliente: "Ingresar" en la cabecera abre una pantalla con pestañas Ingresar y Registrarme; con sesión el botón pasa a "Mi cuenta", con saludo, pedidos, recetas favoritas, datos personales y direcciones de facturación y envío. Tramitar pedido exige cuenta y conserva la cesta. Roles `user` y `superuser` preparados para el futuro panel (ADR-0007).
 - Fichas de receta, momento y aceite: título alineado con la foto, ingredientes con viñetas en lugar de casillas, "El aceite recomendado" más compacto y botón de volver en lima sin flecha.
 - Un ~30 % menos de espacio entre la cabecera y la primera sección en Nuestros aceites, Nuestro origen, Nicoliva, Recetas y Contacto.
 - Sistema de documentación versionada para incorporación, arquitectura, seguridad, despliegues, operaciones y continuidad de agentes.
