@@ -30,7 +30,7 @@ export class AccountService {
 
   async updateProfile(userId: string, dto: UpdateProfileDto): Promise<AuthenticatedUser> {
     const { rows } = await this.database.query(
-      `UPDATE users SET name = $1, phone = $2, updated_at = NOW() WHERE id = $3 RETURNING id, email, name, phone, role`,
+      `UPDATE users SET name = $1, phone = $2, updated_at = NOW() WHERE id = $3 RETURNING id, email, name, phone, role, email_verified_at`,
       [dto.name, dto.phone ?? '', userId],
     );
     return toPublicUser(rows[0] as Parameters<typeof toPublicUser>[0]);

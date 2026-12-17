@@ -25,6 +25,8 @@ La seguridad es un requisito de diseño y de operación, no una revisión final.
 - Ingreso sin enumeración: mismo mensaje y mismo coste de hash exista o no el email. Bloqueo de 15 minutos tras 5 fallos por email y rate limit de 30 peticiones/15 min por IP en `/api/auth/login` y `/api/auth/register`.
 - Roles `user` y `superuser` comprobados en la API (`SessionGuard` + `RolesGuard`); el cliente no puede fijar el rol. El primer superusuario sale de variables de Railway.
 - Redirección tras ingresar limitada a rutas internas (`safeReturnUrl`).
+- Verificación de email y recuperación de contraseña (ADR-0008): tokens de un solo uso guardados como SHA-256 (24 h verificación, 30 min recuperación), enlaces con el token en el fragmento y consumidos por `POST`; registro y recuperación con respuesta neutra; máximo 3 correos/h por email o cuenta y 30 peticiones/15 min por IP en `/api/auth/email/*` y `/api/auth/password/*`. Cambiar la contraseña cierra todas las sesiones e invalida los enlaces anteriores. Sin email verificado no se puede tramitar un pedido.
+- Clave de Resend solo en Railway (`RESEND_API_KEY`); el modo de logs solo escribe enlaces fuera de producción.
 
 ## Amenazas prioritarias
 
@@ -39,7 +41,8 @@ La seguridad es un requisito de diseño y de operación, no una revisión final.
 | Exposición de secretos | Secret managers de Railway/Netlify/GitHub; revisión antes de commit |
 | Acceso administrativo indebido | Roles, MFA, cookies HttpOnly y auditoría antes de activar el panel |
 | Fuerza bruta de contraseñas | Bloqueo por email, rate limit por IP y scrypt |
-| Enumeración de cuentas | Mismo error y tiempo en el ingreso; el registro aún revela si existe (pendiente verificación por email) |
+| Enumeración de cuentas | Mismo error y tiempo en el ingreso; registro y recuperación de contraseña con respuesta neutra y envío en segundo plano |
+| Robo de enlaces de correo | Tokens de un solo uso y caducidad corta, solo el hash en base de datos, token fuera de URL de servidor y Referer |
 | Robo de sesión | Cookie HttpOnly/Secure, token aleatorio de 256 bits, solo el hash en base de datos |
 | Mezcla de datos entre entornos | PostgreSQL y variables independientes |
 | Subida de contenido no autorizado | Guard de administración, URLs firmadas y validación de tipo/tamaño |
@@ -68,7 +71,7 @@ Antes de aprobar código que procese entrada externa, comprobar:
 - Política de autenticación y roles del panel definida.
 - Revisión legal de privacidad, cookies, términos y condiciones.
 - Revisión de backups, restauración y retención de datos.
-- Verificación de email y recuperación de contraseña (requiere proveedor de correo).
+- `RESEND_API_KEY` y `MAIL_FROM` con dominio verificado en Railway `production` (sin ellos no salen los correos de verificación ni de recuperación).
 - MFA para `superuser` antes de activar el panel de administración.
 - Mover el bloqueo de intentos de memoria a PostgreSQL o Redis si la API tiene más de una réplica.
 - Sustituir `STORAGE_ADMIN_API_KEY` por autenticación de agencia con roles, MFA, cookies HttpOnly y auditoría antes de activar el panel.

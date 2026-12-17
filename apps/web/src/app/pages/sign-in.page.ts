@@ -4,9 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { safeReturnUrl } from '../account/account.models';
 import { AuthStore } from '../account/auth.store';
-import { UiTexts } from '../ui-texts';
+import { ApiClient } from '../api-client';
+import { firstValueFrom } from 'rxjs';
+import { fillText, UiTexts } from '../ui-texts';
 
-type Mode = 'ingresar' | 'registro';
+type Mode = 'ingresar' | 'registro' | 'recuperar';
+type Sent = 'registro' | 'recuperar' | null;
 
 @Component({
   standalone: true,
@@ -14,6 +17,25 @@ type Mode = 'ingresar' | 'registro';
   template: `
     @let t = texts().auth;
     <section class="section narrow auth-page">
+      @if (sent(); as kind) {
+        <span class="eyebrow">{{ t.eyebrow }}</span>
+        <h1>{{ kind === 'registro' ? t.registeredTitle : texts().recovery.sentTitle }}</h1>
+        <div class="panel auth-sent" role="status">
+          <p>{{ fill(kind === 'registro' ? t.registeredText : texts().recovery.sentText, { email: sentTo() }) }}</p>
+          <button class="button" type="button" (click)="setMode('ingresar')">{{ t.registeredBack }}</button>
+        </div>
+      } @else if (mode() === 'recuperar') {
+        @let r = texts().recovery;
+        <span class="eyebrow">{{ t.eyebrow }}</span>
+        <h1>{{ r.title }}</h1>
+        <p>{{ r.intro }}</p>
+        <form class="panel checkout-form auth-form" novalidate (ngSubmit)="requestReset()">
+          <label>{{ t.email }}<input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" [(ngModel)]="email" required /></label>
+          <button class="button" type="submit" [disabled]="busy()">{{ busy() ? t.working : r.submit }}</button>
+          @if (error()) { <p class="form-status form-error" role="alert">{{ error() }}</p> }
+        </form>
+        <button class="button button-secondary auth-back" type="button" (click)="setMode('ingresar')">{{ r.back }}</button>
+      } @else {
       <span class="eyebrow">{{ t.eyebrow }}</span>
       <h1>{{ t.title }}</h1>
       <p>{{ introText() }}</p>
@@ -32,6 +54,7 @@ type Mode = 'ingresar' | 'registro';
           <label>{{ t.email }}<input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" [(ngModel)]="email" required /></label>
           <label>{{ t.password }}<input type="password" name="password" autocomplete="current-password" maxlength="128" [(ngModel)]="password" required /></label>
           <button class="button" type="submit" [disabled]="busy()">{{ busy() ? t.working : t.submitSignIn }}</button>
+          <button class="auth-forgot" type="button" (click)="setMode('recuperar')">{{ t.forgotLink }}</button>
           @if (error()) { <p class="form-status form-error" role="alert">{{ error() }}</p> }
         </form>
       } @else {
@@ -44,6 +67,7 @@ type Mode = 'ingresar' | 'registro';
           @if (error()) { <p class="form-status form-error" role="alert">{{ error() }}</p> }
         </form>
       }
+      }
     </section>
   `,
 })
@@ -51,9 +75,13 @@ export class SignInPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly auth = inject(AuthStore);
+  private readonly api = inject(ApiClient);
   protected readonly texts = inject(UiTexts).account;
 
-  protected readonly mode = signal<Mode>(this.route.snapshot.queryParamMap.get('modo') === 'registro' ? 'registro' : 'ingresar');
+  protected readonly mode = signal<Mode>(this.initialMode());
+  protected readonly sent = signal<Sent>(null);
+  protected readonly sentTo = signal('');
+  protected readonly fill = fillText;
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   private readonly returnUrl = safeReturnUrl(this.route.snapshot.queryParamMap.get('volver'));
@@ -71,15 +99,21 @@ export class SignInPage implements OnInit {
     if (await this.auth.ensureLoaded()) void this.router.navigateByUrl(this.returnUrl, { replaceUrl: true });
   }
 
+  private initialMode(): Mode {
+    const mode = this.route.snapshot.queryParamMap.get('modo');
+    return mode === 'registro' || mode === 'recuperar' ? mode : 'ingresar';
+  }
+
   protected setMode(mode: Mode): void {
     this.mode.set(mode);
+    this.sent.set(null);
     this.error.set('');
   }
 
   protected handleTabKey(event: KeyboardEvent): void {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
-    const next: Mode = this.mode() === 'ingresar' ? 'registro' : 'ingresar';
+    const next: Mode = this.mode() === 'registro' ? 'ingresar' : 'registro';
     this.setMode(next);
     (event.currentTarget as HTMLElement).parentElement?.querySelector<HTMLElement>(`#tab-${next}`)?.focus();
   }
@@ -98,15 +132,27 @@ export class SignInPage implements OnInit {
     if (!this.name.trim()) return this.error.set(t.nameRequired);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return this.error.set(t.emailInvalid);
     if (this.password.length < 10) return this.error.set(t.passwordTooShort);
-    await this.submit(() => this.auth.register(this.name.trim(), email, this.password));
+    await this.submit(() => this.auth.register(this.name.trim(), email, this.password), 'registro', email);
   }
 
-  private async submit(action: () => Promise<unknown>): Promise<void> {
+  protected async requestReset(): Promise<void> {
+    const email = this.email.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return this.error.set(this.texts().auth.emailInvalid);
+    await this.submit(() => firstValueFrom(this.api.forgotPassword(email)), 'recuperar', email);
+  }
+
+  /** Sin «sent», al terminar vuelve a la página pedida; con él, muestra el aviso de revisar el correo. */
+  private async submit(action: () => Promise<unknown>, sent: Sent = null, email = ''): Promise<void> {
     this.busy.set(true);
     this.error.set('');
     try {
       await action();
       this.password = '';
+      if (sent) {
+        this.sentTo.set(email);
+        this.sent.set(sent);
+        return;
+      }
       await this.router.navigateByUrl(this.returnUrl, { replaceUrl: true });
     } catch (error) {
       this.error.set(this.messageFor(error));
@@ -119,7 +165,6 @@ export class SignInPage implements OnInit {
     const t = this.texts().auth;
     const status = error instanceof HttpErrorResponse ? error.status : 0;
     if (status === 401) return t.invalidCredentials;
-    if (status === 409) return t.registrationFailed;
     if (status === 429) return t.tooManyAttempts;
     if (status === 400) return t.invalidData;
     return t.unavailable;

@@ -55,6 +55,9 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
   async transaction<T>(work: (query: <R extends QueryResultRow = QueryResultRow>(text: string, values?: unknown[]) => Promise<QueryResult<R>>) => Promise<T>): Promise<T> {
     if (!this.pool) throw new Error('Database is not configured.');
     const client = await this.pool.connect();
+    // Los RAISE NOTICE de las migraciones (p. ej. limpiezas de datos) quedan en los logs.
+    const onNotice = (notice: { message?: string }) => this.logger.log(`PostgreSQL: ${notice.message ?? ''}`);
+    client.on('notice', onNotice);
     try {
       await client.query('BEGIN');
       const result = await work((text, values = []) => client.query(text, values));
@@ -64,6 +67,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
       await client.query('ROLLBACK');
       throw error;
     } finally {
+      client.off('notice', onNotice);
       client.release();
     }
   }

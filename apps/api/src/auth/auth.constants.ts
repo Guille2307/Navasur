@@ -14,6 +14,7 @@ export interface AuthenticatedUser {
   name: string;
   phone: string;
   role: Role;
+  emailVerified: boolean;
 }
 
 declare module 'express-serve-static-core' {

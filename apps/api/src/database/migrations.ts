@@ -68,4 +68,51 @@ export const MIGRATIONS: Migration[] = [
       CREATE INDEX IF NOT EXISTS orders_user_idx ON orders(user_id, created_at DESC);
     `,
   },
+  {
+    id: '2026-12-17-003-email-verification-and-password-reset',
+    sql: `
+      -- NULL = email sin verificar. Las cuentas existentes quedan sin verificar a propósito.
+      ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified_at TIMESTAMPTZ;
+
+      -- Tokens de un solo uso enviados por correo. Solo se guarda el SHA-256 del token.
+      CREATE TABLE IF NOT EXISTS user_tokens (
+        token_hash TEXT PRIMARY KEY,
+        user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        purpose TEXT NOT NULL CHECK (purpose IN ('verify_email', 'reset_password')),
+        expires_at TIMESTAMPTZ NOT NULL,
+        used_at TIMESTAMPTZ,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+      CREATE INDEX IF NOT EXISTS user_tokens_user_idx ON user_tokens(user_id, purpose);
+      CREATE INDEX IF NOT EXISTS user_tokens_expires_idx ON user_tokens(expires_at);
+    `,
+  },
+  {
+    // Limpieza autorizada por el responsable (2026-12-17): borra el usuario de prueba que quedó
+    // en la base de development (prueba.dev.<algo>@example.com) con sus datos. Solo actúa si hay
+    // exactamente una coincidencia con rol user; si no, no toca nada y lo deja en el log.
+    // example.com es un dominio reservado: en production no hay cuentas así y no hace nada.
+    id: '2026-12-17-004-remove-development-test-user',
+    sql: `
+      DO $$
+      DECLARE
+        matches INTEGER;
+        target RECORD;
+      BEGIN
+        SELECT COUNT(*) INTO matches FROM users WHERE email ~* '^prueba\\.dev\\.[^@]+@example\\.com$';
+        IF matches <> 1 THEN
+          RAISE NOTICE 'Limpieza usuario de prueba: % coincidencias, no se borra nada.', matches;
+          RETURN;
+        END IF;
+        SELECT id, email, role INTO target FROM users WHERE email ~* '^prueba\\.dev\\.[^@]+@example\\.com$';
+        IF target.role <> 'user' THEN
+          RAISE NOTICE 'Limpieza usuario de prueba: % no tiene rol user, no se borra.', target.email;
+          RETURN;
+        END IF;
+        DELETE FROM orders WHERE user_id = target.id;
+        DELETE FROM users WHERE id = target.id;
+        RAISE NOTICE 'Limpieza usuario de prueba: borrado % con sus sesiones, direcciones, favoritos, enlaces y pedidos.', target.email;
+      END $$;
+    `,
+  },
 ];

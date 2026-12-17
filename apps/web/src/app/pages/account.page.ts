@@ -7,6 +7,7 @@ import { ApiClient } from '../api-client';
 import { AccountOrder, Address, AddressKind, addressPayload, emptyAddress, isAddressValid } from '../account/account.models';
 import { AddressFieldsComponent } from '../account/address-form.component';
 import { AuthStore } from '../account/auth.store';
+import { VerifyNoticeComponent } from '../account/verify-notice.component';
 import { mediaUrl } from '../media-url';
 import { EditorialEntry, editorialRoute, getEditorialEntry } from '../recipes.data';
 import { fillText, UiTexts } from '../ui-texts';
@@ -16,7 +17,7 @@ const SECTIONS: Section[] = ['pedidos', 'datos', 'direcciones', 'favoritos'];
 
 @Component({
   standalone: true,
-  imports: [FormsModule, RouterLink, AddressFieldsComponent],
+  imports: [FormsModule, RouterLink, AddressFieldsComponent, VerifyNoticeComponent],
   template: `
     @let t = texts().account;
     <section class="section shell account-page">
@@ -25,6 +26,7 @@ const SECTIONS: Section[] = ['pedidos', 'datos', 'direcciones', 'favoritos'];
           <h1>{{ greeting() }}</h1>
           <p>{{ t.intro }}</p>
         </header>
+        @if (!user.emailVerified) { <app-verify-notice [email]="user.email" /> }
         <div class="account-layout">
           <nav class="account-nav" [attr.aria-label]="t.navLabel">
             @for (item of sections; track item) {

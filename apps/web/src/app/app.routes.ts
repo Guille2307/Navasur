@@ -76,6 +76,16 @@ export const routes: Routes = [
     title: 'Ingresar | Navasur',
   },
   {
+    path: 'verificar-email',
+    loadComponent: () => import('./pages/verify-email.page').then((m) => m.VerifyEmailPage),
+    title: 'Confirmar correo | Navasur',
+  },
+  {
+    path: 'restablecer-contrasena',
+    loadComponent: () => import('./pages/reset-password.page').then((m) => m.ResetPasswordPage),
+    title: 'Nueva contraseña | Navasur',
+  },
+  {
     path: 'cuenta',
     canActivate: [requireSignedIn],
     loadComponent: () => import('./pages/account.page').then((m) => m.AccountPage),

@@ -14,7 +14,7 @@ function contextFor(request: Record<string, unknown>, roles?: string[]): Executi
   } as unknown as ExecutionContext;
 }
 
-const user = (role: AuthenticatedUser['role']): AuthenticatedUser => ({ id: '1', email: 'a@b.es', name: 'Ana', phone: '', role });
+const user = (role: AuthenticatedUser['role']): AuthenticatedUser => ({ id: '1', email: 'a@b.es', name: 'Ana', phone: '', role, emailVerified: true });
 
 describe('RolesGuard', () => {
   const guard = new RolesGuard(new Reflector());

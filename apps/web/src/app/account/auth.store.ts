@@ -33,10 +33,15 @@ export class AuthStore {
     return user;
   }
 
-  async register(name: string, email: string, password: string): Promise<AccountUser> {
-    const { user } = await firstValueFrom(this.api.register(name, email, password));
-    this.setUser(user);
-    return user;
+  /** El registro no abre sesión: la cuenta se confirma por correo y luego se ingresa. */
+  async register(name: string, email: string, password: string): Promise<void> {
+    await firstValueFrom(this.api.register(name, email, password));
+  }
+
+  /** Tras confirmar el correo, refresca el usuario si hay sesión abierta. */
+  markEmailVerified(): void {
+    const user = this.user();
+    if (user) this.user.set({ ...user, emailVerified: true });
   }
 
   async logout(): Promise<void> {

@@ -8,6 +8,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { CheckoutController } from './checkout.controller.js';
 import { CheckoutService } from './checkout.service.js';
 import { DatabaseModule } from './database/database.module.js';
+import { MailModule } from './mail/mail.module.js';
 import { ProductService } from './product.service.js';
 import { StripeWebhookController } from './stripe-webhook.controller.js';
 import { validateEnvironment } from './config/env.validation.js';
@@ -17,6 +18,7 @@ import { StorageModule } from './storage/storage.module.js';
   imports: [
     ConfigModule.forRoot({ isGlobal: true, cache: true, validate: validateEnvironment }),
     DatabaseModule,
+    MailModule,
     AuthModule,
     AccountModule,
     AdminModule,

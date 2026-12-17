@@ -51,7 +51,7 @@ La distribución de imágenes sigue un modelo híbrido: el panel y la API trabaj
 
 Ver ADR-0007. Angular llama a `/api` en su mismo origen y Netlify lo reenvía a Railway, de modo que la cookie de sesión es de primera parte. Las escrituras llevan `X-Navasur-Client: web`. La cesta vive en `localStorage` y no necesita cuenta; al tramitar el pedido se pide ingresar o registrarse y se vuelve a `/envio` con la cesta intacta. Los textos de acceso y cuenta están centralizados en `apps/web/src/app/ui-texts.ts` para que en el futuro puedan llegar desde la API.
 
-Tablas: `users`, `user_sessions`, `user_addresses` (varias por tipo, una predeterminada por tipo), `user_favorite_recipes` y, en `orders`, `user_id` más instantáneas `shipping_address` y `billing_address`.
+Tablas: `users` (con `email_verified_at`), `user_sessions`, `user_tokens` (enlaces de correo de un solo uso, solo el hash), `user_addresses` (varias por tipo, una predeterminada por tipo), `user_favorite_recipes` y, en `orders`, `user_id` más instantáneas `shipping_address` y `billing_address`.
 
 ## Flujo de compra
 
@@ -71,7 +71,11 @@ El retorno del navegador a la página de confirmación nunca sustituye al webhoo
 | `GET` | `/api/health` | Salud del proceso y conexión de base de datos |
 | `GET` | `/api/products` | Catálogo publicado disponible para la web |
 | `GET` | `/api/auth/me` | Usuario de la sesión actual o `null` |
-| `POST` | `/api/auth/register` | Crear cuenta (`user`) e iniciar sesión |
+| `POST` | `/api/auth/register` | Crear cuenta (`user`) sin verificar y enviar el enlace. Respuesta neutra `202`, sin sesión |
+| `POST` | `/api/auth/email/verify` | Confirmar el email con el token del enlace (`400` si no vale o caducó) |
+| `POST` | `/api/auth/email/resend` | Reenviar el enlace de confirmación (máx. 3/h). Requiere sesión |
+| `POST` | `/api/auth/password/forgot` | Pedir enlace de recuperación. Respuesta neutra `202` (máx. 3 correos/h por email) |
+| `POST` | `/api/auth/password/reset` | Fijar contraseña nueva con el token; cierra todas las sesiones |
 | `POST` | `/api/auth/login` | Ingresar con email y contraseña |
 | `POST` | `/api/auth/logout` | Cerrar sesión y revocarla en base de datos |
 | `GET`/`PATCH` | `/api/account/profile` | Datos personales (nombre y teléfono; el email es fijo). Requiere sesión |
@@ -81,7 +85,7 @@ El retorno del navegador a la página de confirmación nunca sustituye al webhoo
 | `PUT`/`DELETE` | `/api/account/favorites/recipes/:slug` | Añadir o quitar una receta favorita. Requiere sesión |
 | `GET` | `/api/account/orders` | Pedidos del usuario. Requiere sesión |
 | `GET` | `/api/admin/status` | Comprobación del área de administración. Solo `superuser` |
-| `POST` | `/api/checkout/session` | Crear o recuperar una sesión de checkout. Requiere sesión y dirección de envío |
+| `POST` | `/api/checkout/session` | Crear o recuperar una sesión de checkout. Requiere sesión, email verificado y dirección de envío |
 | `POST` | `/api/stripe/webhook` | Procesar eventos firmados de Stripe |
 | `POST` | `/api/storage/upload-url` | Crear una URL firmada de subida administrativa |
 | `POST` | `/api/storage/download-url` | Crear una URL firmada de lectura privada |

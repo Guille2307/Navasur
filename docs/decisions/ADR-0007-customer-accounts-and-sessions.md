@@ -26,7 +26,7 @@ Hasta ahora Angular (Netlify) llamaba directamente a la API en el dominio de Rai
 - La cookie funciona en todos los navegadores y no hace falta `credentials` en CORS.
 - Todo el tráfico de la web a la API pasa por Netlify; la IP real del visitante llega en `x-nf-client-connection-ip` y se usa para el rate limit.
 - El bloqueo de intentos por email vive en memoria: con más de una réplica de API habría que moverlo a PostgreSQL o Redis.
-- El registro devuelve 409 si el email ya existe. Evitar del todo la enumeración en el registro exige verificación por correo (pendiente; requiere proveedor de email).
+- ~~El registro devuelve 409 si el email ya existe.~~ Sustituido por ADR-0008: el registro responde siempre igual y la cuenta se confirma por correo.
 - Cambiar a otro proveedor de frontend obliga a replicar el proxy `/api`.
 
 ## Alternativas descartadas

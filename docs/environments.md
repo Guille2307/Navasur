@@ -30,6 +30,8 @@ Los IDs no son secretos. Los tokens, claves, URLs privadas de conexión y secret
 
 Railway `api-development` tiene, entre otras, `NODE_ENV=development`, `PORT=3001`, `DATABASE_SSL=true`, `REQUIRE_STRIPE_CONFIG=false`, `PUBLIC_WEB_URL=https://navasur-development.netlify.app` y CORS para Netlify de desarrollo y `http://localhost:4200`.
 
+Correo (ADR-0008): `RESEND_API_KEY` y `MAIL_FROM` (por ejemplo `Navasur <no-responder@dominio-verificado>`) activan el envío con Resend; `MAIL_PROVIDER` es opcional (`resend` o `log`). Sin ellas, en development los enlaces de verificación y recuperación aparecen en los logs de `api-development`; en production no se envía nada.
+
 Para crear el primer superusuario de un entorno se definen en Railway `SUPERUSER_EMAIL` y `SUPERUSER_PASSWORD` (mínimo 12 caracteres; `SUPERUSER_NAME` opcional). Solo se usan si ese email no existe todavía; después se pueden borrar. Nunca se escriben en el repositorio.
 
 El build de Netlify recibe `NAVASUR_API_BASE_URL=/api` y `NAVASUR_API_PROXY_TARGET` con el origen HTTPS de la API de su entorno; el script `prepare-netlify-output.mjs` genera la regla de proxy `/api/*` en `_redirects`.

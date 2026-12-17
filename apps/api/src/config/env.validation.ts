@@ -48,6 +48,9 @@ export function validateEnvironment(config: Environment): Environment {
   const storageAdminApiKey = String(config.STORAGE_ADMIN_API_KEY ?? '');
   const superuserEmail = String(config.SUPERUSER_EMAIL ?? '').trim();
   const superuserPassword = String(config.SUPERUSER_PASSWORD ?? '');
+  const resendApiKey = String(config.RESEND_API_KEY ?? '').trim();
+  const mailFrom = String(config.MAIL_FROM ?? '').trim();
+  const mailProvider = String(config.MAIL_PROVIDER ?? (resendApiKey ? 'resend' : 'log')).trim().toLowerCase();
   const r2Values = [r2Endpoint, r2Bucket, r2AccessKeyId, r2SecretAccessKey];
   const configuredR2Values = r2Values.filter(Boolean).length;
 
@@ -67,6 +70,11 @@ export function validateEnvironment(config: Environment): Environment {
   if (Boolean(superuserEmail) !== Boolean(superuserPassword)) throw new Error('SUPERUSER_EMAIL and SUPERUSER_PASSWORD must be configured together.');
   if (superuserEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(superuserEmail)) throw new Error('SUPERUSER_EMAIL must be a valid email.');
   if (superuserPassword && superuserPassword.length < 12) throw new Error('SUPERUSER_PASSWORD must contain at least 12 characters.');
+
+  if (!['log', 'resend'].includes(mailProvider)) throw new Error('MAIL_PROVIDER must be "log" or "resend".');
+  if (mailProvider === 'resend' && (!resendApiKey || !mailFrom)) throw new Error('RESEND_API_KEY and MAIL_FROM are required when MAIL_PROVIDER=resend.');
+  if (resendApiKey && !/^re_[A-Za-z0-9_]+$/.test(resendApiKey)) throw new Error('RESEND_API_KEY does not look like a Resend API key.');
+  if (mailFrom && !/^([^<>@]+<[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+>|[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+)$/.test(mailFrom)) throw new Error('MAIL_FROM must be an email or "Name <email>".');
 
   if (publicWebUrl) {
     try {
@@ -99,5 +107,8 @@ export function validateEnvironment(config: Environment): Environment {
     STORAGE_ADMIN_API_KEY: storageAdminApiKey,
     SUPERUSER_EMAIL: superuserEmail,
     SUPERUSER_PASSWORD: superuserPassword,
+    MAIL_PROVIDER: mailProvider,
+    RESEND_API_KEY: resendApiKey,
+    MAIL_FROM: mailFrom,
   };
 }

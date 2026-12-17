@@ -11,5 +11,6 @@ Los ADR registran decisiones que sería costoso o peligroso reinterpretar desde 
 - [`ADR-0005-admin-content-management.md`](ADR-0005-admin-content-management.md): dirección del futuro panel editorial.
 - [`ADR-0006-r2-public-private-media.md`](ADR-0006-r2-public-private-media.md): separación de media privado y publicado en R2.
 - [`ADR-0007-customer-accounts-and-sessions.md`](ADR-0007-customer-accounts-and-sessions.md): cuentas de cliente, roles, sesión en cookie y proxy `/api` en Netlify.
+- [`ADR-0008-email-verification-and-password-reset.md`](ADR-0008-email-verification-and-password-reset.md): verificación de email, recuperación de contraseña y envío de correo con Resend.
 
 Para una nueva decisión, copia la estructura de uno existente, usa el siguiente número y enlázalo desde el registro de cambio.

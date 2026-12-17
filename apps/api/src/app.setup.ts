@@ -28,6 +28,8 @@ export function configureApp(app: INestApplication): void {
   });
   app.use('/api/checkout/session', limiter(60_000, 20));
   app.use(['/api/auth/login', '/api/auth/register'], limiter(15 * 60_000, 30));
+  // Enlaces de correo: frena la prueba de tokens y el envío masivo desde una misma IP.
+  app.use(['/api/auth/email', '/api/auth/password'], limiter(15 * 60_000, 30));
   app.useGlobalPipes(new ValidationPipe({
     whitelist: true,
     forbidNonWhitelisted: true,

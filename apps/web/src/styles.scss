@@ -2635,3 +2635,49 @@ input[readonly] {
     margin-top: 0;
   }
 }
+
+/* Verificación de correo y recuperación de contraseña */
+.verify-notice {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  background: var(--ivory);
+}
+
+.verify-notice h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.verify-notice p {
+  margin: 0;
+}
+
+.auth-sent {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.auth-sent p {
+  margin: 0;
+}
+
+.auth-forgot {
+  justify-self: start;
+  padding: 0;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.auth-back {
+  margin-top: 1rem;
+}

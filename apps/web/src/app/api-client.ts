@@ -32,8 +32,25 @@ export class ApiClient {
     return this.http.post<{ user: AccountUser }>(`${this.baseUrl()}/auth/login`, { email, password }, { headers: this.writeHeaders });
   }
 
-  register(name: string, email: string, password: string): Observable<{ user: AccountUser }> {
-    return this.http.post<{ user: AccountUser }>(`${this.baseUrl()}/auth/register`, { name, email, password }, { headers: this.writeHeaders });
+  /** Respuesta neutra: no abre sesión ni dice si el email ya existía. */
+  register(name: string, email: string, password: string): Observable<{ status: 'check-email' }> {
+    return this.http.post<{ status: 'check-email' }>(`${this.baseUrl()}/auth/register`, { name, email, password }, { headers: this.writeHeaders });
+  }
+
+  verifyEmail(token: string): Observable<{ verified: true }> {
+    return this.http.post<{ verified: true }>(`${this.baseUrl()}/auth/email/verify`, { token }, { headers: this.writeHeaders });
+  }
+
+  resendVerification(): Observable<{ status: 'check-email' }> {
+    return this.http.post<{ status: 'check-email' }>(`${this.baseUrl()}/auth/email/resend`, {}, { headers: this.writeHeaders });
+  }
+
+  forgotPassword(email: string): Observable<{ status: 'check-email' }> {
+    return this.http.post<{ status: 'check-email' }>(`${this.baseUrl()}/auth/password/forgot`, { email }, { headers: this.writeHeaders });
+  }
+
+  resetPassword(token: string, password: string): Observable<{ reset: true }> {
+    return this.http.post<{ reset: true }>(`${this.baseUrl()}/auth/password/reset`, { token, password }, { headers: this.writeHeaders });
   }
 
   logout(): Observable<void> {

@@ -23,3 +23,18 @@ export class RegisterDto {
   @IsString() @Length(10, 128, { message: 'La contraseña debe tener entre 10 y 128 caracteres.' })
   password!: string;
 }
+
+export class EmailDto {
+  @Transform(normalizeEmail) @IsEmail({}, { message: 'Introduce un email válido.' }) @Length(3, 254)
+  email!: string;
+}
+
+export class TokenDto {
+  @IsString() @Matches(/^[A-Za-z0-9_-]{43}$/, { message: 'El enlace no es válido o ha caducado. Pide uno nuevo.' })
+  token!: string;
+}
+
+export class ResetPasswordDto extends TokenDto {
+  @IsString() @Length(10, 128, { message: 'La contraseña debe tener entre 10 y 128 caracteres.' })
+  password!: string;
+}

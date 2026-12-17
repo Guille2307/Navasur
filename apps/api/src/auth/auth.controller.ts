@@ -2,8 +2,9 @@ import { Body, Controller, Get, HttpCode, Post, Req, Res, UseGuards } from '@nes
 import { ConfigService } from '@nestjs/config';
 import type { Request, Response } from 'express';
 import { AuthService, hashSessionToken } from './auth.service.js';
-import { ClientHeaderGuard } from './guards.js';
-import { LoginDto, RegisterDto } from './dto/auth.dto.js';
+import type { AuthenticatedUser } from './auth.constants.js';
+import { ClientHeaderGuard, CurrentUser, SessionGuard } from './guards.js';
+import { EmailDto, LoginDto, RegisterDto, ResetPasswordDto, TokenDto } from './dto/auth.dto.js';
 import { clearSessionCookie, readSessionToken, setSessionCookie } from './session-cookie.js';
 
 @Controller('auth')
@@ -11,12 +12,45 @@ import { clearSessionCookie, readSessionToken, setSessionCookie } from './sessio
 export class AuthController {
   constructor(private readonly auth: AuthService, private readonly config: ConfigService) {}
 
+  /** Siempre 202 con la misma respuesta: no revela si el email ya tenía cuenta. */
   @Post('register')
-  async register(@Body() body: RegisterDto, @Res({ passthrough: true }) response: Response) {
-    const { user, token } = await this.auth.register(body);
-    setSessionCookie(response, this.config, token);
+  @HttpCode(202)
+  async register(@Body() body: RegisterDto) {
+    await this.auth.register(body);
+    return { status: 'check-email' };
+  }
+
+  @Post('email/verify')
+  @HttpCode(200)
+  async verifyEmail(@Body() body: TokenDto) {
+    await this.auth.verifyEmail(body.token);
+    return { verified: true };
+  }
+
+  @Post('email/resend')
+  @HttpCode(202)
+  @UseGuards(SessionGuard)
+  async resendVerification(@CurrentUser() user: AuthenticatedUser) {
+    await this.auth.resendVerification(user);
+    return { status: 'check-email' };
+  }
+
+  /** Siempre 202 con la misma respuesta exista o no la cuenta. */
+  @Post('password/forgot')
+  @HttpCode(202)
+  async forgotPassword(@Body() body: EmailDto) {
+    await this.auth.requestPasswordReset(body.email);
+    return { status: 'check-email' };
+  }
+
+  /** Cambia la contraseña y cierra todas las sesiones, también la de este navegador. */
+  @Post('password/reset')
+  @HttpCode(200)
+  async resetPassword(@Body() body: ResetPasswordDto, @Res({ passthrough: true }) response: Response) {
+    await this.auth.resetPassword(body.token, body.password);
+    clearSessionCookie(response, this.config);
     response.setHeader('Cache-Control', 'no-store');
-    return { user };
+    return { reset: true };
   }
 
   @Post('login')

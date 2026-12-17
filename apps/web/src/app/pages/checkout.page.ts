@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -6,18 +6,22 @@ import { ApiClient } from '../api-client';
 import { Address, addressPayload, emptyAddress, isAddressValid } from '../account/account.models';
 import { AddressFieldsComponent } from '../account/address-form.component';
 import { AuthStore } from '../account/auth.store';
+import { VerifyNoticeComponent } from '../account/verify-notice.component';
 import { CartStore } from '../cart.store';
 import { UiTexts } from '../ui-texts';
 
 @Component({
   standalone: true,
-  imports: [FormsModule, RouterLink, AddressFieldsComponent],
+  imports: [FormsModule, RouterLink, AddressFieldsComponent, VerifyNoticeComponent],
   template: `
     @let t = texts();
     @if (step === 'envio') {
       <section class="section narrow checkout-page">
         <p class="steps"><a routerLink="/cesta">Cesta</a> · <strong>Datos y envío</strong> · Pago y resumen</p>
         <h1>¿Dónde te enviamos tu capricho?</h1>
+        @if (unverifiedEmail(); as email) {
+          <app-verify-notice [email]="email" />
+        } @else {
         <p>{{ t.checkout.intro }}</p>
         <form class="panel checkout-form" novalidate (ngSubmit)="continueToPayment()">
           <h3>{{ t.checkout.contact }}</h3>
@@ -32,11 +36,15 @@ import { UiTexts } from '../ui-texts';
           <button class="button" type="submit" [disabled]="cart.count() === 0 || saving()">{{ saving() ? t.checkout.saving : t.checkout.continue }}</button>
           @if (status()) { <p class="form-status" role="status">{{ status() }}</p> }
         </form>
+        }
       </section>
     } @else if (step === 'pago') {
       <section class="section narrow checkout-page">
         <p class="steps"><a routerLink="/cesta">Cesta</a> · <a routerLink="/envio">Datos y envío</a> · <strong>Pago y resumen</strong></p>
         <h1>Un último paso.</h1>
+        @if (unverifiedEmail(); as email) {
+          <app-verify-notice [email]="email" />
+        } @else {
         <p class="note">El pago se realizará mediante Stripe. No introduzcas datos bancarios en esta aplicación.</p>
         <div class="panel summary-panel">
           <h3>Resumen de tu pedido</h3>
@@ -50,6 +58,7 @@ import { UiTexts } from '../ui-texts';
           <button class="button" type="submit" [disabled]="cart.count() === 0 || !termsAccepted || loading()">{{ loading() ? 'Preparando pago…' : 'Continuar a Stripe' }}</button>
           @if (status()) { <p class="form-status" role="status">{{ status() }}</p> }
         </form>
+        }
       </section>
     } @else {
       <section class="section narrow center checkout-page confirmation-page">
@@ -80,6 +89,11 @@ export class CheckoutPage implements OnInit {
   protected readonly loading = signal(false);
   protected readonly saving = signal(false);
   protected readonly status = signal('');
+  /** Sin correo confirmado no se puede tramitar el pedido (la API también lo impide). */
+  protected readonly unverifiedEmail = computed(() => {
+    const user = this.auth.user();
+    return user && !user.emailVerified ? user.email : null;
+  });
 
   async ngOnInit(): Promise<void> {
     if (this.step !== 'envio') return;
@@ -119,7 +133,11 @@ export class CheckoutPage implements OnInit {
     this.status.set('');
     this.api.createCheckoutSession(this.cart.items()).subscribe({
       next: ({ url }) => window.location.assign(url),
-      error: () => { this.loading.set(false); this.status.set('No se pudo preparar el pago. Inténtalo de nuevo en unos segundos.'); },
+      error: (error: { status?: number }) => {
+        this.loading.set(false);
+        if (error?.status === 403) this.auth.setUser(this.auth.user() && { ...this.auth.user()!, emailVerified: false });
+        else this.status.set('No se pudo preparar el pago. Inténtalo de nuevo en unos segundos.');
+      },
     });
   }
 }

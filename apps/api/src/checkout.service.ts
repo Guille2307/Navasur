@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { randomUUID } from 'node:crypto';
 import Stripe from 'stripe';
@@ -7,6 +7,8 @@ import { DatabaseService } from './database.service.js';
 import { ProductService } from './product.service.js';
 import { AccountService } from './account/account.service.js';
 import { AuthenticatedUser } from './auth/auth.constants.js';
+
+export const EMAIL_NOT_VERIFIED = 'Confirma tu correo electrónico antes de tramitar un pedido.';
 
 @Injectable()
 export class CheckoutService {
@@ -17,6 +19,7 @@ export class CheckoutService {
 
   async createSession(dto: CreateCheckoutSessionDto, user: AuthenticatedUser, idempotencyKey?: string) {
     if (!this.database.isConfigured) throw new ServiceUnavailableException('El checkout no está disponible todavía.');
+    if (!user.emailVerified) throw new ForbiddenException(EMAIL_NOT_VERIFIED);
     const shippingAddress = await this.account.getDefaultAddress(user.id, 'shipping');
     if (!shippingAddress) throw new BadRequestException('Añade una dirección de envío antes de pagar.');
     const billingAddress = (await this.account.getDefaultAddress(user.id, 'billing')) ?? shippingAddress;

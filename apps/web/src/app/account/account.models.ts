@@ -1,7 +1,7 @@
 export type Role = 'user' | 'superuser';
 export type AddressKind = 'billing' | 'shipping';
 
-export interface AccountUser { id: string; email: string; name: string; phone: string; role: Role; }
+export interface AccountUser { id: string; email: string; name: string; phone: string; role: Role; emailVerified: boolean; }
 
 export interface Address {
   id?: string; kind?: AddressKind; isDefault?: boolean;
