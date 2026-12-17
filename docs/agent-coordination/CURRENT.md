@@ -1,9 +1,9 @@
 # Estado actual de Navasur
 
 - Última actualización: 2026-12-17
-- Último commit publicado: `be9c179` (`develop`, alineada con `origin/develop`)
+- Último commit publicado: `89b88aa` (`develop`, alineada con `origin/develop`)
 - Entorno de trabajo: `development`
-- Estado de coordinación: `HANDOFF_READY`; vídeo corporativo validado en rama aislada `codex/origin-video`
+- Estado de coordinación: `HANDOFF_READY`; vídeo corporativo integrado y verificado en Netlify development
 - Producción: no tocar; cualquier promoción requiere decisión explícita.
 
 ## Resumen
@@ -14,7 +14,7 @@ Navasur es una plataforma con frontend Angular y API NestJS en el mismo reposito
 
 | Área | Estado | Evidencia o siguiente referencia |
 | --- | --- | --- |
-| Frontend Angular | Implementado/en curso | `apps/web`; Angular 22; vídeo corporativo de origen integrado y validado técnicamente en `codex/origin-video`, pendiente de revisión visual e integración/despliegue. |
+| Frontend Angular | Implementado/en curso | `apps/web`; Angular 22; vídeo corporativo de origen integrado, publicado y validado en Netlify development. |
 | API NestJS | Implementado/preparado | `apps/api`; revisar sus instrucciones cercanas antes de tocarla. |
 | Netlify development | Preparado/operativo | `docs/environments.md` y `docs/deployment.md`. |
 | Railway development | Preparado/operativo | `docs/environments.md` y `docs/deployment.md`. |
@@ -26,7 +26,7 @@ Navasur es una plataforma con frontend Angular y API NestJS en el mismo reposito
 
 ## Trabajo local pendiente de integrar
 
-La rama `codex/origin-video` sustituye el placeholder de `Nuestro origen` por el vídeo corporativo `navasur-v1.mp4` servido desde R2 development. Los cambios están documentados en `docs/changes/2026-12-17-origin-corporate-video.md` y todavía no se han publicado en Netlify.
+No queda trabajo local pendiente de integrar para esta tarea. La rama `codex/origin-video` sustituyó el placeholder de `Nuestro origen` por el vídeo corporativo `navasur-v1.mp4` servido desde R2 development; el cambio quedó integrado en `develop` y publicado en Netlify development.
 
 La rama `develop` contiene los cambios previamente publicados de catálogo, footer, favicon, botón global y documentación. No ejecutar `git reset`, `git checkout --` ni borrar trabajo paralelo para “limpiarlo”.
 
@@ -36,6 +36,7 @@ La rama `develop` contiene los cambios previamente publicados de catálogo, foot
 - `npm run test:web`: OK; 4 tests pasaron en la última ejecución.
 - `git diff --check`: OK.
 - R2 public development: `HEAD` HTTP 200, `video/mp4`, 160910224 bytes y rangos HTTP habilitados.
+- Netlify development `/origen`: un `<video>` visible con `readyState=4`, duración `86,883 s`, `controls=true`, `autoplay=false` y `currentSrc` en R2.
 - `http://localhost:4200/`, `/privacidad` y `/terminos`: HTTP 200 en la última comprobación.
 - CI/CD #12: Verify Angular, Verify NestJS API y Deploy development OK; production omitido.
 - URLs development: web, `/api/health` y `/api/products` respondieron HTTP 200 tras el despliegue.
@@ -43,7 +44,5 @@ La rama `develop` contiene los cambios previamente publicados de catálogo, foot
 
 ## Siguiente paso seguro
 
-1. Revisiones técnicas de la rama completadas: build, tests, diff y respuesta pública de R2.
-2. Revisar `/origen` en Netlify development y confirmar controles nativos sin autoplay.
-3. Integrar la rama en `develop` y desplegar solo cuando el usuario lo solicite.
-4. No promover a `main` ni tocar producción en esta fase.
+1. Revisiones técnicas y verificación pública completadas: build, tests, diff, respuesta pública de R2 y reproducción en Netlify development.
+2. No promover a `main` ni tocar producción en esta fase.

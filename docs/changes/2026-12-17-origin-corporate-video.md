@@ -3,7 +3,7 @@
 - Fecha: 2026-12-17
 - Autor/agente: Codex
 - Rama: `codex/origin-video`
-- Estado: Validado
+- Estado: Desplegado en development
 - PR/issue: `N/A`
 - Tipo: `feat` / `content`
 
@@ -66,9 +66,9 @@ Sustituir el placeholder de vídeo de la sección “Del olivo a tu mesa” por 
 ## Despliegue
 
 - Entorno previsto: `development`.
-- Commit/deploy: pendiente de revisión del usuario y de integración de la rama; todavía no se ha desplegado.
+- Commit/deploy: `89b88aa` integrado y publicado en `develop`; Netlify development sirve la versión con el vídeo desde R2.
 - Producción: no tocar.
-- Verificación posterior: abrir `/origen` en Netlify development, comprobar que el vídeo no comienza solo y que los controles permiten reproducir, pausar y ajustar volumen.
+- Verificación posterior: OK en `/origen` de Netlify development; el vídeo carga desde R2, dura 86,883 s, tiene controles nativos, no tiene error y no tiene autoplay.
 
 ## Riesgos y siguientes pasos
 
