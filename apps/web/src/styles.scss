@@ -1486,6 +1486,20 @@ select {
   font-weight: 600;
 }
 
+.empty-cart-dialog {
+  width: min(100%, 480px);
+  text-align: center;
+}
+
+.empty-cart-dialog h2 {
+  margin: 1.5rem 0 0.75rem;
+}
+
+.empty-cart-dialog p {
+  margin: 0 0 1.75rem;
+  color: var(--muted);
+}
+
 .contact-grid {
   grid-template-columns: 1fr 1fr;
 }

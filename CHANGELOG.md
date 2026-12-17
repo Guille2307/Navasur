@@ -15,6 +15,7 @@ Este archivo resume cambios relevantes para producto, infraestructura y operaci�
 - La nota bajo las tarjetas del catálogo queda solo como "Venta por cajas completas.", sin la frase de precios orientativos.
 - La foto de la sección "Ideal para" de las fichas de producto se ve completa, sin recortes, en escritorio y móvil.
 - Las tarjetas de "La vida está para mojar pan." del inicio son clicables y llevan a Recetas con su categoría ya filtrada.
+- Al pulsar la cesta sin productos aparece un modal "Aún no tienes ningún producto seleccionado" con el botón "Seguir comprando", que lleva a Nuestros aceites.
 
 ## [0.1.0] - 2026-12-16
 

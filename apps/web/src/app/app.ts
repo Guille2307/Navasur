@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, computed, DestroyRef, HostListener, inject, signal } from '@angular/core';
+import { afterNextRender, Component, computed, DestroyRef, ElementRef, HostListener, inject, Injector, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
@@ -20,6 +20,11 @@ export class App {
   private readonly document = inject(DOCUMENT);
   protected readonly menuOpen = signal(false);
   protected readonly showScrollTop = signal(false);
+  protected readonly emptyCartOpen = signal(false);
+  private readonly injector = inject(Injector);
+  private readonly cartLink = viewChild<ElementRef<HTMLAnchorElement>>('cartLink');
+  private readonly emptyCartPanel = viewChild<ElementRef<HTMLElement>>('emptyCartPanel');
+  private readonly emptyCartContinue = viewChild<ElementRef<HTMLButtonElement>>('emptyCartContinue');
   private readonly currentUrl = signal(this.router.url);
   protected readonly isCheckoutRoute = computed(() => /\/(envio|pago|confirmacion)(?:$|\?)/.test(this.currentUrl()));
   private readonly scrollThreshold = 520;
@@ -35,6 +40,7 @@ export class App {
       .subscribe((url) => {
         this.currentUrl.set(url);
         this.menuOpen.set(false);
+        this.emptyCartOpen.set(false);
       });
   }
 
@@ -44,6 +50,48 @@ export class App {
 
   protected closeMenu(): void {
     this.menuOpen.set(false);
+  }
+
+  protected openCart(event: MouseEvent): void {
+    if (this.cart.count() > 0) return;
+    event.preventDefault();
+    this.menuOpen.set(false);
+    this.emptyCartOpen.set(true);
+    afterNextRender(() => this.emptyCartContinue()?.nativeElement.focus(), { injector: this.injector });
+  }
+
+  protected closeEmptyCart(restoreFocus = true): void {
+    if (!this.emptyCartOpen()) return;
+    this.emptyCartOpen.set(false);
+    if (restoreFocus) this.cartLink()?.nativeElement.focus();
+  }
+
+  protected continueShopping(): void {
+    this.closeEmptyCart(false);
+    void this.router.navigateByUrl('/catalogo');
+  }
+
+  @HostListener('document:keydown.escape')
+  protected handleEscape(): void {
+    this.closeEmptyCart();
+  }
+
+  protected handleEmptyCartKeydown(event: KeyboardEvent): void {
+    if (event.key !== 'Tab') return;
+    const panel = this.emptyCartPanel()?.nativeElement;
+    if (!panel) return;
+    const focusable = Array.from(panel.querySelectorAll<HTMLElement>('button, a[href]'));
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const active = this.document.activeElement;
+    if (event.shiftKey && active === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   @HostListener('window:scroll')

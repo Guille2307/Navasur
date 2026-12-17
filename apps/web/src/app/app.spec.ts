@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
+import { CartStore } from './cart.store';
 import { App } from './app';
 
 describe('App', () => {
@@ -69,5 +70,50 @@ describe('App', () => {
     fixture.detectChanges();
     expect(compiled.querySelector('.scroll-top svg')).not.toBeNull();
     Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 });
+  });
+  it('should open the empty-cart dialog instead of the basket when the cart is empty', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const router = TestBed.inject(Router);
+    const navigateSpy = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
+
+    (compiled.querySelector('.cart-link') as HTMLAnchorElement).click();
+    fixture.detectChanges();
+    const dialog = compiled.querySelector('.empty-cart-dialog');
+    expect(dialog?.getAttribute('role')).toBe('dialog');
+    expect(dialog?.getAttribute('aria-modal')).toBe('true');
+    expect(dialog?.textContent).toContain('Aún no tienes ningún producto seleccionado.');
+    const continueButton = dialog?.querySelector('.button') as HTMLButtonElement;
+    expect(continueButton.textContent?.trim()).toBe('Seguir comprando');
+    expect(continueButton.querySelector('svg')).toBeNull();
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    fixture.detectChanges();
+    expect(compiled.querySelector('.empty-cart-dialog')).toBeNull();
+
+    (compiled.querySelector('.cart-link') as HTMLAnchorElement).click();
+    fixture.detectChanges();
+    (compiled.querySelector('.empty-cart-dialog .button') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('.empty-cart-dialog')).toBeNull();
+    expect(navigateSpy).toHaveBeenCalledWith('/catalogo');
+    navigateSpy.mockRestore();
+  });
+
+  it('should not open the empty-cart dialog when the cart has products', async () => {
+    const fixture = TestBed.createComponent(App);
+    TestBed.inject(CartStore).add('acero-picual', 'caja-6', 1);
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const router = TestBed.inject(Router);
+    const navigateSpy = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
+
+    (compiled.querySelector('.cart-link') as HTMLAnchorElement).click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('.empty-cart-dialog')).toBeNull();
+    navigateSpy.mockRestore();
   });
 });
