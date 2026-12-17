@@ -1,39 +1,36 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../api-client';
+import { Address, addressPayload, emptyAddress, isAddressValid } from '../account/account.models';
+import { AddressFieldsComponent } from '../account/address-form.component';
+import { AuthStore } from '../account/auth.store';
 import { CartStore } from '../cart.store';
+import { UiTexts } from '../ui-texts';
 
 @Component({
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, AddressFieldsComponent],
   template: `
+    @let t = texts();
     @if (step === 'envio') {
       <section class="section narrow checkout-page">
         <p class="steps"><a routerLink="/cesta">Cesta</a> · <strong>Datos y envío</strong> · Pago y resumen</p>
         <h1>¿Dónde te enviamos tu capricho?</h1>
-        <p>Compra como invitado. La dirección se enviará a la API segura para preparar el checkout.</p>
-        <form class="panel checkout-form" (ngSubmit)="continueToPayment()">
-          <h3>Datos de contacto</h3>
-          <label>Nombre y apellidos<input type="text" name="name" autocomplete="name" [(ngModel)]="shipping.name" required /></label>
-          <label>Correo electrónico<input type="email" name="email" autocomplete="email" [(ngModel)]="shipping.email" required /></label>
-          <label>Teléfono<input type="tel" name="phone" autocomplete="tel" [(ngModel)]="shipping.phone" required /></label>
-          <h3>Dirección de envío</h3>
-          <label>Dirección<input type="text" name="address" autocomplete="street-address" [(ngModel)]="shipping.address" required /></label>
-          <label>Código postal<input type="text" name="postalCode" autocomplete="postal-code" [(ngModel)]="shipping.postalCode" required /></label>
-          <label>Localidad<input type="text" name="city" autocomplete="address-level2" [(ngModel)]="shipping.city" required /></label>
-          <label>Provincia<input type="text" name="province" autocomplete="address-level1" [(ngModel)]="shipping.province" required /></label>
-          <label>País<select name="country" [(ngModel)]="shipping.country" required><option>España (Península, pendiente de validación)</option></select></label>
-          <label class="checkbox"><input type="checkbox" name="differentBilling" [(ngModel)]="shipping.differentBilling" /> Dirección de facturación diferente</label>
-          @if (shipping.differentBilling) {
-            <label>Nombre fiscal<input type="text" name="billingName" [(ngModel)]="shipping.billingName" required /></label>
-            <label>Dirección fiscal<input type="text" name="billingAddress" [(ngModel)]="shipping.billingAddress" required /></label>
-            <label>Código postal fiscal<input type="text" name="billingPostalCode" [(ngModel)]="shipping.billingPostalCode" required /></label>
-            <label>Localidad fiscal<input type="text" name="billingCity" [(ngModel)]="shipping.billingCity" required /></label>
+        <p>{{ t.checkout.intro }}</p>
+        <form class="panel checkout-form" novalidate (ngSubmit)="continueToPayment()">
+          <h3>{{ t.checkout.contact }}</h3>
+          <label>{{ t.account.email }}<input type="email" name="email" [value]="auth.user()?.email ?? ''" readonly aria-readonly="true" /></label>
+          <h3>{{ t.checkout.shipping }}</h3>
+          <app-address-fields kind="shipping" [texts]="t" [(address)]="shipping" (changed)="status.set('')" />
+          <label class="checkbox"><input type="checkbox" name="differentBilling" [(ngModel)]="differentBilling" /> {{ t.checkout.differentBilling }}</label>
+          @if (differentBilling) {
+            <h3>{{ t.account.billing }}</h3>
+            <app-address-fields kind="billing" [texts]="t" [(address)]="billing" (changed)="status.set('')" />
           }
-          <label>Información adicional<textarea name="extra" rows="3" [(ngModel)]="shipping.extra"></textarea></label>
-          <button class="button" type="submit" [disabled]="cart.count() === 0">Continuar al pago</button>
-          @if (status) { <p class="form-status" role="status">{{ status }}</p> }
+          <button class="button" type="submit" [disabled]="cart.count() === 0 || saving()">{{ saving() ? t.checkout.saving : t.checkout.continue }}</button>
+          @if (status()) { <p class="form-status" role="status">{{ status() }}</p> }
         </form>
       </section>
     } @else if (step === 'pago') {
@@ -50,8 +47,8 @@ import { CartStore } from '../cart.store';
           <h3>Forma de pago</h3>
           <label class="checkbox"><input type="radio" name="method" value="stripe" [(ngModel)]="paymentMethod" required /> Pago seguro con Stripe</label>
           <label class="checkbox"><input type="checkbox" name="terms" [(ngModel)]="termsAccepted" required /> Acepto las condiciones de compra y la política de privacidad.</label>
-          <button class="button" type="submit" [disabled]="cart.count() === 0 || !termsAccepted || loading">{{ loading ? 'Preparando pago…' : 'Continuar a Stripe' }}</button>
-          @if (status) { <p class="form-status" role="status">{{ status }}</p> }
+          <button class="button" type="submit" [disabled]="cart.count() === 0 || !termsAccepted || loading()">{{ loading() ? 'Preparando pago…' : 'Continuar a Stripe' }}</button>
+          @if (status()) { <p class="form-status" role="status">{{ status() }}</p> }
         </form>
       </section>
     } @else {
@@ -67,35 +64,62 @@ import { CartStore } from '../cart.store';
     }
   `,
 })
-export class CheckoutPage {
+export class CheckoutPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly api = inject(ApiClient);
+  protected readonly auth = inject(AuthStore);
   protected readonly cart = inject(CartStore);
+  protected readonly texts = inject(UiTexts).account;
   protected readonly step = this.route.snapshot.url[0]?.path ?? 'envio';
-  protected readonly shipping = {
-    name: '', email: '', phone: '', address: '', postalCode: '', city: '', province: '', country: 'España (Península, pendiente de validación)',
-    differentBilling: false, billingName: '', billingAddress: '', billingPostalCode: '', billingCity: '', extra: '',
-  };
+  protected readonly shipping = signal<Address>(emptyAddress());
+  protected readonly billing = signal<Address>(emptyAddress());
+  protected differentBilling = false;
   protected paymentMethod = 'stripe';
   protected termsAccepted = false;
-  protected loading = false;
-  protected status = '';
+  protected readonly loading = signal(false);
+  protected readonly saving = signal(false);
+  protected readonly status = signal('');
 
-  protected continueToPayment(): void {
-    if (this.cart.count() === 0) {
-      this.status = 'Añade al menos una caja antes de continuar.';
-      return;
+  async ngOnInit(): Promise<void> {
+    if (this.step !== 'envio') return;
+    const user = await this.auth.ensureLoaded();
+    if (!user) return;
+    try {
+      const { addresses } = await firstValueFrom(this.api.addresses());
+      const savedShipping = addresses.find((a) => a.kind === 'shipping' && a.isDefault);
+      const savedBilling = addresses.find((a) => a.kind === 'billing' && a.isDefault);
+      this.shipping.set({ ...emptyAddress(), fullName: user.name, phone: user.phone, ...savedShipping });
+      this.billing.set({ ...emptyAddress(), ...savedBilling });
+      this.differentBilling = Boolean(savedBilling && savedShipping && (savedBilling.line1 !== savedShipping.line1 || savedBilling.fullName !== savedShipping.fullName || savedBilling.taxId));
+    } catch {
+      this.shipping.set({ ...emptyAddress(), fullName: user.name, phone: user.phone });
     }
-    this.router.navigate(['/pago']);
+    this.status.set('');
+  }
+
+  protected async continueToPayment(): Promise<void> {
+    if (this.cart.count() === 0) return this.status.set('Añade al menos una caja antes de continuar.');
+    if (!isAddressValid(this.shipping()) || (this.differentBilling && !isAddressValid(this.billing()))) return this.status.set(this.texts().address.invalid);
+    this.saving.set(true);
+    try {
+      // Las direcciones quedan guardadas en la cuenta; la API las usa al crear el pedido.
+      await firstValueFrom(this.api.saveAddress('shipping', addressPayload(this.shipping())));
+      await firstValueFrom(this.api.saveAddress('billing', addressPayload(this.differentBilling ? this.billing() : { ...this.shipping(), taxId: this.billing().taxId })));
+      await this.router.navigate(['/pago']);
+    } catch {
+      this.status.set(this.texts().account.saveFailed);
+    } finally {
+      this.saving.set(false);
+    }
   }
 
   protected startPayment(): void {
-    this.loading = true;
-    this.status = '';
-    this.api.createCheckoutSession(this.cart.items(), this.shipping.email || undefined).subscribe({
+    this.loading.set(true);
+    this.status.set('');
+    this.api.createCheckoutSession(this.cart.items()).subscribe({
       next: ({ url }) => window.location.assign(url),
-      error: () => { this.loading = false; this.status = 'No se pudo preparar el pago. Inténtalo de nuevo en unos segundos.'; },
+      error: () => { this.loading.set(false); this.status.set('No se pudo preparar el pago. Inténtalo de nuevo en unos segundos.'); },
     });
   }
 }

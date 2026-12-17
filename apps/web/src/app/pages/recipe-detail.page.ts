@@ -1,7 +1,10 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { map } from 'rxjs';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { firstValueFrom, map } from 'rxjs';
+import { ApiClient } from '../api-client';
+import { AuthStore } from '../account/auth.store';
+import { UiTexts } from '../ui-texts';
 import { mediaUrl } from '../media-url';
 import { CATEGORY_LABELS, EDITORIAL_ENTRIES, RECOMMENDED_PRODUCTS, editorialRoute, getEditorialEntry } from '../recipes.data';
 
@@ -21,7 +24,7 @@ import { CATEGORY_LABELS, EDITORIAL_ENTRIES, RECOMMENDED_PRODUCTS, editorialRout
         <img class="recipe-media recipe-photo" [src]="mediaUrl(entry.image)" [alt]="entry.title" />
         <p class="recipe-meta">{{ entry.meta.join(' · ') }}</p>
         <div class="filters recipe-actions">
-          <button class="filter" type="button" [attr.aria-pressed]="favorite()" (click)="favorite.update((saved) => !saved)">{{ favorite() ? 'Favorito guardado' : 'Guardar favorito' }}</button>
+          <button class="filter" type="button" [attr.aria-pressed]="favorite()" [disabled]="favoriteBusy()" (click)="toggleFavorite()">{{ favorite() ? texts().favorites.saved : texts().favorites.save }}</button>
           <button class="filter" type="button" (click)="share()">{{ labels().share }}</button>
           @if (shareStatus()) { <span role="status">{{ shareStatus() }}</span> }
         </div>
@@ -75,7 +78,13 @@ export class RecipeDetailPage {
   protected readonly mediaUrl = mediaUrl;
   protected readonly routeFor = editorialRoute;
   protected readonly favorite = signal(false);
+  protected readonly favoriteBusy = signal(false);
   protected readonly shareStatus = signal('');
+  protected readonly texts = inject(UiTexts).account;
+  private readonly auth = inject(AuthStore);
+  private readonly api = inject(ApiClient);
+  private readonly router = inject(Router);
+  private favoriteSlugs: Promise<string[]> | null = null;
 
   private readonly slug = toSignal(inject(ActivatedRoute).paramMap.pipe(map((params) => params.get('slug'))), { initialValue: null });
   protected readonly entry = computed(() => getEditorialEntry(this.slug()));
@@ -85,6 +94,39 @@ export class RecipeDetailPage {
     const current = this.entry();
     return current ? EDITORIAL_ENTRIES.filter((card) => card.category === current.category && card.slug !== current.slug).slice(0, 3) : [];
   });
+
+  constructor() {
+    // El estado de favorito se lee de la cuenta cuando hay sesión.
+    effect(() => {
+      const slug = this.entry()?.slug;
+      const user = this.auth.user();
+      this.favorite.set(false);
+      if (!slug || !user) return;
+      this.favoriteSlugs ??= firstValueFrom(this.api.favoriteRecipes()).then(({ recipes }) => recipes).catch(() => []);
+      void this.favoriteSlugs.then((slugs) => { if (this.entry()?.slug === slug) this.favorite.set(slugs.includes(slug)); });
+    });
+  }
+
+  protected async toggleFavorite(): Promise<void> {
+    const slug = this.entry()?.slug;
+    if (!slug) return;
+    if (!(await this.auth.ensureLoaded())) {
+      await this.router.navigate(['/ingresar'], { queryParams: { volver: this.router.url } });
+      return;
+    }
+    const next = !this.favorite();
+    this.favoriteBusy.set(true);
+    this.shareStatus.set('');
+    try {
+      await firstValueFrom(next ? this.api.addFavoriteRecipe(slug) : this.api.removeFavoriteRecipe(slug));
+      this.favorite.set(next);
+      this.favoriteSlugs = null;
+    } catch {
+      this.shareStatus.set(this.texts().favorites.failed);
+    } finally {
+      this.favoriteBusy.set(false);
+    }
+  }
 
   protected share(): void {
     this.shareStatus.set('Enlace listo para compartir.');

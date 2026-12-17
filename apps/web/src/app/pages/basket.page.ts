@@ -1,6 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AuthStore } from '../account/auth.store';
 import { CartStore } from '../cart.store';
+import { UiTexts } from '../ui-texts';
 import { getProduct } from '../catalog.data';
 import { mediaUrl } from '../media-url';
 
@@ -29,6 +31,7 @@ import { mediaUrl } from '../media-url';
         </div>
         <div class="basket-checkout">
           <p class="note">El envío y el total definitivo se calcularán y validarán al tramitar el pedido.</p>
+          @if (!auth.isSignedIn()) { <p class="note">{{ texts().basket.signInRequired }}</p> }
           <a class="button" routerLink="/envio">Tramitar pedido</a>
         </div>
       } @else {
@@ -41,6 +44,8 @@ import { mediaUrl } from '../media-url';
 })
 export class BasketPage {
   protected readonly cart = inject(CartStore);
+  protected readonly auth = inject(AuthStore);
+  protected readonly texts = inject(UiTexts).account;
   protected readonly mediaUrl = mediaUrl;
   private readonly numberFormatter = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 

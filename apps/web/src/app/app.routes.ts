@@ -1,5 +1,6 @@
 import { CanMatchFn, ResolveFn, Routes } from '@angular/router';
 import { getEditorialEntry } from './recipes.data';
+import { requireSignedIn } from './account/auth.store';
 
 /** Solo casan con /recetas/:slug las fichas que existen; el resto cae en la redirección final. */
 const editorialEntryExists: CanMatchFn = (_route, segments) => Boolean(getEditorialEntry(segments[1]?.path ?? null));
@@ -70,17 +71,25 @@ export const routes: Routes = [
     title: 'Tu cesta | Navasur',
   },
   {
+    path: 'ingresar',
+    loadComponent: () => import('./pages/sign-in.page').then((m) => m.SignInPage),
+    title: 'Ingresar | Navasur',
+  },
+  {
     path: 'cuenta',
+    canActivate: [requireSignedIn],
     loadComponent: () => import('./pages/account.page').then((m) => m.AccountPage),
     title: 'Mi cuenta | Navasur',
   },
   {
     path: 'envio',
+    canActivate: [requireSignedIn],
     loadComponent: () => import('./pages/checkout.page').then((m) => m.CheckoutPage),
     title: 'Datos y envío | Navasur',
   },
   {
     path: 'pago',
+    canActivate: [requireSignedIn],
     loadComponent: () => import('./pages/checkout.page').then((m) => m.CheckoutPage),
     title: 'Pago y resumen | Navasur',
   },

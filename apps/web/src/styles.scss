@@ -2494,3 +2494,144 @@ form label {
     border-color: var(--lime);
   }
 }
+
+/* Acceso y Mi cuenta */
+.auth-page h1 {
+  max-width: 16ch;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: 2rem;
+}
+
+.auth-form {
+  margin-top: 1rem;
+}
+
+.auth-form .note {
+  margin: -0.5rem 0 0;
+}
+
+.form-error {
+  color: #9b2c1f;
+}
+
+input[readonly] {
+  color: var(--muted);
+  background: var(--ivory);
+}
+
+.account-header {
+  margin-bottom: 2rem;
+}
+
+.account-header h1 {
+  margin-bottom: 0.4rem;
+}
+
+.account-layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) 1fr;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.account-nav {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.25rem;
+  background: var(--ivory);
+  border-radius: 1rem;
+}
+
+.account-nav .filter {
+  display: flex;
+  align-items: center;
+}
+
+.account-signout {
+  margin-top: 0.75rem;
+}
+
+.account-content h2 {
+  margin-bottom: 0.4rem;
+}
+
+.account-content > .muted {
+  margin-top: 0;
+}
+
+.account-empty {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.account-empty p {
+  margin: 0;
+}
+
+.account-table-wrap {
+  overflow-x: auto;
+}
+
+.account-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.account-table th,
+.account-table td {
+  padding: 0.9rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.account-addresses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.account-addresses .checkout-form {
+  margin-top: 0;
+}
+
+.account-favorites {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.account-favorite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.account-favorite-actions .button {
+  min-height: 42px;
+  padding-inline: 1rem;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 900px) {
+  .account-layout,
+  .account-addresses {
+    grid-template-columns: 1fr;
+  }
+
+  .account-nav {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+    background: transparent;
+  }
+
+  .account-signout {
+    margin-top: 0;
+  }
+}

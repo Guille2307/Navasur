@@ -3,7 +3,9 @@ import { afterNextRender, Component, computed, DestroyRef, ElementRef, HostListe
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
+import { AuthStore } from './account/auth.store';
 import { CartStore } from './cart.store';
+import { UiTexts } from './ui-texts';
 import { mediaUrl } from './media-url';
 
 @Component({
@@ -14,6 +16,8 @@ import { mediaUrl } from './media-url';
 })
 export class App {
   protected readonly cart = inject(CartStore);
+  protected readonly auth = inject(AuthStore);
+  protected readonly texts = inject(UiTexts).account;
   protected readonly mediaUrl = mediaUrl;
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
@@ -26,10 +30,16 @@ export class App {
   private readonly emptyCartPanel = viewChild<ElementRef<HTMLElement>>('emptyCartPanel');
   private readonly emptyCartContinue = viewChild<ElementRef<HTMLButtonElement>>('emptyCartContinue');
   private readonly currentUrl = signal(this.router.url);
+  /** Al ingresar desde una página pública se vuelve a ella (salvo desde la propia pantalla de acceso). */
+  protected readonly signInParams = computed(() => {
+    const url = this.currentUrl();
+    return url === '/' || url.startsWith('/ingresar') ? {} : { volver: url };
+  });
   protected readonly isCheckoutRoute = computed(() => /\/(envio|pago|confirmacion)(?:$|\?)/.test(this.currentUrl()));
   private readonly scrollThreshold = 520;
 
   constructor() {
+    afterNextRender(() => void this.auth.ensureLoaded());
     this.router.events
       .pipe(
         filter((event): event is NavigationEnd => event instanceof NavigationEnd),
