@@ -18,6 +18,8 @@ export interface Product {
   tagline: string;
   description: string;
   image: string;
+  /** Horizontal 3:2 photo used on the catalog cards. */
+  cardImage: string;
   options: ProductOption[];
   details: string[];
   specs: ProductSpec[];
@@ -35,6 +37,7 @@ export const PRODUCTS: Product[] = [
     tagline: 'Un pequeño lujo para cualquier día.',
     description: 'Un aceite para disfrutar, compartir y convertir cualquier plato en un pequeño capricho.',
     image: 'Recursos_web/limitada.webp',
+    cardImage: 'drive/card-limitada.webp',
     options: [
       { id: 'limitada-250', label: '12 botellas de 250 ml', price: 58, unitPrice: '19,33 €/L' },
       { id: 'limitada-500', label: '12 botellas de 500 ml', price: 69.4, unitPrice: '11,57 €/L' },
@@ -58,6 +61,7 @@ export const PRODUCTS: Product[] = [
     tagline: 'Lo extraordinario tiene su origen.',
     description: 'Aceite de oliva virgen extra Picual de cosecha temprana.',
     image: 'Recursos_web/acero.webp',
+    cardImage: 'drive/card-acero.webp',
     options: [{ id: 'acero-500', label: '6 botellas de 500 ml', price: 98, unitPrice: '32,67 €/L' }],
     details: ['Picual de cosecha temprana', 'Sierra del Acero, Jaén', 'Extracción en frío'],
     specs: [
@@ -80,6 +84,7 @@ export const PRODUCTS: Product[] = [
     tagline: 'Que nunca falte lo bueno.',
     description: 'Que nunca falte lo bueno. El mismo aceite de oliva virgen extra en formatos pensados para disfrutarlo todos los días.',
     image: 'Recursos_web/familia.webp',
+    cardImage: 'drive/card-familia.webp',
     options: [
       { id: 'familia-2l-3', label: '3 garrafas de 2 L', price: 45, unitPrice: '7,50 €/L' },
       { id: 'familia-2l-8', label: '8 garrafas de 2 L', price: 114, unitPrice: '7,13 €/L' },

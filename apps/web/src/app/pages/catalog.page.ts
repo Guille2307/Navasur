@@ -21,7 +21,7 @@ import { mediaUrl } from '../media-url';
         @for (product of catalogProducts; track product.slug) {
           <article class="product-card">
             <a [routerLink]="['/producto', product.slug]">
-              <img [src]="mediaUrl(product.image)" [alt]="product.name" loading="lazy" />
+              <img [src]="mediaUrl(product.cardImage)" [alt]="product.name" width="1200" height="800" loading="lazy" />
               <small>{{ product.eyebrow }}</small>
               <h3>{{ product.name }}</h3>
             </a>

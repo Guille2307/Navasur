@@ -9,6 +9,7 @@ Este archivo resume cambios relevantes para producto, infraestructura y operaci�
 - Preparadas las conexiones MCP oficiales de Railway, Netlify y Stripe, pendientes de autorización de las cuentas.
 - Quitado el borde negro del botón flotante de volver arriba.
 - Quitados los iconos de los botones, salvo la cesta y el botón de volver arriba.
+- Fotos horizontales del Drive del cliente en las tarjetas de "Nuestros aceites", que ahora rellenan toda la tarjeta.
 
 ## [0.1.0] - 2026-12-16
 
