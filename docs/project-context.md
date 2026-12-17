@@ -32,9 +32,8 @@ Las rutas principales previstas incluyen inicio, catálogo, detalle de producto,
 - Borradores, revisiones, publicación programada y auditoría.
 - Gestión de medios en almacenamiento externo.
 - Integración definitiva con la cuenta de Stripe y sus claves de producción.
-- Validación final de textos legales, catálogo y operaciones de pedidos.
+- Validación final de textos legales, catálogo y operaciones de pedidos. Las páginas `/privacidad` y `/terminos` ya están incorporadas con el texto facilitado, pendientes de aprobación jurídica y comercial.
 
 ## Interpretación de “Angular con Next”
 
 La implementación actual interpreta la petición como Angular para frontend y NestJS para backend, con dos aplicaciones en el mismo repositorio. Si “Next” significaba Next.js, la decisión afecta al frontend, al SSR, al despliegue y a la CI; no debe cambiarse implícitamente: requiere un ADR nuevo y una revisión de arquitectura.
-

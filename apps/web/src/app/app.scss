@@ -148,6 +148,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 1.5rem;
   padding: 1.875rem 6%;
   line-height: 1.6;
@@ -259,6 +260,10 @@
   .footer-links,
   .footer-social {
     justify-content: flex-start;
+  }
+
+  .footer-main-links {
+    justify-content: center;
   }
 }
 

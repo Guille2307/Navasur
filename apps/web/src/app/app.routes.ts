@@ -49,6 +49,16 @@ export const routes: Routes = [
     title: 'Soy profesional | Navasur',
   },
   {
+    path: 'privacidad',
+    loadComponent: () => import('./pages/privacy.page').then((m) => m.PrivacyPage),
+    title: 'Política de privacidad | Navasur',
+  },
+  {
+    path: 'terminos',
+    loadComponent: () => import('./pages/terms.page').then((m) => m.TermsPage),
+    title: 'Términos y condiciones | Navasur',
+  },
+  {
     path: 'cesta',
     loadComponent: () => import('./pages/basket.page').then((m) => m.BasketPage),
     title: 'Tu cesta | Navasur',

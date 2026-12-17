@@ -13,6 +13,7 @@ Este es el punto de entrada para cualquier persona o agente que vaya a trabajar 
 7. [`security.md`](security.md): controles obligatorios y revisión de amenazas.
 8. [`deployment.md`](deployment.md): GitHub Actions, Railway, Netlify y rollback.
 9. [`storage-r2.md`](storage-r2.md): almacenamiento privado/público de media en Cloudflare R2.
+10. [`agent-coordination/README.md`](agent-coordination/README.md): protocolo de continuidad y coordinación entre agentes.
 
 ## Índice
 
@@ -32,6 +33,7 @@ Este es el punto de entrada para cualquier persona o agente que vaya a trabajar 
 | Operaciones | [`operations/README.md`](operations/README.md) | Para comprobar salud o responder a incidencias |
 | Decisiones | [`decisions/README.md`](decisions/README.md) | Al cambiar una decisión técnica existente |
 | Cambios | [`changes/README.md`](changes/README.md) | En cada cambio material |
+| Coordinación | [`agent-coordination/README.md`](agent-coordination/README.md) | Al retomar o entregar trabajo entre agentes |
 
 ## Cómo mantener la documentación
 
@@ -51,6 +53,6 @@ La documentación cambia con el código, no después de él. Aplica esta matriz:
 
 - **Implementado:** web Angular, API NestJS, PostgreSQL en Railway, frontend en Netlify, checkout base de Stripe y controles de seguridad iniciales.
 - **Preparado:** CI/CD y sitios de producción, pendientes de secretos y activación controlada.
-- **Pendiente:** catálogo final, contenido definitivo, pagos reales, autenticación, panel de administración, publicación y auditoría editorial.
+- **Pendiente:** catálogo final, contenido definitivo, validación jurídica de los legales, pagos reales, autenticación, panel de administración, publicación y auditoría editorial.
 
 Si una página contradice al código, primero registra la discrepancia en el cambio que estás trabajando y actualiza la documentación como parte de la misma modificación.

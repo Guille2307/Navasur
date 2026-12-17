@@ -1,4 +1,5 @@
-import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Component, computed, DestroyRef, HostListener, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
@@ -16,9 +17,12 @@ export class App {
   protected readonly mediaUrl = mediaUrl;
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly document = inject(DOCUMENT);
   protected readonly menuOpen = signal(false);
+  protected readonly showScrollTop = signal(false);
   private readonly currentUrl = signal(this.router.url);
   protected readonly isCheckoutRoute = computed(() => /\/(envio|pago|confirmacion)(?:$|\?)/.test(this.currentUrl()));
+  private readonly scrollThreshold = 520;
 
   constructor() {
     this.router.events
@@ -40,5 +44,15 @@ export class App {
 
   protected closeMenu(): void {
     this.menuOpen.set(false);
+  }
+
+  @HostListener('window:scroll')
+  protected handleWindowScroll(): void {
+    const scrollPosition = this.document.defaultView?.scrollY ?? this.document.documentElement.scrollTop ?? 0;
+    this.showScrollTop.set(scrollPosition > this.scrollThreshold);
+  }
+
+  protected scrollToTop(): void {
+    this.document.defaultView?.scrollTo({ top: 0, behavior: 'smooth' });
   }
 }

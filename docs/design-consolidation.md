@@ -59,7 +59,7 @@ El HTML es la referencia de implementación visual, pero contiene datos ficticio
 
 - Confirmar precios, promociones, stock, impuestos, portes, zonas de entrega y denominación comercial definitiva.
 - Sustituir placeholders por fotografías originales, logo/retrato/vídeos de Nicoliva y material real de almazara.
-- Completar páginas legales, consentimiento de marketing, política de cookies y estados de error.
+- Validar jurídicamente las páginas legales añadidas (`/privacidad` y `/terminos`), completar el consentimiento de marketing y la política de cookies efectiva, y revisar los estados de error.
 - Conectar filtros, favoritos, vídeos y contenidos a un CMS/panel de administración.
 - Completar dirección de envío/facturación, invitado, cálculo de portes, Stripe y estados de pago desde API/webhooks.
 - Verificar responsive y accesibilidad en 320, 390, 768, 1280 y 1440 px, además de teclado, contraste y rendimiento.

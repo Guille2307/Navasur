@@ -72,11 +72,16 @@
   </nav>
 }
 
+@if (showScrollTop()) {
+  <button class="scroll-top" type="button" aria-label="Volver arriba" title="Volver arriba" (click)="scrollToTop()">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6" /></svg>
+  </button>
+}
+
 <footer class="site-footer">
-  <img class="logo" [src]="mediaUrl('Recursos_web/logo.png')" alt="Navasur" width="180" height="50" />
-  <span>Tu capricho cotidiano.</span>
-  <a routerLink="/profesional">Soy profesional</a>
-  <small>Prototipo de desarrollo · No realiza pedidos</small>
-  <a routerLink="/profesional">Profesionales</a>
-  <a routerLink="/contacto">Contacto</a>
+  <nav class="footer-links footer-main-links" aria-label="Enlaces de contacto y legales">
+    <a routerLink="/privacidad">Política de privacidad</a>
+    <a routerLink="/terminos">Términos y condiciones</a>
+    <a routerLink="/contacto">Contacto</a>
+  </nav>
 </footer>
