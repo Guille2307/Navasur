@@ -100,7 +100,8 @@ jobs:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
       - name: Build web for development
         env:
-          NAVASUR_API_BASE_URL: https://api-development-development-a746c4e2.up.railway.app/api
+          NAVASUR_API_BASE_URL: /api
+          NAVASUR_API_PROXY_TARGET: https://api-development-development-a746c4e2.up.railway.app
           NAVASUR_PUBLIC_MEDIA_BASE_URL: ${{ vars.NAVASUR_PUBLIC_MEDIA_BASE_URL_DEVELOPMENT }}
         run: npm run build:netlify --prefix apps/web
       - name: Deploy web to Netlify development
@@ -132,7 +133,8 @@ jobs:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
       - name: Build web for production
         env:
-          NAVASUR_API_BASE_URL: https://api-production-e6d141e7.up.railway.app/api
+          NAVASUR_API_BASE_URL: /api
+          NAVASUR_API_PROXY_TARGET: https://api-production-e6d141e7.up.railway.app
           NAVASUR_PUBLIC_MEDIA_BASE_URL: ${{ vars.NAVASUR_PUBLIC_MEDIA_BASE_URL_PRODUCTION }}
         run: npm run build:netlify --prefix apps/web
       - name: Deploy web to Netlify production
