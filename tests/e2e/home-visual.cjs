@@ -104,6 +104,31 @@ async function visit(browser, name, url) {
   return { name, url, metrics, consoleErrors, pageErrors };
 }
 
+async function verifyOriginRoute(browser, url) {
+  const page = await browser.newPage({ viewport });
+  try {
+    await page.goto(new URL('/origen', url).toString(), { waitUntil: 'networkidle' });
+    await page.locator('img[loading="lazy"]').evaluateAll((images) => {
+      images.forEach((image) => image.setAttribute('loading', 'eager'));
+    });
+    await waitForImages(page);
+
+    const originImage = page.locator('.origin-split img.origin-photo');
+    assert.equal(await originImage.count(), 1, 'Origen: falta la imagen panorámica de los olivares');
+    assert.match(
+      await originImage.getAttribute('src'),
+      /IMG_4295/,
+      'Origen: la imagen panorámica no usa el recurso de Drive publicado en R2',
+    );
+    assert.ok(
+      await originImage.evaluate((image) => image.complete && image.naturalWidth > 0),
+      'Origen: la imagen panorámica no se ha cargado',
+    );
+  } finally {
+    await page.close();
+  }
+}
+
 (async () => {
   const browser = await chromium.launch({ headless: true });
   try {
@@ -111,6 +136,7 @@ async function visit(browser, name, url) {
       await visit(browser, 'html', htmlUrl),
       await visit(browser, 'angular', angularUrl),
     ];
+    await verifyOriginRoute(browser, angularUrl);
 
     const angularImageSources = results[1].name === 'angular'
       ? await (async () => {

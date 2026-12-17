@@ -14,7 +14,7 @@ import { mediaUrl } from '../media-url';
       </div>
     </section>
     <section class="split origin-split">
-      <div class="placeholder editorial-placeholder">Fotografía panorámica de los olivares · pendiente</div>
+      <img class="origin-photo" [src]="mediaUrl('IMG_4295 2.jpg')" alt="Panorámica de los olivares de Navasur al atardecer" loading="lazy" />
       <div>
         <h2>El origen de todo.</h2>
         <p>En Jaén, el aceite de oliva forma parte de nuestra manera de entender la vida. De nuestra gastronomía, de nuestras costumbres y de nuestra forma de compartir.</p>

@@ -58,7 +58,7 @@ El HTML es la referencia de implementación visual, pero contiene datos ficticio
 ## Pendientes que no se deben cerrar con texto inventado
 
 - Confirmar precios, promociones, stock, impuestos, portes, zonas de entrega y denominación comercial definitiva.
-- Sustituir los placeholders restantes por fotografías originales, logo/retrato/vídeos de Nicoliva y material real de almazara. La imagen de origen de la Home ya utiliza la panorámica `IMG_4295 2.jpg` de Drive.
+- Sustituir los placeholders restantes por fotografías originales, logo/retrato/vídeos de Nicoliva y material real de almazara. Las secciones de origen de la Home y `/origen` utilizan la panorámica `IMG_4295 2.jpg` de Drive.
 - Validar jurídicamente las páginas legales añadidas (`/privacidad` y `/terminos`), completar el consentimiento de marketing y la política de cookies efectiva, y revisar los estados de error.
 - Conectar filtros, favoritos, vídeos y contenidos a un CMS/panel de administración.
 - Completar dirección de envío/facturación, invitado, cálculo de portes, Stripe y estados de pago desde API/webhooks.
