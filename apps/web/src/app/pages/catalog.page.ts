@@ -31,7 +31,7 @@ import { mediaUrl } from '../media-url';
           </article>
         }
       </div>
-      <p class="note center">Venta por cajas completas. Precios orientativos pendientes de confirmación.</p>
+      <p class="note center">Venta por cajas completas.</p>
     </section>
   `,
 })

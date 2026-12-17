@@ -16,9 +16,12 @@ El texto "Venta por cajas completas. Precios orientativos pendientes de confirma
 - Incluido: `margin-top: clamp(2rem, 4vw, 3rem)` en la nota bajo las tarjetas de `/catalogo` (32 px en móvil, hasta 48 px en escritorio).
 - No incluido: el texto solo aparece en `/catalogo`; el inicio no lo muestra. Las demás notas (`.note`) no cambian.
 
+- Ampliación (misma fecha, petición del cliente): se quita la frase "Precios orientativos pendientes de confirmación." y la nota queda como "Venta por cajas completas.".
+
 ## Archivos y áreas afectadas
 
 - `apps/web/src/styles.scss`: nueva regla `.catalog-page-section > .note`.
+- `apps/web/src/app/pages/catalog.page.ts`: texto de la nota.
 
 ## Documentación y decisiones
 
