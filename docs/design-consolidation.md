@@ -33,12 +33,13 @@ El HTML es la referencia de implementación visual, pero contiene datos ficticio
 | Pantallas | 16 pantallas: home, catálogo, 3 familias, origen, Nicoliva, recetas, receta, contacto, cesta, envío, pago, confirmación, cuenta y profesional | 16 HTML que forman el baseline de implementación | Las 16 rutas están cubiertas; se mantienen rutas separadas para checkout |
 | Home | “Tres formas de disfrutar. Una misma pasión.”, origen, Nicoliva, recetas y profesionales | Estructura correcta, copy abreviado | Heading y textos editoriales principales actualizados; recursos pendientes de aprobación |
 | Catálogo | Familias, cajas completas, formatos, precio por litro y total | Tarjetas y precios demo | Datos de opciones y precios de referencia centralizados en `catalog.data.ts`; validación comercial pendiente |
+| Cesta | Fila con imagen, cajas editables, total por línea, eliminación, subtotal y tramitación | `basket-row`, subtotal y enlace de checkout demo | La ruta Angular replica la estructura visual, mantiene la edición local de cantidades y deja el total definitivo bajo autoridad de la API |
 | aCero | Cosecha temprana, Picual, Sierra del Acero, Jaén, extracción en frío y ficha técnica | Ficha breve | Copy, especificaciones y bloque editorial incorporados |
 | Edición Limitada | Copy “Haz especial cualquier día”, Picual, 250/500 ml, notas de cata | Ficha breve | Copy, formatos y ficha técnica incorporados |
 | Formatos familiares | Copy “Que nunca falte lo bueno”, 2 L/5 L, cajas y precio por litro | Ficha breve | Copy, formatos y ficha técnica incorporados |
 | Origen | Historia, tierra, proceso y CTA “Descubre cómo lo hacemos” | Historia genérica y recurso provisional | Copy reforzado; el vídeo corporativo está conectado en development; almazara y restantes materiales corporativos quedan pendientes de validación |
 | Nicoliva | Vídeos/reels actualizables, logo original, retratos y “Nicoliva Rules” | Placeholders de cine | Placeholders marcados como pendientes para no presentar material provisional como definitivo |
-| Recetas | Tres categorías, filtros, banco editorial, detalle, favoritos, compartir, vídeo y relacionados | Cuatro tarjetas y un detalle | Detalle incluye favoritos/compartir como base; banco completo, filtros reales y CMS quedan pendientes |
+| Recetas | Tres categorías, filtros, banco editorial, detalle, favoritos, compartir, vídeo y relacionados | Cuatro tarjetas y un detalle | Las 12 cards tienen imagen editorial horizontal; el detalle incluye favoritos/compartir como base y los filtros se mantienen en cliente; CMS, vídeos y favoritos persistentes quedan pendientes |
 | Contacto | Dos accesos independientes: particular/profesional; consentimiento separado | Modales de demo | Se conserva separación; envío real, antispam, CRM y consentimiento deben conectarse al API |
 | Checkout | Invitado, dirección, facturación, cálculo, Stripe, términos sin marcar, estado real | Flujo demo local | API de checkout ya es la autoridad de precios; falta completar formularios, Stripe y estados reales |
 | Navegación móvil | Menú hamburguesa y bottom nav: Inicio, Productos, Recetas, Origen, Mi cuenta; oculto en checkout | Sin bottom nav ni menú completo | Incorporados en `App`; el bottom nav se oculta en envío/pago/confirmación |
@@ -54,6 +55,7 @@ El HTML es la referencia de implementación visual, pero contiene datos ficticio
 - Bottom navigation móvil según el manual; se oculta durante el checkout.
 - Botones deshabilitados con estado visual explícito y acciones base de favoritos/compartir en receta.
 - Mantención de la seguridad del checkout: el cliente no se considera autoridad de precios y no se incorporan datos de tarjeta al frontend.
+- Generación de 11 imágenes editoriales sin texto ni logotipos para completar las cards de recetas, momentos y locuras; se publican en `navasur-development-public/recipes/` y se mantienen rutas locales como fallback.
 
 ## Pendientes que no se deben cerrar con texto inventado
 

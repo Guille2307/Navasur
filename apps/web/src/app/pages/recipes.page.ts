@@ -11,18 +11,18 @@ interface EditorialCard {
 }
 
 const EDITORIAL_CARDS: EditorialCard[] = [
-  { title: 'Ensalada de pasta mediterránea', category: 'recetas', route: '/recetas/ensalada-pasta' },
-  { title: 'Ensalada de tomate', category: 'recetas' },
-  { title: 'Migas tradicionales', category: 'recetas' },
-  { title: 'Salmorejo', category: 'recetas' },
-  { title: 'Hummus casero', category: 'recetas' },
-  { title: 'Burrata con tomate', category: 'recetas' },
+  { title: 'Ensalada de pasta mediterránea', category: 'recetas', image: 'recipes/ensalada-pasta-mediterranea.png', route: '/recetas/ensalada-pasta' },
+  { title: 'Ensalada de tomate', category: 'recetas', image: 'recipes/ensalada-tomate.png' },
+  { title: 'Migas tradicionales', category: 'recetas', image: 'recipes/migas-tradicionales.png' },
+  { title: 'Salmorejo', category: 'recetas', image: 'recipes/salmorejo.png' },
+  { title: 'Hummus casero', category: 'recetas', image: 'recipes/hummus-casero.png' },
+  { title: 'Burrata con tomate', category: 'recetas', image: 'recipes/burrata-con-tomate.png' },
   { title: 'El desayuno perfecto', category: 'momentos', image: 'Recursos_web/desayuno.webp' },
-  { title: 'El placer de mojar pan', category: 'momentos' },
-  { title: 'Un aperitivo improvisado', category: 'momentos' },
-  { title: 'Helado de vainilla y AOVE', category: 'locuras' },
-  { title: 'Chocolate negro y AOVE', category: 'locuras' },
-  { title: 'AOVE y sal negra del Himalaya', category: 'locuras' },
+  { title: 'El placer de mojar pan', category: 'momentos', image: 'recipes/placer-mojar-pan.png' },
+  { title: 'Un aperitivo improvisado', category: 'momentos', image: 'recipes/aperitivo-improvisado.png' },
+  { title: 'Helado de vainilla y AOVE', category: 'locuras', image: 'recipes/helado-vainilla-aove.png' },
+  { title: 'Chocolate negro y AOVE', category: 'locuras', image: 'recipes/chocolate-negro-aove.png' },
+  { title: 'AOVE y sal negra del Himalaya', category: 'locuras', image: 'recipes/aove-sal-negra.png' },
 ];
 
 const RECIPE_CATEGORIES: RecipeCategory[] = ['todos', 'recetas', 'momentos', 'locuras'];

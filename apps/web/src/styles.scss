@@ -1486,6 +1486,20 @@ select {
   font-weight: 600;
 }
 
+.empty-cart-dialog {
+  width: min(100%, 480px);
+  text-align: center;
+}
+
+.empty-cart-dialog h2 {
+  margin: 1.5rem 0 0.75rem;
+}
+
+.empty-cart-dialog p {
+  margin: 0 0 1.75rem;
+  color: var(--muted);
+}
+
 .contact-grid {
   grid-template-columns: 1fr 1fr;
 }
@@ -1560,12 +1574,111 @@ form label {
   gap: 1rem;
 }
 
-.basket-hero {
-  min-height: 320px;
+.basket-page {
+  background: var(--paper);
 }
 
-.basket-panel {
-  min-height: 320px;
+.basket-page-content {
+  max-width: 1280px;
+}
+
+.basket-page h1 {
+  max-width: none;
+  margin-bottom: 0.75rem;
+}
+
+.basket-page-content > p:not(.basket-continue) {
+  max-width: 38rem;
+}
+
+.basket-items {
+  margin-top: 2rem;
+}
+
+.basket-row {
+  display: grid;
+  grid-template-columns: 80px minmax(12rem, 1fr) minmax(7rem, auto) auto auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.basket-row img {
+  width: 80px;
+  height: 100px;
+  object-fit: contain;
+  background: var(--ivory);
+}
+
+.basket-item-details strong,
+.basket-item-details span {
+  display: block;
+}
+
+.basket-item-details span {
+  margin-top: 0.25rem;
+  color: var(--muted);
+}
+
+.basket-quantity {
+  display: grid;
+  gap: 0.25rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.basket-quantity input {
+  width: 5.5rem;
+  margin: 0;
+  padding: 0.65rem 0.7rem;
+}
+
+.basket-item-total {
+  white-space: nowrap;
+}
+
+.basket-remove {
+  min-height: 44px;
+  padding: 0.65rem 0.9rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  font-weight: 600;
+}
+
+.basket-remove:hover {
+  border-color: var(--ink);
+}
+
+.basket-subtotal {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0;
+  font-size: 1.15rem;
+}
+
+.basket-checkout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.basket-checkout .note {
+  margin: 0;
+}
+
+.basket-empty {
+  margin-top: 2rem;
+}
+
+.basket-continue {
+  margin: 1.5rem 0 0;
 }
 
 .recipe-detail-layout,
@@ -1851,6 +1964,42 @@ form label {
 
   .recipe-detail-image {
     height: 320px;
+  }
+
+  .basket-row {
+    grid-template-columns: 72px 1fr;
+    gap: 1rem;
+  }
+
+  .basket-row img {
+    width: 72px;
+    height: 92px;
+  }
+
+  .basket-item-details,
+  .basket-quantity,
+  .basket-item-total,
+  .basket-remove {
+    grid-column: 2;
+  }
+
+  .basket-item-details {
+    grid-row: 1;
+  }
+
+  .basket-quantity {
+    grid-row: 2;
+    width: 5.5rem;
+  }
+
+  .basket-item-total {
+    grid-row: 3;
+    justify-self: start;
+  }
+
+  .basket-remove {
+    grid-row: 4;
+    justify-self: start;
   }
 }
 

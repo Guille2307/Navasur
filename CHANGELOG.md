@@ -15,6 +15,9 @@ Este archivo resume cambios relevantes para producto, infraestructura y operaci�
 - La nota bajo las tarjetas del catálogo queda solo como "Venta por cajas completas.", sin la frase de precios orientativos.
 - La foto de la sección "Ideal para" de las fichas de producto se ve completa, sin recortes, en escritorio y móvil.
 - Las tarjetas de "La vida está para mojar pan." del inicio son clicables y llevan a Recetas con su categoría ya filtrada.
+- Al pulsar la cesta sin productos aparece un modal "Aún no tienes ningún producto seleccionado" con el botón "Seguir comprando", que lleva a Nuestros aceites.
+- La cesta Angular replica la fila del HTML de referencia con imagen, cajas editables, total, subtotal, eliminación y tramitación del pedido.
+- Generadas y publicadas en R2 development las imágenes editoriales de las cards de `/recetas`, `/momentos` y `/locuras`, manteniendo fallback local para el frontend.
 
 ## [0.1.0] - 2026-12-16
 

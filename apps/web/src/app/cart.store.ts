@@ -25,6 +25,17 @@ export class CartStore {
     this.items.update((items) => items.filter((item) => !(item.productSlug === productSlug && item.optionId === optionId)));
   }
 
+  updateQuantity(productSlug: string, optionId: string, quantity: number): void {
+    const parsedQuantity = Number(quantity);
+    if (!Number.isFinite(parsedQuantity)) return;
+    const safeQuantity = Math.min(20, Math.max(1, Math.floor(parsedQuantity)));
+    this.items.update((items) => items.map((item) => (
+      item.productSlug === productSlug && item.optionId === optionId
+        ? { ...item, quantity: safeQuantity }
+        : item
+    )));
+  }
+
   clear(): void {
     this.items.set([]);
   }
