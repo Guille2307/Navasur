@@ -52,7 +52,7 @@ const EDITORIAL_CARDS: EditorialCard[] = [
             }
             <h3>{{ card.title }}</h3>
             @if (card.route) {
-              <a class="card-link" [routerLink]="card.route">Ver receta <span aria-hidden="true">→</span></a>
+              <a class="card-link" [routerLink]="card.route">Ver receta</a>
             } @else {
               <small>Contenido en preparación</small>
             }

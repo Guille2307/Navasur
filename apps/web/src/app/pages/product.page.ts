@@ -35,7 +35,7 @@ import { mediaUrl } from '../media-url';
       </div>
     </section>
     <section class="product-callout"><div class="shell product-callout-grid"><div><span class="eyebrow">Ideal para</span><h2>{{ product.idealFor }}</h2></div><img [src]="mediaUrl('BODEGONES 3 ACEITES-aceite Navasur-9.jpg')" alt="Pan y aceite de oliva" loading="lazy" /></div></section>
-    <section class="section shell"><div class="section-heading"><h2>También te puede interesar</h2></div><div class="product-grid">@for (related of relatedProducts; track related.slug) { <a class="product-card" [routerLink]="['/producto', related.slug]"><div class="product-card-image"><img [src]="mediaUrl(related.image)" [alt]="related.name" loading="lazy" /></div><h3>{{ related.name }}</h3><p>{{ related.tagline }}</p><span class="card-link">Descubrir <span aria-hidden="true">→</span></span></a> }</div></section>
+    <section class="section shell"><div class="section-heading"><h2>También te puede interesar</h2></div><div class="product-grid">@for (related of relatedProducts; track related.slug) { <a class="product-card" [routerLink]="['/producto', related.slug]"><div class="product-card-image"><img [src]="mediaUrl(related.image)" [alt]="related.name" loading="lazy" /></div><h3>{{ related.name }}</h3><p>{{ related.tagline }}</p><span class="card-link">Descubrir</span></a> }</div></section>
   `,
 })
 export class ProductPage {

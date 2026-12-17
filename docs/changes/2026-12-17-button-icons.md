@@ -16,17 +16,18 @@ El cliente pide que ningún botón de la web lleve icono, excepto el botón de l
 - Incluido:
   - Flecha `→` eliminada de los botones `.button`: Descubre nuestros aceites (inicio), Ver producto (catálogo), Añadir al carrito (ficha), Seguir comprando, Continuar y Ver nuestros aceites (cesta), Continuar a Stripe (pago), Solicitar información comercial (profesional) y Descubrir aceites (cuenta).
   - Flecha `↗` eliminada del botón Contactar con Navasur (inicio).
+  - Flecha `→` eliminada de los enlaces de tarjeta `.card-link`: Ver receta (recetas) y Descubrir (productos relacionados en la ficha), a petición del cliente.
   - Botón de menú móvil: el icono de hamburguesa (SVG) y el `☰` del texto `Menú ☰` se sustituyen por el texto `Menú` en todos los tamaños.
   - Botón de cerrar el diálogo de contacto: `×` pasa a texto `Cerrar`.
 - Se mantienen con icono: `.cart-link` (cesta) y `.scroll-top` (volver arriba).
-- No incluido (no son botones, quedan igual): iconos de la barra de navegación inferior móvil, flechas de los enlaces de texto `.card-link` (Descubrir →, Ver receta →), enlace `← Volver a recetas y momentos` y favicon.
+- No incluido (quedan igual): iconos de la barra de navegación inferior móvil, enlace `← Volver a recetas y momentos` y favicon.
 
 ## Archivos y áreas afectadas
 
 - `apps/web/src/app/app.html`: botón `.menu-toggle` con texto `Menú` en lugar del SVG.
 - `apps/web/src/app/app.scss`: `.menu-toggle` pasa de círculo de 46px a botón tipo píldora con texto.
 - `apps/web/src/styles.scss`: eliminado el `::after` `Menú ☰` y la regla que ocultaba el icono en móvil; `.dialog-close` pasa a píldora con texto.
-- `apps/web/src/app/pages/*.page.ts`: flechas eliminadas en account, basket, catalog, checkout, home, product y professional; texto `Cerrar` en contact.
+- `apps/web/src/app/pages/*.page.ts`: flechas eliminadas en account, basket, catalog, checkout, home, product, professional y recipes; texto `Cerrar` en contact.
 - `apps/web/src/app/app.spec.ts`: test que comprueba que el menú no tiene icono y que cesta y volver arriba sí lo tienen.
 
 ## Documentación y decisiones
@@ -66,5 +67,5 @@ El cliente pide que ningún botón de la web lleve icono, excepto el botón de l
 ## Riesgos y siguientes pasos
 
 - Riesgos conocidos: ninguno.
-- Pendientes: verificación en development; confirmar con el cliente si la barra inferior móvil y los enlaces `.card-link` también deben perder sus iconos.
+- Pendientes: verificación en development; confirmar con el cliente si la barra inferior móvil también debe perder sus iconos.
 - Fecha o condición de cierre: tras el despliegue en development.
