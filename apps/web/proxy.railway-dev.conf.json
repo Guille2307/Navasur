@@ -1,0 +1,8 @@
+{
+  "/api": {
+    "target": "https://api-development-development-a746c4e2.up.railway.app",
+    "secure": true,
+    "changeOrigin": true,
+    "logLevel": "warn"
+  }
+}

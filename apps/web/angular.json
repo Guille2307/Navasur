@@ -67,6 +67,9 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "proxyConfig": "proxy.railway-dev.conf.json"
+          },
           "configurations": {
             "production": {
               "buildTarget": "navasur-web:build:production"

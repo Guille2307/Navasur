@@ -39,6 +39,11 @@ npm run dev:web
 
 La web local usa normalmente `http://localhost:4200` y la API `http://localhost:3001` cuando se configura así. Carga las variables desde `apps/api/.env.example` sin copiar secretos al repositorio.
 
+Hay dos proxies de `/api` para la web local:
+
+- `ng serve` (sin opciones, desde `apps/web`): usa `proxy.railway-dev.conf.json` y manda `/api` a la API de **development** en Railway. Sirve para probar la web en localhost sin levantar la API; las cuentas, sesiones y pedidos son los de development. La cookie `__Host-navasur_session` funciona en `http://localhost` porque los navegadores tratan localhost como origen seguro.
+- `npm start` (en `apps/web`): usa `proxy.conf.json` y manda `/api` a la API local en `http://localhost:3001`.
+
 ## PostgreSQL local
 
 Docker es opcional. Si el daemon no está disponible, no conviertas ese fallo en una modificación de código: utiliza Railway development para comprobaciones de integración autorizadas o registra la limitación.
