@@ -11,6 +11,7 @@ Este archivo resume cambios relevantes para producto, infraestructura y operaci�
 - Quitados los iconos de los botones, salvo la cesta y el botón de volver arriba.
 - Fotos horizontales del Drive del cliente en las tarjetas de "Nuestros aceites", que ahora rellenan toda la tarjeta.
 - Las tarjetas de aCero y Edición Limitada del catálogo usan las mismas fotos de producto en fondo blanco que el inicio.
+- Más margen entre las tarjetas del catálogo y la nota de venta por cajas completas.
 
 ## [0.1.0] - 2026-12-16
 

@@ -921,6 +921,10 @@ p {
   margin-top: 0.5rem;
 }
 
+.catalog-page-section > .note {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
 .catalog-intro-inner {
   display: grid;
   grid-template-columns: 1fr 1fr;
