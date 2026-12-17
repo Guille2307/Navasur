@@ -1244,9 +1244,11 @@ select {
 }
 
 .product-callout-grid img {
+  display: block;
   width: 100%;
-  height: 260px;
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: 5045 / 3648;
+  object-fit: contain;
 }
 
 .editorial-hero {
@@ -1815,10 +1817,6 @@ form label {
 
   .product-main-image img {
     height: 340px;
-  }
-
-  .product-callout-grid img {
-    height: 220px;
   }
 
   .form-row {
