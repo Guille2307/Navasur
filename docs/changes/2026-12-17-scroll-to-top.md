@@ -3,7 +3,7 @@
 - Fecha: 2026-12-17
 - Autor/agente: Codex
 - Rama: `develop`
-- Estado: Validado localmente; pendiente de commit y despliegue
+- Estado: Desplegado en development
 - PR/issue: `N/A`
 - Tipo: `feat` / `ui`
 
@@ -54,13 +54,13 @@ Facilitar la navegación en las páginas con mucho contenido mediante un control
 | Build web | `OK` | `npm run build:web`; Angular 22 compiló correctamente sin warnings de presupuesto. |
 | Build API | `NO EJECUTADA` | Cambio limitado al frontend. |
 | Tests | `OK` | `npm run test:web`; prueba de aplicación y comportamiento del botón. |
-| Health/flujo funcional | `OK` | Servidor Angular local activo; `/`, `/privacidad` y `/terminos` respondieron HTTP 200. La comprobación de desarrollo desplegado queda pendiente. |
+| Health/flujo funcional | `OK` | Web de development y rutas `/`, `/privacidad` y `/terminos` respondieron HTTP 200; el comportamiento del botón está cubierto por tests. |
 | Revisión diff | `OK` | `git diff --check` sin incidencias. |
 
 ## Despliegue
 
 - Entorno previsto: `development`
-- Commit/deploy: pendiente de autorización y ejecución.
+- Commit/deploy: commit `8c3e499`; workflow `Navasur CI/CD` #11; frontend publicado en Netlify development.
 - Verificaciones posteriores: comprobar botón en escritorio y móvil después de superar el umbral.
 - Rollback: revertir el commit de este cambio o retirar el marcado, lógica y estilos documentados arriba.
 

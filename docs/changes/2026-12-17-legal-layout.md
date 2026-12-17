@@ -3,7 +3,7 @@
 - Fecha: 2026-12-17
 - Autor/agente: Codex
 - Rama: `develop`
-- Estado: Validado localmente; pendiente de commit y despliegue
+- Estado: Desplegado en development
 - PR/issue: `N/A`
 - Tipo: `fix` / `ui`
 
@@ -30,4 +30,5 @@ Alinear el primer párrafo de las páginas `/privacidad` y `/terminos` con el mi
 - Entorno previsto: `development`.
 - `production` no se modifica.
 - Rutas `/privacidad` y `/terminos` respondieron HTTP 200 en el servidor local.
-- Pendiente: decidir commit/despliegue.
+- Commit/deploy: commit `8c3e499`; workflow `Navasur CI/CD` #11; frontend publicado en Netlify development.
+- Verificación posterior: `/privacidad` y `/terminos` respondieron HTTP 200 en development.

@@ -3,7 +3,7 @@
 - Fecha: 2026-12-17
 - Autor/agente: Codex
 - Rama: `develop`
-- Estado: Validado documentalmente; pendiente de commit y publicación
+- Estado: Desplegado en development
 - PR/issue: `N/A`
 - Tipo: `docs` / `process`
 
@@ -63,12 +63,12 @@ Permitir que otra sesión de Codex o un agente ejecutándose desde Cloud pueda r
 ## Despliegue
 
 - Entorno previsto: `ninguno`
-- Commit/deploy: pendiente de autorización.
-- Verificaciones posteriores: comprobar que la carpeta se publica junto con la rama que utilizará el otro agente.
+- Commit/deploy: commit `8c3e499`; workflow `Navasur CI/CD` #11; documentación publicada en `origin/develop` para que Cloud pueda leerla.
+- Verificaciones posteriores: `origin/develop` contiene la carpeta `docs/agent-coordination/`.
 - Rollback: revertir este cambio documental.
 
 ## Riesgos y siguientes pasos
 
 - Riesgo conocido: dos agentes pueden editar el mismo worktree si no respetan el protocolo; por eso se recomienda una rama o worktree por agente.
-- Pendientes: revisar el estado del worktree, ejecutar `git diff --check`, hacer commit y publicar `develop` para que Cloud pueda leerlo desde remoto.
+- Pendientes: revisar el estado del worktree y continuar con una rama propia para el siguiente cambio de Cloud.
 - Fecha o condición de cierre: después de publicar la documentación en la rama compartida.

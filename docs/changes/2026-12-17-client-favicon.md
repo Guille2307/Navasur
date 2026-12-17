@@ -3,7 +3,7 @@
 - Fecha: 2026-12-17
 - Autor/agente: Codex
 - Rama: `develop`
-- Estado: Validado localmente; pendiente de commit y despliegue
+- Estado: Desplegado en development; pendiente confirmación de autorización de uso
 - PR/issue: `N/A`
 - Tipo: `feat` / `assets`
 
@@ -36,4 +36,6 @@ Usar en el proyecto el favicon oficial que ya utiliza la web original del client
 
 - Entorno previsto: `development`.
 - `production` no se modifica.
-- Pendiente: confirmación de autorización de uso y commit/despliegue.
+- Commit/deploy: commit `8c3e499`; workflow `Navasur CI/CD` #11; frontend publicado en Netlify development.
+- Verificación posterior: web de development respondió HTTP 200.
+- Pendiente: confirmación de autorización de uso de la marca y del recurso gráfico antes de production.

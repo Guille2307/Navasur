@@ -3,7 +3,7 @@
 - Fecha: 2026-12-17
 - Autor/agente: Codex
 - Rama: `develop`
-- Estado: Validado localmente; pendiente de revisión jurídica y despliegue
+- Estado: Desplegado en development; pendiente de revisión jurídica
 - PR/issue: `N/A`
 - Tipo: `feat` / `docs`
 
@@ -67,8 +67,8 @@ Hacer accesibles desde el footer la política de privacidad y los términos y co
 ## Despliegue
 
 - Entorno previsto: `development`.
-- Commit/deploy: pendiente de decisión posterior; no se toca `production`.
-- Verificaciones posteriores: revisar `/privacidad`, `/terminos`, enlaces del footer y responsive en desarrollo.
+- Commit/deploy: commit `8c3e499`; workflow `Navasur CI/CD` #11; frontend publicado en Netlify development. No se toca `production`.
+- Verificaciones posteriores: `/privacidad` y `/terminos` respondieron HTTP 200 en development.
 - Rollback: revertir el cambio de código en `develop` y redeployar el frontend de development.
 
 ## Riesgos y siguientes pasos

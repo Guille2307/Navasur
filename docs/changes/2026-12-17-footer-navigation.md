@@ -3,7 +3,7 @@
 - Fecha: 2026-12-17
 - Autor/agente: Codex
 - Rama: `develop`
-- Estado: Validado localmente; pendiente de commit y despliegue
+- Estado: Desplegado en development
 - PR/issue: `N/A`
 - Tipo: `feat` / `fix`
 
@@ -39,4 +39,5 @@ Simplificar el footer eliminando el aviso de prototipo y concentrando los acceso
 
 - Entorno previsto: `development`.
 - `production` no se modifica.
-- Pendiente: decidir commit/despliegue.
+- Commit/deploy: commit `8c3e499`; workflow `Navasur CI/CD` #11; frontend publicado en Netlify development.
+- Verificación posterior: web de development respondió HTTP 200.
