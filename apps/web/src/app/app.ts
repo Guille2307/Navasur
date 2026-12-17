@@ -53,8 +53,12 @@ export class App {
   }
 
   protected openCart(event: MouseEvent): void {
-    if (this.cart.count() > 0) return;
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    if (this.cart.count() > 0) {
+      void this.router.navigateByUrl('/cesta');
+      return;
+    }
     this.menuOpen.set(false);
     this.emptyCartOpen.set(true);
     afterNextRender(() => this.emptyCartContinue()?.nativeElement.focus(), { injector: this.injector });

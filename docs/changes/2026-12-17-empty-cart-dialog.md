@@ -15,6 +15,7 @@ Cuando el usuario pulsa el botón de la cesta de la cabecera sin productos, en l
 
 - Incluido:
   - El botón de la cesta (`.cart-link`) abre el modal si `CartStore.count()` es 0; con productos sigue navegando a `/cesta`.
+  - `.cart-link` deja `routerLink` y usa `href="/cesta"` con navegación propia (`router.navigateByUrl`), porque `RouterLink` navegaba igualmente aunque se llamara a `preventDefault()` y el modal se cerraba al llegar a `/cesta`. Ctrl/Cmd/Shift/clic central siguen abriendo `/cesta` de forma nativa.
   - Modal con título "Tu cesta está vacía.", texto "Aún no tienes ningún producto seleccionado. Descubre nuestros aceites y elige tu favorito." y botón "Seguir comprando" (sin icono) que cierra el modal y navega a `/catalogo`.
   - Reutiliza `.dialog-backdrop`, `.dialog-panel` y `.dialog-close` de los diálogos de contacto.
   - Accesibilidad: `role="dialog"`, `aria-modal`, `aria-labelledby`/`aria-describedby`, foco inicial en "Seguir comprando", foco atrapado con Tab dentro del modal, cierre con Escape, botón "Cerrar" o clic en el fondo, y foco devuelto al botón de la cesta al cerrar.

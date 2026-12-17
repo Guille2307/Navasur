@@ -81,6 +81,7 @@ describe('App', () => {
 
     (compiled.querySelector('.cart-link') as HTMLAnchorElement).click();
     fixture.detectChanges();
+    expect(navigateSpy).not.toHaveBeenCalled();
     const dialog = compiled.querySelector('.empty-cart-dialog');
     expect(dialog?.getAttribute('role')).toBe('dialog');
     expect(dialog?.getAttribute('aria-modal')).toBe('true');
@@ -114,6 +115,7 @@ describe('App', () => {
     (compiled.querySelector('.cart-link') as HTMLAnchorElement).click();
     fixture.detectChanges();
     expect(compiled.querySelector('.empty-cart-dialog')).toBeNull();
+    expect(navigateSpy).toHaveBeenCalledWith('/cesta');
     navigateSpy.mockRestore();
   });
 });
