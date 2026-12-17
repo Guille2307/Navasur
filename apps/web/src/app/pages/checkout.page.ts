@@ -1,14 +1,19 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, computed, inject, OnDestroy, OnInit, PLATFORM_ID, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { ApiClient } from '../api-client';
+import { ApiClient, CheckoutOrder, CheckoutQuote } from '../api-client';
 import { Address, addressPayload, emptyAddress, isAddressValid } from '../account/account.models';
 import { AddressFieldsComponent } from '../account/address-form.component';
 import { AuthStore } from '../account/auth.store';
 import { VerifyNoticeComponent } from '../account/verify-notice.component';
 import { CartStore } from '../cart.store';
 import { UiTexts } from '../ui-texts';
+
+type Outcome = 'loading' | 'pending' | 'paid' | 'failed' | 'cancelled' | 'missing';
+const POLL_INTERVAL_MS = 2_000;
+const POLL_ATTEMPTS = 15;
 
 @Component({
   standalone: true,
@@ -39,41 +44,75 @@ import { UiTexts } from '../ui-texts';
         }
       </section>
     } @else if (step === 'pago') {
+      @let p = t.payment;
       <section class="section narrow checkout-page">
         <p class="steps"><a routerLink="/cesta">Cesta</a> · <a routerLink="/envio">Datos y envío</a> · <strong>Pago y resumen</strong></p>
-        <h1>Un último paso.</h1>
+        <h1>{{ p.title }}</h1>
         @if (unverifiedEmail(); as email) {
           <app-verify-notice [email]="email" />
         } @else {
-        <p class="note">El pago se realizará mediante Stripe. No introduzcas datos bancarios en esta aplicación.</p>
+        <p class="note">{{ p.stripeNote }}</p>
+        @if (quote()?.payments?.mode === 'test') { <p class="note payment-test-note" role="note">{{ p.testMode }}</p> }
         <div class="panel summary-panel">
-          <h3>Resumen de tu pedido</h3>
-          <p>{{ cart.count() }} caja(s) preparada(s) para checkout.</p>
-          <p class="note">El total definitivo, impuestos y transporte serán calculados y validados por la API.</p>
+          <h3>{{ p.summary }}</h3>
+          @if (quote(); as q) {
+            <ul class="order-lines">
+              @for (line of q.lines; track line.optionId) {
+                <li><span>{{ line.quantity }} × {{ line.productName }} · {{ line.optionLabel }}</span><strong>{{ formatPrice(line.unitAmountCents * line.quantity) }}</strong></li>
+              }
+              <li><span>{{ p.shippingLine }}</span><strong>{{ p.shippingFree }}</strong></li>
+            </ul>
+            <p class="order-total"><span>{{ p.total }}</span><strong>{{ formatPrice(q.totalCents) }}</strong></p>
+          } @else if (quoteFailed()) {
+            <p class="form-status" role="status">{{ p.summaryFailed }}</p>
+          } @else {
+            <p class="muted">{{ p.loadingSummary }}</p>
+          }
         </div>
+        @if (quote()?.payments?.enabled === false) {
+          <p class="form-status" role="status">{{ p.disabled }}</p>
+        } @else {
         <form class="panel checkout-form" (ngSubmit)="startPayment()">
-          <h3>Forma de pago</h3>
-          <label class="checkbox"><input type="radio" name="method" value="stripe" [(ngModel)]="paymentMethod" required /> Pago seguro con Stripe</label>
-          <label class="checkbox"><input type="checkbox" name="terms" [(ngModel)]="termsAccepted" required /> Acepto las condiciones de compra y la política de privacidad.</label>
-          <button class="button" type="submit" [disabled]="cart.count() === 0 || !termsAccepted || loading()">{{ loading() ? 'Preparando pago…' : 'Continuar a Stripe' }}</button>
+          <h3>{{ p.method }}</h3>
+          <label class="checkbox"><input type="radio" name="method" value="stripe" [(ngModel)]="paymentMethod" required /> {{ p.methodStripe }}</label>
+          <label class="checkbox"><input type="checkbox" name="terms" [(ngModel)]="termsAccepted" required /> {{ p.terms }}</label>
+          <button class="button" type="submit" [disabled]="cart.count() === 0 || !termsAccepted || !quote() || loading()">{{ loading() ? p.preparing : p.submit }}</button>
           @if (status()) { <p class="form-status" role="status">{{ status() }}</p> }
         </form>
         }
+        }
       </section>
     } @else {
+      @let c = t.confirmation;
       <section class="section narrow center checkout-page confirmation-page">
-        <h1>Los buenos momentos están en camino.</h1>
-        <div class="panel">
-          <p>Gracias por confiar en Navasur.</p>
-          <p class="note">La confirmación definitiva del pedido y su estado de pago deberán llegar desde la API y el webhook de Stripe.</p>
-        </div>
-        <a class="button" routerLink="/cuenta">Consultar mi pedido</a>
-        <a class="text-link" routerLink="/catalogo">Seguir comprando</a>
+        @switch (outcome()) {
+          @case ('paid') { <h1>{{ c.paidTitle }}</h1> }
+          @case ('failed') { <h1>{{ c.failedTitle }}</h1> }
+          @case ('cancelled') { <h1>{{ c.cancelledTitle }}</h1> }
+          @case ('missing') { <h1>{{ c.notFound }}</h1> }
+          @default { <h1>{{ c.pendingTitle }}</h1> }
+        }
+        @if (order(); as o) {
+          <div class="panel">
+            @switch (outcome()) {
+              @case ('paid') { <p>{{ c.paidText }}</p> }
+              @case ('failed') { <p>{{ c.failedText }}</p> }
+              @case ('cancelled') { <p>{{ c.cancelledText }}</p> }
+              @default { <p role="status">{{ slow() ? c.slowText : c.pendingText }}</p> }
+            }
+            <p class="order-summary-line">{{ c.reference }} <strong>#{{ o.reference }}</strong> · {{ c.status }}: <span class="pill">{{ statusLabel(o.status) }}</span> · {{ c.total }}: <strong>{{ formatPrice(o.totalCents) }}</strong></p>
+          </div>
+        }
+        @switch (outcome()) {
+          @case ('failed') { <a class="button" routerLink="/pago">{{ c.retry }}</a><a class="text-link" routerLink="/cesta">{{ c.backToBasket }}</a> }
+          @case ('cancelled') { <a class="button" routerLink="/cesta">{{ c.backToBasket }}</a><a class="text-link" routerLink="/catalogo">{{ c.keepShopping }}</a> }
+          @default { <a class="button" [routerLink]="['/cuenta']" [queryParams]="{ seccion: 'pedidos' }">{{ c.viewOrders }}</a><a class="text-link" routerLink="/catalogo">{{ c.keepShopping }}</a> }
+        }
       </section>
     }
   `,
 })
-export class CheckoutPage implements OnInit {
+export class CheckoutPage implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly api = inject(ApiClient);
@@ -89,6 +128,14 @@ export class CheckoutPage implements OnInit {
   protected readonly loading = signal(false);
   protected readonly saving = signal(false);
   protected readonly status = signal('');
+  private readonly platformId = inject(PLATFORM_ID);
+  protected readonly quote = signal<CheckoutQuote | null>(null);
+  protected readonly quoteFailed = signal(false);
+  protected readonly order = signal<CheckoutOrder | null>(null);
+  protected readonly outcome = signal<Outcome>('loading');
+  protected readonly slow = signal(false);
+  private pollTimer: ReturnType<typeof setTimeout> | null = null;
+  private readonly priceFormatter = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   /** Sin correo confirmado no se puede tramitar el pedido (la API también lo impide). */
   protected readonly unverifiedEmail = computed(() => {
     const user = this.auth.user();
@@ -96,6 +143,9 @@ export class CheckoutPage implements OnInit {
   });
 
   async ngOnInit(): Promise<void> {
+    if (!isPlatformBrowser(this.platformId)) return;
+    if (this.step === 'pago') return this.loadQuote();
+    if (this.step === 'confirmacion' || this.step === 'pago-cancelado') return this.loadOrder();
     if (this.step !== 'envio') return;
     const user = await this.auth.ensureLoaded();
     if (!user) return;
@@ -128,6 +178,53 @@ export class CheckoutPage implements OnInit {
     }
   }
 
+  ngOnDestroy(): void {
+    if (this.pollTimer) clearTimeout(this.pollTimer);
+  }
+
+  protected formatPrice(cents: number): string { return `${this.priceFormatter.format(cents / 100)} €`; }
+  protected statusLabel(status: string): string { return this.texts().orderStatus[status] ?? status; }
+
+  private loadQuote(): void {
+    if (this.cart.count() === 0) return;
+    this.api.checkoutQuote(this.cart.items()).subscribe({
+      next: (quote) => this.quote.set(quote),
+      error: () => this.quoteFailed.set(true),
+    });
+  }
+
+  /** El estado sale siempre de la API (que lo recibe del webhook firmado de Stripe), nunca de la URL. */
+  private async loadOrder(): Promise<void> {
+    const orderId = this.route.snapshot.queryParamMap.get('pedido') ?? '';
+    if (!orderId) return this.outcome.set('missing');
+    try {
+      const { order } = await firstValueFrom(this.step === 'pago-cancelado' ? this.api.cancelCheckoutOrder(orderId) : this.api.checkoutOrder(orderId));
+      this.showOrder(order);
+      if (this.step === 'confirmacion') this.poll(orderId, 1);
+    } catch {
+      this.outcome.set('missing');
+    }
+  }
+
+  private poll(orderId: string, attempt: number): void {
+    if (this.outcome() !== 'pending') return;
+    if (attempt > POLL_ATTEMPTS) return this.slow.set(true);
+    this.pollTimer = setTimeout(async () => {
+      try { this.showOrder((await firstValueFrom(this.api.checkoutOrder(orderId))).order); } catch { /* se reintenta */ }
+      this.poll(orderId, attempt + 1);
+    }, POLL_INTERVAL_MS);
+  }
+
+  private showOrder(order: CheckoutOrder): void {
+    this.order.set(order);
+    const outcome: Outcome = order.status === 'paid' ? 'paid'
+      : order.status === 'failed' ? 'failed'
+        : ['cancelled', 'expired', 'payment_session_failed'].includes(order.status) ? 'cancelled' : 'pending';
+    this.outcome.set(outcome);
+    // El pedido ya está pagado (o Stripe lo está confirmando): la cesta se vacía.
+    if (this.step === 'confirmacion' && (order.status === 'paid' || order.status === 'processing')) this.cart.clear();
+  }
+
   protected startPayment(): void {
     this.loading.set(true);
     this.status.set('');
@@ -136,7 +233,7 @@ export class CheckoutPage implements OnInit {
       error: (error: { status?: number }) => {
         this.loading.set(false);
         if (error?.status === 403) this.auth.setUser(this.auth.user() && { ...this.auth.user()!, emailVerified: false });
-        else this.status.set('No se pudo preparar el pago. Inténtalo de nuevo en unos segundos.');
+        else this.status.set(this.texts().payment.startFailed);
       },
     });
   }

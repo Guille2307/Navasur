@@ -115,4 +115,23 @@ export const MIGRATIONS: Migration[] = [
       END $$;
     `,
   },
+  {
+    // Stripe de prueba (ADR-0009): estado «cancelled», fecha de pago y registro de eventos
+    // de Stripe ya procesados para que los reenvíos del webhook sean inocuos.
+    id: '2026-12-17-005-stripe-orders',
+    sql: `
+      ALTER TABLE orders DROP CONSTRAINT IF EXISTS orders_status_check;
+      ALTER TABLE orders ADD CONSTRAINT orders_status_check
+        CHECK (status IN ('pending', 'processing', 'paid', 'failed', 'cancelled', 'expired', 'payment_session_failed'));
+      ALTER TABLE orders ADD COLUMN IF NOT EXISTS paid_at TIMESTAMPTZ;
+
+      CREATE TABLE IF NOT EXISTS stripe_events (
+        id TEXT PRIMARY KEY,
+        type TEXT NOT NULL,
+        order_id TEXT,
+        received_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+      CREATE INDEX IF NOT EXISTS stripe_events_order_idx ON stripe_events(order_id);
+    `,
+  },
 ];

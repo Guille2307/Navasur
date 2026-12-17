@@ -2681,3 +2681,36 @@ input[readonly] {
 .auth-back {
   margin-top: 1rem;
 }
+
+/* Pago y resumen: líneas calculadas por la API */
+.order-lines {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.order-lines li,
+.order-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.order-total {
+  margin: 1rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 1.1rem;
+}
+
+.payment-test-note {
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 0.75rem;
+}
+
+.order-summary-line {
+  margin-top: 1rem;
+}

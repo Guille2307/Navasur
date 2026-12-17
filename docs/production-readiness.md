@@ -38,10 +38,20 @@ Sin esto no salen los correos de confirmación de cuenta ni de recuperación de 
 
 ## 5. Pagos (Stripe)
 
-- [ ] Stripe de prueba en development para todo el camino de compra (siguiente fase pedida).
-- [ ] Claves live en Railway production y `REQUIRE_STRIPE_CONFIG=true`.
-- [ ] Webhook live apuntando a la API de producción, con firma verificada.
-- [ ] Checklist de `payments-stripe.md` completo (prueba con tarjeta de test, prueba controlada en production con reversión preparada, alertas de pedidos pendientes/fallidos).
+- [x] Camino de compra con Stripe Checkout en modo prueba implementado (2026-12-17, ADR-0009, `docs/changes/2026-12-17-stripe-test-checkout.md`).
+- [ ] Claves de prueba en Railway `api-development` (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`) y webhook de prueba creado (Guillermo; pasos en `payments-stripe.md`).
+- [ ] Compra de prueba completa en development: `4242…` → «Pagado» en `/confirmacion` y en Mis pedidos; tarjeta rechazada; cancelar desde Stripe → «Cancelado»; reenviar un evento desde el panel de Stripe y comprobar que no cambia nada.
+- [ ] Cuenta de Stripe **del cliente** (no la de pruebas compartida) activada: datos fiscales, cuenta bancaria, descriptor del cargo, logo y colores en *Branding*.
+- [ ] Métodos de pago que se ofrecerán (tarjeta, Apple Pay/Google Pay, Bizum si Stripe lo permite) activados en esa cuenta.
+- [ ] Gastos de envío reales: hoy la sesión pone «Envío estándar» gratis y fijo; definir tarifas (por peso, cajas o zona, Baleares/Canarias) y llevarlas a la API.
+- [ ] Impuestos: hoy el precio se trata como IVA incluido sin desglose; confirmar con el cliente y, si hace falta, Stripe Tax o desglose en factura.
+- [ ] Facturas o recibos: decidir si Stripe envía recibo por email (*Settings → Emails*) o la web genera factura con NIF de la dirección de facturación.
+- [ ] Correo de confirmación de pedido al cliente y aviso interno de pedido pagado (depende de Resend, sección 1).
+- [ ] Railway `api` (production): `STRIPE_SECRET_KEY` live (mejor restringida `rk_live_`), `STRIPE_WEBHOOK_SECRET` live y `REQUIRE_STRIPE_CONFIG=true`. La API se niega a arrancar si falta algo o si la clave no es live.
+- [ ] Webhook live a `https://api-production-e6d141e7.up.railway.app/api/stripe/webhook` (o al dominio definitivo) con los 4 eventos `checkout.session.*` de `payments-stripe.md`.
+- [ ] Prueba controlada en production con una compra real pequeña y reembolso desde el panel de Stripe.
+- [ ] Alertas o revisión diaria de pedidos `processing` (importe que no cuadra) y `pending` antiguos; procedimiento de reembolso documentado (hoy los reembolsos se hacen en el panel y no cambian el estado del pedido).
+- [ ] Stock: hoy no se descuenta stock al pagar.
 
 ## 6. Contenido y negocio por validar con el cliente
 

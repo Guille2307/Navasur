@@ -105,8 +105,15 @@ export const routes: Routes = [
   },
   {
     path: 'confirmacion',
+    canActivate: [requireSignedIn],
     loadComponent: () => import('./pages/checkout.page').then((m) => m.CheckoutPage),
     title: 'Confirmación | Navasur',
+  },
+  {
+    path: 'pago-cancelado',
+    canActivate: [requireSignedIn],
+    loadComponent: () => import('./pages/checkout.page').then((m) => m.CheckoutPage),
+    title: 'Pago cancelado | Navasur',
   },
   { path: '**', redirectTo: '' },
 ];

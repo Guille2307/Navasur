@@ -1,3 +1,4 @@
+import { orderReference } from '../payments/order-status.js';
 import { Injectable } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { DatabaseService } from '../database.service.js';
@@ -97,7 +98,7 @@ export class AccountService {
       [userId],
     );
     return rows.map((row) => ({
-      id: row.id, reference: `NS-${row.id.slice(0, 8).toUpperCase()}`, status: row.status, currency: row.currency.trim(),
+      id: row.id, reference: orderReference(row.id), status: row.status, currency: row.currency.trim(),
       totalCents: Number(row.amount_total_cents), itemCount: Number(row.items), createdAt: row.created_at.toISOString(),
     }));
   }

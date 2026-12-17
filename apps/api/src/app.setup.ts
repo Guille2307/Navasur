@@ -27,6 +27,8 @@ export function configureApp(app: INestApplication): void {
     message: { statusCode: 429, message: 'Demasiadas peticiones. Espera unos minutos e inténtalo de nuevo.' },
   });
   app.use('/api/checkout/session', limiter(60_000, 20));
+  app.use('/api/checkout/orders', limiter(60_000, 60));
+  app.use('/api/checkout/quote', limiter(60_000, 60));
   app.use(['/api/auth/login', '/api/auth/register'], limiter(15 * 60_000, 30));
   // Enlaces de correo: frena la prueba de tokens y el envío masivo desde una misma IP.
   app.use(['/api/auth/email', '/api/auth/password'], limiter(15 * 60_000, 30));

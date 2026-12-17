@@ -7,6 +7,21 @@ import { CartItem } from './cart.store';
 import { runtimeConfig } from './runtime-config';
 
 interface CheckoutResponse { orderId: string; url: string; }
+export interface CheckoutQuote {
+  currency: string;
+  totalCents: number;
+  lines: Array<{ productSlug: string; optionId: string; productName: string; optionLabel: string; quantity: number; unitAmountCents: number }>;
+  payments: { enabled: boolean; mode: 'test' | 'live' | 'disabled' };
+}
+export interface CheckoutOrder {
+  id: string;
+  reference: string;
+  status: string;
+  currency: string;
+  totalCents: number;
+  createdAt: string;
+  lines: Array<{ productName: string; optionLabel: string; quantity: number; unitAmountCents: number }>;
+}
 
 /**
  * La API se usa siempre desde el mismo origen (/api, proxy de Netlify o de ng serve), así
@@ -19,9 +34,22 @@ export class ApiClient {
   private readonly writeHeaders = new HttpHeaders({ 'X-Navasur-Client': 'web' });
 
   createCheckoutSession(items: CartItem[]): Observable<CheckoutResponse> {
-    return this.http.post<CheckoutResponse>(`${this.baseUrl()}/checkout/session`, { items }, {
+    return this.http.post<CheckoutResponse>(`${this.baseUrl()}/checkout/session`, { items: this.cartPayload(items) }, {
       headers: this.writeHeaders.set('Idempotency-Key', this.createIdempotencyKey()),
     });
+  }
+
+  /** Precios y total calculados por la API a partir del catálogo. */
+  checkoutQuote(items: CartItem[]): Observable<CheckoutQuote> {
+    return this.http.post<CheckoutQuote>(`${this.baseUrl()}/checkout/quote`, { items: this.cartPayload(items) }, { headers: this.writeHeaders });
+  }
+
+  checkoutOrder(orderId: string): Observable<{ order: CheckoutOrder }> {
+    return this.http.get<{ order: CheckoutOrder }>(`${this.baseUrl()}/checkout/orders/${encodeURIComponent(orderId)}`);
+  }
+
+  cancelCheckoutOrder(orderId: string): Observable<{ order: CheckoutOrder }> {
+    return this.http.post<{ order: CheckoutOrder }>(`${this.baseUrl()}/checkout/orders/${encodeURIComponent(orderId)}/cancel`, {}, { headers: this.writeHeaders });
   }
 
   me(): Observable<{ user: AccountUser | null }> {
@@ -90,6 +118,11 @@ export class ApiClient {
     const configured = runtimeConfig().apiBaseUrl?.trim()
       || document.querySelector<HTMLMetaElement>('meta[name="navasur-api-base-url"]')?.content?.trim();
     return (configured || '/api').replace(/\/$/, '');
+  }
+
+  /** Solo producto, formato y cantidad: el precio lo pone siempre la API. */
+  private cartPayload(items: CartItem[]) {
+    return items.map(({ productSlug, optionId, quantity }) => ({ productSlug, optionId, quantity }));
   }
 
   private createIdempotencyKey(): string {

@@ -85,7 +85,10 @@ El retorno del navegador a la página de confirmación nunca sustituye al webhoo
 | `PUT`/`DELETE` | `/api/account/favorites/recipes/:slug` | Añadir o quitar una receta favorita. Requiere sesión |
 | `GET` | `/api/account/orders` | Pedidos del usuario. Requiere sesión |
 | `GET` | `/api/admin/status` | Comprobación del área de administración. Solo `superuser` |
+| `POST` | `/api/checkout/quote` | Resumen con líneas y total calculados en la API y estado del pago (`test`/`live`/`disabled`) |
 | `POST` | `/api/checkout/session` | Crear o recuperar una sesión de checkout. Requiere sesión, email verificado y dirección de envío |
+| `GET` | `/api/checkout/orders/:id` | Estado real de un pedido propio (página de confirmación). Requiere sesión |
+| `POST` | `/api/checkout/orders/:id/cancel` | Cancelar un pedido propio pendiente tras caducar su sesión en Stripe. Requiere sesión |
 | `POST` | `/api/stripe/webhook` | Procesar eventos firmados de Stripe |
 | `POST` | `/api/storage/upload-url` | Crear una URL firmada de subida administrativa |
 | `POST` | `/api/storage/download-url` | Crear una URL firmada de lectura privada |

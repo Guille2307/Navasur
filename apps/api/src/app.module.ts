@@ -12,6 +12,7 @@ import { MailModule } from './mail/mail.module.js';
 import { ProductService } from './product.service.js';
 import { StripeWebhookController } from './stripe-webhook.controller.js';
 import { validateEnvironment } from './config/env.validation.js';
+import { STRIPE_GATEWAY, StripeSdkGateway } from './payments/stripe-gateway.js';
 import { StorageModule } from './storage/storage.module.js';
 
 @Module({
@@ -25,6 +26,6 @@ import { StorageModule } from './storage/storage.module.js';
     StorageModule,
   ],
   controllers: [AppController, CheckoutController, StripeWebhookController],
-  providers: [AppService, CheckoutService, ProductService],
+  providers: [AppService, CheckoutService, ProductService, { provide: STRIPE_GATEWAY, useClass: StripeSdkGateway }],
 })
 export class AppModule {}

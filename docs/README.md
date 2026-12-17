@@ -53,7 +53,7 @@ La documentación cambia con el código, no después de él. Aplica esta matriz:
 
 ## Estado actual
 
-- **Implementado:** web Angular, API NestJS, PostgreSQL en Railway, frontend en Netlify, checkout base de Stripe y controles de seguridad iniciales.
+- **Implementado:** web Angular, API NestJS, PostgreSQL en Railway, frontend en Netlify, checkout con Stripe en modo prueba (ADR-0009) y controles de seguridad iniciales.
 - **Preparado:** CI/CD y sitios de producción, pendientes de secretos y activación controlada.
 - **Implementado en development:** cuentas de cliente, verificación de email y recuperación de contraseña (correo con Resend pendiente de dominio).
 - **Pendiente:** catálogo final, contenido definitivo, validación jurídica de los legales, pagos reales, envío de correo real, panel de administración, publicación y auditoría editorial. Lista completa en [`production-readiness.md`](production-readiness.md).

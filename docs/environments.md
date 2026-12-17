@@ -22,7 +22,7 @@ Los IDs no son secretos. Los tokens, claves, URLs privadas de conexión y secret
 - No se comparten bases de datos entre entornos.
 - No se comparten claves privadas de Stripe.
 - No se copia una base de datos de producción a desarrollo sin anonimizar datos y registrar la autorización.
-- Las pruebas de pago en desarrollo usan Stripe test mode cuando se habiliten; producción usa live mode.
+- Las pruebas de pago en desarrollo usan claves de prueba de Stripe (`sk_test_`/`rk_test_`, idealmente de un sandbox compartido entre proyectos); la API rechaza claves live fuera de `NODE_ENV=production`. Producción usa live mode (`payments-stripe.md`).
 - Los cambios se validan en `develop` antes de promoverlos a `main`.
 - El entorno de GitHub `production` debe requerir aprobación manual antes del job de producción.
 

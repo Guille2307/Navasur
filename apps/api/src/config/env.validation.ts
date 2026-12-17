@@ -1,4 +1,5 @@
 import { isIP } from 'node:net';
+import { assertStripeConfig } from '../payments/stripe-mode.js';
 
 type Environment = Record<string, unknown>;
 
@@ -36,8 +37,8 @@ export function validateEnvironment(config: Environment): Environment {
   const origins = parseOrigins(config.CORS_ORIGINS, nodeEnv);
   const publicWebUrl = String(config.PUBLIC_WEB_URL ?? (nodeEnv === 'development' ? 'http://localhost:4200' : ''));
   const databaseUrl = String(config.DATABASE_URL ?? '');
-  const stripeSecretKey = String(config.STRIPE_SECRET_KEY ?? '');
-  const stripeWebhookSecret = String(config.STRIPE_WEBHOOK_SECRET ?? '');
+  const stripeSecretKey = String(config.STRIPE_SECRET_KEY ?? '').trim();
+  const stripeWebhookSecret = String(config.STRIPE_WEBHOOK_SECRET ?? '').trim();
   const requireStripeConfig = parseBoolean(config.REQUIRE_STRIPE_CONFIG, false);
   const r2Endpoint = String(config.R2_ENDPOINT ?? '');
   const r2Bucket = String(config.R2_BUCKET ?? '');
@@ -58,9 +59,8 @@ export function validateEnvironment(config: Environment): Environment {
   if (nodeEnv === 'production' && origins.length === 0) throw new Error('CORS_ORIGINS must be configured in production.');
   if (nodeEnv === 'production' && !databaseUrl) throw new Error('DATABASE_URL must be configured in production.');
   if (nodeEnv === 'production' && !/^https:\/\//i.test(publicWebUrl)) throw new Error('PUBLIC_WEB_URL must use HTTPS in production.');
-  if (stripeSecretKey && !/^sk_(test|live)_/.test(stripeSecretKey)) throw new Error('STRIPE_SECRET_KEY does not look like a Stripe secret key.');
-  if (stripeWebhookSecret && !/^whsec_/.test(stripeWebhookSecret)) throw new Error('STRIPE_WEBHOOK_SECRET does not look like a Stripe webhook secret.');
-  if (nodeEnv === 'production' && requireStripeConfig && (!stripeSecretKey || !stripeWebhookSecret)) throw new Error('Stripe secrets are required when REQUIRE_STRIPE_CONFIG=true.');
+  // Claves live solo en production; production con REQUIRE_STRIPE_CONFIG=true exige live (stripe-mode.ts).
+  assertStripeConfig({ nodeEnv, secretKey: stripeSecretKey, webhookSecret: stripeWebhookSecret, requireStripeConfig });
   if (configuredR2Values > 0 && configuredR2Values < r2Values.length) throw new Error('R2_ENDPOINT, R2_BUCKET, R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY must be configured together.');
   if (r2Endpoint) validateR2Endpoint(r2Endpoint);
   if (r2Bucket) validateR2Bucket(r2Bucket);

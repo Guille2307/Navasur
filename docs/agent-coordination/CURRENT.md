@@ -20,7 +20,7 @@ Navasur es una plataforma con frontend Angular y API NestJS en el mismo reposito
 | Railway development | Preparado/operativo | `docs/environments.md` y `docs/deployment.md`. |
 | PostgreSQL | Preparado por entorno | No compartir bases de datos entre entornos. |
 | Cloudflare R2 | Implementado en API y media de desarrollo | `docs/storage-r2.md`; no añadir claves al repositorio. |
-| Stripe | Preparado | No activar pagos reales sin configuración y validación específica. |
+| Stripe | Implementado en modo prueba (sin claves aún) | ADR-0009 y `payments-stripe.md`. Falta que Guillermo ponga `STRIPE_SECRET_KEY`/`STRIPE_WEBHOOK_SECRET` de prueba en `api-development`. Nunca claves live fuera de production. |
 | Cuentas de cliente | Implementado en development | Ingreso/registro, Mi cuenta, favoritos, direcciones, roles `user`/`superuser`; ADR-0007. Verificación de email y recuperación de contraseña; ADR-0008. |
 | Correo (Resend) | Preparado, sin configurar | Falta dominio del cliente, DNS y `RESEND_API_KEY`/`MAIL_FROM` en Railway; enlaces en logs de `api-development` mientras tanto. Ver `production-readiness.md`. |
 | Panel de administración | Pendiente (guard `superuser` preparado) | `docs/content-management.md`; no tratarlo como funcionalidad implementada. |
