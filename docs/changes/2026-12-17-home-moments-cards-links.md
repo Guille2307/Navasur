@@ -3,7 +3,7 @@
 - Fecha: 2026-12-17
 - Autor/agente: Claude
 - Rama: `develop`
-- Estado: En curso
+- Estado: Verificado en development
 - PR/issue: `N/A`
 - Tipo: `feat` / `ui`
 
@@ -47,15 +47,15 @@ Las tres tarjetas de la sección "La vida está para mojar pan." del inicio (Mom
 
 | Comprobación | Resultado | Evidencia |
 | --- | --- | --- |
-| Build web | `PENDIENTE` | Build local y CI de `develop` |
+| Build web | `OK` | `ng build` local y CI de `develop` (run 50089406840) |
 | Build API | `NO EJECUTADA` | Cambio limitado al frontend. |
-| Tests | `PENDIENTE` | CI de `develop` |
-| Health/flujo funcional | `PENDIENTE` | Netlify development tras el despliegue. |
+| Tests | `OK` | CI de `develop` (run 50089406840) |
+| Health/flujo funcional | `OK` | navasur-development.netlify.app: enlaces `/recetas?categoria=momentos|recetas|locuras`; clic en "Aceite y otras locuras" abre Recetas con ese filtro y 3 tarjetas; carga directa de `?categoria=momentos` preselecciona Momentos; diseño de las tarjetas sin cambios. |
 
 ## Despliegue
 
 - Entorno previsto: `development`
-- Commit/deploy: pendiente.
+- Commit/deploy: `7abac13`, desplegado por CI en development.
 - Verificaciones posteriores: en navasur-development.netlify.app, clic en cada tarjeta lleva a `/recetas` con el filtro correcto; foco visible con teclado.
 - Rollback: revertir el commit de este cambio.
 
@@ -63,4 +63,4 @@ Las tres tarjetas de la sección "La vida está para mojar pan." del inicio (Mom
 
 - Riesgos conocidos: ninguno.
 - Pendientes: enlazar a fichas concretas cuando existan.
-- Fecha o condición de cierre: tras el despliegue en development.
+- Fecha o condición de cierre: cerrado en development el 2026-12-17.
