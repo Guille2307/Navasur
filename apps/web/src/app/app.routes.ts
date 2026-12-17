@@ -1,4 +1,9 @@
-import { Routes } from '@angular/router';
+import { CanMatchFn, ResolveFn, Routes } from '@angular/router';
+import { getEditorialEntry } from './recipes.data';
+
+/** Solo casan con /recetas/:slug las fichas que existen; el resto cae en la redirección final. */
+const editorialEntryExists: CanMatchFn = (_route, segments) => Boolean(getEditorialEntry(segments[1]?.path ?? null));
+const editorialEntryTitle: ResolveFn<string> = (route) => `${getEditorialEntry(route.paramMap.get('slug'))?.title ?? 'Recetas y momentos'} | Navasur`;
 
 export const routes: Routes = [
   {
@@ -34,9 +39,10 @@ export const routes: Routes = [
     title: 'Recetas y momentos | Navasur',
   },
   {
-    path: 'recetas/ensalada-pasta',
+    path: 'recetas/:slug',
+    canMatch: [editorialEntryExists],
     loadComponent: () => import('./pages/recipe-detail.page').then((m) => m.RecipeDetailPage),
-    title: 'Ensalada de pasta mediterránea | Navasur',
+    title: editorialEntryTitle,
   },
   {
     path: 'contacto',

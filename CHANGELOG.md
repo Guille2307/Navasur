@@ -20,6 +20,7 @@ Este archivo resume cambios relevantes para producto, infraestructura y operaci�
 - Las fotos de las tarjetas de Recetas y momentos ocupan todo el ancho de la tarjeta, con proporción fija 3:2, sin hueco a la derecha.
 - Los filtros de Recetas ya no parecen dos activos a la vez: el hover solo marca el borde y no se queda pegado en móvil.
 - Generadas y publicadas en R2 development las imágenes editoriales de las cards de `/recetas`, `/momentos` y `/locuras`, manteniendo fallback local para el frontend.
+- Cada tarjeta de Recetas y momentos abre su propia ficha (12 en total) y el enlace dice "Ver receta", "Ver momento" o "Ver aceite y otras locuras" según su categoría. Contenido pendiente de validación del cliente.
 
 ## [0.1.0] - 2026-12-16
 

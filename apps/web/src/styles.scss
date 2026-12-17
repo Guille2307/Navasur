@@ -884,6 +884,28 @@ p {
   align-items: center;
 }
 
+.recipe-photo {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  max-height: 560px;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+.recipe-intro {
+  max-width: 720px;
+  margin: 1.5rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.related-cards {
+  margin-top: 1.5rem;
+}
+
 .recipe-actions [role='status'] {
   color: var(--olive);
   font-size: 0.88rem;

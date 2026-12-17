@@ -1,29 +1,9 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { mediaUrl } from '../media-url';
+import { CATEGORY_LABELS, EDITORIAL_ENTRIES, type EditorialCategory, editorialRoute } from '../recipes.data';
 
-type RecipeCategory = 'todos' | 'recetas' | 'momentos' | 'locuras';
-interface EditorialCard {
-  title: string;
-  category: Exclude<RecipeCategory, 'todos'>;
-  image?: string;
-  route?: string;
-}
-
-const EDITORIAL_CARDS: EditorialCard[] = [
-  { title: 'Ensalada de pasta mediterránea', category: 'recetas', image: 'recipes/ensalada-pasta-mediterranea.png', route: '/recetas/ensalada-pasta' },
-  { title: 'Ensalada de tomate', category: 'recetas', image: 'recipes/ensalada-tomate.png' },
-  { title: 'Migas tradicionales', category: 'recetas', image: 'recipes/migas-tradicionales.png' },
-  { title: 'Salmorejo', category: 'recetas', image: 'recipes/salmorejo.png' },
-  { title: 'Hummus casero', category: 'recetas', image: 'recipes/hummus-casero.png' },
-  { title: 'Burrata con tomate', category: 'recetas', image: 'recipes/burrata-con-tomate.png' },
-  { title: 'El desayuno perfecto', category: 'momentos', image: 'Recursos_web/desayuno.webp' },
-  { title: 'El placer de mojar pan', category: 'momentos', image: 'recipes/placer-mojar-pan.png' },
-  { title: 'Un aperitivo improvisado', category: 'momentos', image: 'recipes/aperitivo-improvisado.png' },
-  { title: 'Helado de vainilla y AOVE', category: 'locuras', image: 'recipes/helado-vainilla-aove.png' },
-  { title: 'Chocolate negro y AOVE', category: 'locuras', image: 'recipes/chocolate-negro-aove.png' },
-  { title: 'AOVE y sal negra del Himalaya', category: 'locuras', image: 'recipes/aove-sal-negra.png' },
-];
+type RecipeCategory = 'todos' | EditorialCategory;
 
 const RECIPE_CATEGORIES: RecipeCategory[] = ['todos', 'recetas', 'momentos', 'locuras'];
 
@@ -49,19 +29,11 @@ function initialCategory(value: string | null): RecipeCategory {
         }
       </div>
       <div class="cards editorial-cards">
-        @for (card of visibleCards(); track card.title) {
+        @for (card of visibleCards(); track card.slug) {
           <article [attr.data-category]="card.category">
-            @if (card.image) {
-              <img [src]="mediaUrl(card.image)" [alt]="card.title" loading="lazy" />
-            } @else {
-              <div class="placeholder editorial-placeholder">Fotografía pendiente</div>
-            }
+            <img [src]="mediaUrl(card.image)" [alt]="card.title" loading="lazy" />
             <h3>{{ card.title }}</h3>
-            @if (card.route) {
-              <a class="card-link" [routerLink]="card.route">Ver receta</a>
-            } @else {
-              <small>Contenido en preparación</small>
-            }
+            <a class="card-link" [routerLink]="routeFor(card)">{{ linkLabel(card.category) }}</a>
           </article>
         }
       </div>
@@ -79,8 +51,14 @@ export class RecipesPage {
   ];
   protected readonly visibleCards = computed(() => {
     const category = this.category();
-    return category === 'todos' ? EDITORIAL_CARDS : EDITORIAL_CARDS.filter((card) => card.category === category);
+    return category === 'todos' ? EDITORIAL_ENTRIES : EDITORIAL_ENTRIES.filter((card) => card.category === category);
   });
+
+  protected readonly routeFor = editorialRoute;
+
+  protected linkLabel(category: EditorialCategory): string {
+    return CATEGORY_LABELS[category].link;
+  }
 
   protected selectCategory(category: RecipeCategory): void {
     this.category.set(category);
