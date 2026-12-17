@@ -4,6 +4,8 @@ Este archivo resume cambios relevantes para producto, infraestructura y operaci�
 
 ## [Unreleased]
 
+- Fichas de receta, momento y aceite: título alineado con la foto, ingredientes con viñetas en lugar de casillas, "El aceite recomendado" más compacto y botón de volver en lima sin flecha.
+- Un ~30 % menos de espacio entre la cabecera y la primera sección en Nuestros aceites, Nuestro origen, Nicoliva, Recetas y Contacto.
 - Sistema de documentación versionada para incorporación, arquitectura, seguridad, despliegues, operaciones y continuidad de agentes.
 - Configurado el Angular CLI MCP en modo seguro y añadido el skill oficial `angular-developer` al entorno de desarrollo.
 - Preparadas las conexiones MCP oficiales de Railway, Netlify y Stripe, pendientes de autorización de las cuentas.

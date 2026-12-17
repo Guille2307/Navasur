@@ -713,8 +713,14 @@ p {
 }
 
 .intro {
-  padding: clamp(4rem, 9vw, 8rem) 1rem;
+  padding: clamp(4rem, 9vw, 8rem) 1rem clamp(2.6rem, 5.85vw, 5.2rem);
   background: var(--ivory);
+}
+
+/* Menos aire entre la cabecera de página y la primera sección (aceites, origen, Nicoliva, recetas). */
+.intro + .section,
+.nicoliva-page-hero + .section {
+  padding-top: clamp(2.6rem, 5.2vw, 4.55rem);
 }
 
 .intro small {
@@ -930,28 +936,72 @@ p {
   font-size: clamp(2rem, 3vw, 3rem);
 }
 
-.ingredient {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.65rem;
-  margin-bottom: 0.9rem;
-  font-size: 0.95rem;
+.ingredient-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  list-style: disc;
 }
 
-.ingredient input {
-  width: auto;
-  margin: 0.2rem 0 0;
+.ingredient-list li {
+  margin-bottom: 0.75rem;
+  padding-left: 0.25rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.ingredient-list li::marker {
+  color: var(--olive);
+}
+
+/* Ficha de detalle: cabecera alineada con la foto y el resto del contenido (mismo ancho y margen). */
+.recipe-detail-intro {
+  padding-inline: 0;
+}
+
+.recipe-detail-intro .shell {
+  max-width: 980px;
+}
+
+/* "El aceite recomendado": bloque compacto dentro del contenedor, en lugar de media pantalla. */
+.recipe-recommendation {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  max-width: 980px;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--ivory);
+  border-radius: 1rem;
 }
 
 .recipe-recommendation .recommended {
+  display: block;
   width: 100%;
-  min-height: 320px;
-  object-fit: contain;
-  background: var(--ivory);
+  height: 240px;
+  object-fit: cover;
+  border-radius: 0.75rem;
 }
 
-.recipe-recommendation > div {
-  justify-content: center;
+.recipe-recommendation small {
+  color: var(--olive);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.recipe-recommendation h2 {
+  margin-block: 0.6rem 1.25rem;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+@media (max-width: 767px) {
+  .recipe-recommendation {
+    grid-template-columns: 1fr;
+  }
+
+  .recipe-recommendation .recommended {
+    height: 200px;
+  }
 }
 
 .catalog-page-section .product-card {
@@ -1482,7 +1532,13 @@ select {
 }
 
 .contact-hero-static > div {
-  padding: clamp(2rem, 6vw, 6rem);
+  padding: clamp(1.3rem, 3.9vw, 3.9rem) clamp(2rem, 6vw, 6rem);
+}
+
+@media (max-width: 767px) {
+  .contact-hero-static > div {
+    padding-bottom: 1rem;
+  }
 }
 
 .contact-hero-static .button {

@@ -26,7 +26,7 @@ export const CATEGORY_LABELS: Record<EditorialCategory, { kicker: string; link: 
     share: 'Compartir receta',
     ingredients: 'Ingredientes',
     steps: 'Preparación',
-    back: '← Volver a recetas',
+    back: 'Volver a recetas',
   },
   momentos: {
     kicker: 'MOMENTOS · NAVASUR',
@@ -34,7 +34,7 @@ export const CATEGORY_LABELS: Record<EditorialCategory, { kicker: string; link: 
     share: 'Compartir momento',
     ingredients: 'Lo que necesitas',
     steps: 'Cómo disfrutarlo',
-    back: '← Volver a momentos',
+    back: 'Volver a momentos',
   },
   locuras: {
     kicker: 'ACEITE Y OTRAS LOCURAS · NAVASUR',
@@ -42,7 +42,7 @@ export const CATEGORY_LABELS: Record<EditorialCategory, { kicker: string; link: 
     share: 'Compartir locura',
     ingredients: 'Lo que necesitas',
     steps: 'Cómo hacerlo',
-    back: '← Volver a aceite y otras locuras',
+    back: 'Volver a aceite y otras locuras',
   },
 };
 

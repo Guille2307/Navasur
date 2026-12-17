@@ -10,7 +10,7 @@ import { CATEGORY_LABELS, EDITORIAL_ENTRIES, RECOMMENDED_PRODUCTS, editorialRout
   imports: [RouterLink],
   template: `
     @if (entry(); as entry) {
-      <section class="intro">
+      <section class="intro recipe-detail-intro">
         <div class="shell">
           <small>{{ labels().kicker }}</small>
           <h1>{{ entry.title }}.</h1>
@@ -31,9 +31,11 @@ import { CATEGORY_LABELS, EDITORIAL_ENTRIES, RECOMMENDED_PRODUCTS, editorialRout
         <div class="recipe-grid">
           <aside>
             <h2>{{ labels().ingredients }}</h2>
-            @for (ingredient of entry.ingredients; track ingredient) {
-              <label class="ingredient"><input type="checkbox" /> {{ ingredient }}</label>
-            }
+            <ul class="ingredient-list">
+              @for (ingredient of entry.ingredients; track ingredient) {
+                <li>{{ ingredient }}</li>
+              }
+            </ul>
           </aside>
           <article>
             <h2>{{ labels().steps }}</h2>
@@ -47,7 +49,7 @@ import { CATEGORY_LABELS, EDITORIAL_ENTRIES, RECOMMENDED_PRODUCTS, editorialRout
           </article>
         </div>
       </section>
-      <section class="split recipe-recommendation">
+      <section class="shell recipe-recommendation">
         <img class="recommended" [src]="mediaUrl(product().image)" [alt]="product().name" loading="lazy" />
         <div><small>EL ACEITE RECOMENDADO</small><h2>{{ product().name }}</h2><a class="button" [routerLink]="'/producto/' + entry.product">Descubre este aceite</a></div>
       </section>
@@ -65,7 +67,7 @@ import { CATEGORY_LABELS, EDITORIAL_ENTRIES, RECOMMENDED_PRODUCTS, editorialRout
           </div>
         </section>
       }
-      <section class="section center"><a class="back-link" routerLink="/recetas" [queryParams]="{ categoria: entry.category }">{{ labels().back }}</a></section>
+      <section class="section center"><a class="button" routerLink="/recetas" [queryParams]="{ categoria: entry.category }">{{ labels().back }}</a></section>
     }
   `,
 })
