@@ -42,7 +42,7 @@ import { mediaUrl } from '../media-url';
     </section>
 
     <section id="origen" class="split">
-      <img class="origin-photo" [src]="mediaUrl('origen-fabrica.jpg')" alt="Maquinaria histórica de la almazara Navasur en Úbeda" loading="lazy" />
+      <img class="origin-photo" [src]="mediaUrl('IMG_4295 2.jpg')" alt="Panorámica de los olivares de Navasur al atardecer" loading="lazy" />
       <div>
         <h2>Todo empieza en nuestra tierra.</h2>
         <p>En Jaén, el aceite es mucho más que un ingrediente. Es una forma de entender la gastronomía, de compartir y de disfrutar de la vida.</p>

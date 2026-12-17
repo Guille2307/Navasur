@@ -124,8 +124,8 @@ async function visit(browser, name, url) {
         })()
       : [];
 
-    assert.ok(angularImageSources.some((source) => source?.includes('origen-fabrica.jpg')),
-      'Angular: falta la imagen de origen incorporada desde Drive');
+    assert.ok(angularImageSources.some((source) => source?.includes('IMG_4295')),
+      'Angular: falta la panorámica de olivares de origen incorporada desde Drive');
     assert.ok(angularImageSources.some((source) => source?.includes('acero-recetas-32.jpg')),
       'Angular: falta la imagen horizontal de Recetas incorporada desde Drive');
     assert.ok(angularImageSources.some((source) => source?.includes('acero-momento-28.jpg')),
