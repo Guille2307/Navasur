@@ -23,9 +23,9 @@ El cambio afecta únicamente al frontend de `development`. No añade credenciale
 
 - `npm run build:web`: OK; Angular 22 compila correctamente.
 - `npm run test:web`: OK; 1 fichero y 4 tests superados.
-- E2E de Home y `/origen`: pendiente de ejecutar.
+- E2E de Home y `/origen`: OK; la comprobación publicada en Netlify Development encuentra la imagen en `/origen`, la carga desde R2 y no encuentra el placeholder.
 - `git diff --check`: OK.
 
 ## Estado
 
-Implementado en código; pendiente de validación E2E publicada y despliegue en `develop`.
+Implementado y desplegado en `development`. Producción no se ha modificado.
