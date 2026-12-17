@@ -18,11 +18,12 @@ Cambio exclusivo de estilos y validación del frontend en `development`. No afec
 
 ## Validación
 
-- `npm run build:web`: pendiente de ejecutar.
-- `npm run test:web`: pendiente de ejecutar.
-- E2E y comprobación visual publicada: pendiente de ejecutar.
-- `git diff --check`: pendiente de ejecutar.
+- `npm run build:web`: OK; Angular 22 compila correctamente.
+- `npm run test:web`: OK; 1 fichero y 4 tests superados.
+- E2E y comprobación visual publicada: OK; Inicio y `/origen` cargan la imagen desde R2, pegada al margen de la columna, con tamaño renderizado `633×354` y proporción natural conservada.
+- CI/CD #29: OK; despliegue de development completado.
+- `git diff --check`: OK.
 
 ## Estado
 
-Implementado en código; pendiente de validación y despliegue en `develop`.
+Implementado y desplegado en `development`. Producción no se ha modificado.
